@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agri Master — Shariah Agri-Financing & Smart Farming Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'system-ui', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            emeraldDeep: '#064E3B',
+            emeraldMid: '#047857',
+            emeraldSoft: '#ECFDF5',
+            amberWarm: '#D97706',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E293B;
+    }
+    .tab-active {
+      background-color: #064E3B;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.22);
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #334155;
+      border: 1px solid #E2E8F0;
+    }
+    .tab-inactive:hover {
+      background-color: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #064E3B;
+    }
+    .card-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-emeraldDeep text-white border-b border-emerald-800/60 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand + Tagline -->
+        <div>
+          <div class="flex items-center flex-wrap gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-xl font-bold">
+              🌾
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+                <span>Agri Master</span>
+                <span class="text-xs font-semibold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/30 px-2.5 py-0.5 rounded-full">
+                  Aethermind 2026 Prototype
+                </span>
+              </h1>
+              <p class="text-xs sm:text-sm text-emerald-100/90">
+                Shariah-Compliant Mudarabah Agri-Funding • Direct Trade • AI Crop & Weather Advisory
+              </p>
+            </div>
+          </div>
+
+          <!-- UN SDG Badges -->
+          <div class="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-emerald-100 border border-white/15">SDG 1: No Poverty</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-emerald-100 border border-white/15">SDG 2: Zero Hunger</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-emerald-100 border border-white/15">SDG 8: Decent Work</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-emerald-100 border border-white/15">SDG 13: Climate Action</span>
+          </div>
+        </div>
+
+        <!-- Quick Live Summary Stats -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 bg-emerald-950/60 border border-emerald-700/60 p-2.5 sm:p-3 rounded-2xl">
+          <div class="px-2">
+            <p class="text-[11px] text-emerald-200/80">Halal Pool Funded</p>
+            <p id="stat-funded" class="text-sm sm:text-base font-bold text-white">৳3,45,000</p>
+          </div>
+          <div class="px-2 border-x border-emerald-800">
+            <p class="text-[11px] text-emerald-200/80">Active Farmers</p>
+            <p id="stat-farmers" class="text-sm sm:text-base font-bold text-emerald-300">128</p>
+          </div>
+          <div class="px-2">
+            <p class="text-[11px] text-emerald-200/80">Middleman Saved</p>
+            <p id="stat-saved" class="text-sm sm:text-base font-bold text-amber-300">~24%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Toast / Status Notification Banner (No alert() used) -->
+    <div id="toast-banner" class="hidden mb-5 rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 transition-all" role="status">
+      <span id="toast-message"></span>
+      <button type="button" onclick="hideToast()" class="text-xs font-bold underline opacity-80 hover:opacity-100">Dismiss</button>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <nav aria-label="Main features" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6">
+      <button id="tab-pool" type="button" onclick="switchTab('pool')" class="tab-active rounded-2xl px-4 py-3 text-left font-semibold text-xs sm:text-sm transition-all flex items-center gap-2.5">
+        <span class="text-lg">🤝</span>
+        <div>
+          <div>Agri-Halal Pool</div>
+          <div class="text-[11px] opacity-80 font-normal">Mudarabah Profit-Sharing</div>
+        </div>
+      </button>
+
+      <button id="tab-market" type="button" onclick="switchTab('market')" class="tab-inactive rounded-2xl px-4 py-3 text-left font-semibold text-xs sm:text-sm transition-all flex items-center gap-2.5">
+        <span class="text-lg">🚜</span>
+        <div>
+          <div>Direct Marketplace</div>
+          <div class="text-[11px] opacity-80 font-normal">Bypass Middlemen</div>
+        </div>
+      </button>
+
+      <button id="tab-planner" type="button" onclick="switchTab('planner')" class="tab-inactive rounded-2xl px-4 py-3 text-left font-semibold text-xs sm:text-sm transition-all flex items-center gap-2.5">
+        <span class="text-lg">🌦️</span>
+        <div>
+          <div>Smart Farm Planner</div>
+          <div class="text-[11px] opacity-80 font-normal">Cost, Risk & Alerts</div>
+        </div>
+      </button>
+
+      <button id="tab-doctor" type="button" onclick="switchTab('doctor')" class="tab-inactive rounded-2xl px-4 py-3 text-left font-semibold text-xs sm:text-sm transition-all flex items-center gap-2.5">
+        <span class="text-lg">🩺</span>
+        <div>
+          <div>AI Crop Doctor</div>
+          <div class="text-[11px] opacity-80 font-normal">Leaf Disease Scanner</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: AGRI-HALAL POOL (MUDARABAH PROFIT-SHARING)        -->
+    <!-- ========================================================= -->
+    <section id="section-pool" class="space-y-6">
+      <!-- Shariah Principle Callout -->
+      <div class="bg-white border border-emerald-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
+            ☪️ Strict Mudarabah Rule (No Riba / Interest)
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Direct Shariah Profit-Sharing with Smallholder Farmers</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Investors (retail or corporate) pool funds directly into verified farm cycles. <strong>Investors earn a profit share ONLY when the harvest generates net profit.</strong> If a crop faces loss, there is zero interest charged—profit/loss risk is transparently disclosed before investing.
+          </p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 md:w-72 shrink-0">
+          <p class="font-bold mb-0.5">How AI Trust Score Works</p>
+          <p>Evaluates land records, historical upazila yield, soil suitability, and past harvest completion to guide micro-investors.</p>
+        </div>
+      </div>
+
+      <!-- Farmer Cards Grid -->
+      <div id="pool-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+      <!-- Interactive Investment Drawer / Modal Panel -->
+      <div id="invest-panel" class="hidden bg-white border-2 border-emerald-600 rounded-2xl p-5 sm:p-6 shadow-lg">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Mudarabah Investment Calculator</span>
+            <h3 id="invest-project-title" class="text-xl font-bold text-slate-900 mt-0.5"></h3>
+            <p id="invest-project-meta" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="closeInvestPanel()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2 py-1 rounded-lg hover:bg-slate-100">✕</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label for="invest-amount-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Enter Investment Amount (BDT)
+              </label>
+              <input id="invest-amount-input" type="number" min="500" step="500" value="5000" oninput="updateInvestmentPreview()" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <div class="flex flex-wrap gap-2 mt-2.5">
+                <button type="button" onclick="setQuickInvest(1000)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900">৳1,000</button>
+                <button type="button" onclick="setQuickInvest(5000)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900">৳5,000</button>
+                <button type="button" onclick="setQuickInvest(15000)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900">৳15,000</button>
+                <button type="button" onclick="setQuickInvest(25000)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900">৳25,000</button>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Profit-Sharing Ratio (Investor : Farmer):</span>
+                <span id="calc-ratio" class="font-bold text-slate-900"></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Est. Return (If Harvest Profitable):</span>
+                <span id="calc-profit" class="font-bold text-emerald-700"></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Platform Halal Facilitation Fee (2%):</span>
+                <span id="calc-fee" class="font-semibold text-slate-700"></span>
+              </div>
+            </div>
+
+            <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
+              <strong>Shariah Risk Disclaimer:</strong> Returns are projected based on historical crop profit margins and are <em>not guaranteed</em>. If a harvest fails or yields no profit, investors do not receive profit payouts and share legitimate agricultural risk under Mudarabah terms.
+            </p>
+          </div>
+
+          <div class="flex flex-col justify-between bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
+            <div class="space-y-3">
+              <h4 class="font-bold text-emerald-950 text-base">Confirm Pool Contribution</h4>
+              <p class="text-xs text-emerald-900/80 leading-relaxed">
+                Your funds are earmarked strictly for verified seeds, organic/balanced fertilizer, and irrigation for this specific crop cycle.
+              </p>
+              <div class="pt-2">
+                <label class="inline-flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+                  <input id="shariah-agree-checkbox" type="checkbox" checked class="mt-0.5 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600" />
+                  <span>I understand this is a Shariah profit-sharing pool (no fixed interest) and subject to harvest outcomes.</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="button" onclick="confirmInvestment()" class="mt-5 w-full bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-3 px-4 rounded-xl shadow transition">
+              Invest in Halal Pool
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: DIRECT MARKETPLACE (BYPASSING MIDDLEMEN)           -->
+    <!-- ========================================================= -->
+    <section id="section-market" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wide text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
+            Farm-to-Industry & Bulk Direct Trade
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">Direct Crop Sourcing for Sugar Mills, Processors & Superstores</h2>
+          <p class="text-sm text-slate-600">
+            Eliminate multi-layered middlemen (<em>forias/aratdars</em>). Farmers receive higher farm-gate prices while bulk buyers get traceable supply and dynamic market-linked pricing.
+          </p>
+        </div>
+        <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-xl p-3 md:w-72 shrink-0">
+          <p class="font-bold">Dynamic Market Index</p>
+          <p class="mt-0.5">Prices adjust transparently with wholesale demand & seasonal supply shifts.</p>
+        </div>
+      </div>
+
+      <!-- Crop Listings Grid -->
+      <div id="market-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Direct Order Calculator -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Place Direct Bulk Order (Buyer Calculator)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <div>
+            <label for="order-crop-select" class="block text-xs font-semibold text-slate-700 mb-1.5">Select Crop & Buyer Channel</label>
+            <select id="order-crop-select" onchange="updateOrderPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+          </div>
+
+          <div>
+            <label for="order-qty-input" class="block text-xs font-semibold text-slate-700 mb-1.5">Quantity (in Maund / মণ — 40 kg)</label>
+            <input id="order-qty-input" type="number" min="1" step="1" value="25" oninput="updateOrderPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+
+          <div>
+            <button type="button" onclick="submitDirectOrder()" class="w-full bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-2.5 px-4 rounded-xl transition">
+              Confirm Direct Order
+            </button>
+          </div>
+        </div>
+
+        <div id="order-summary-box" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-cream border border-amber-200/80 rounded-xl p-4 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: SMART FARM PLANNER & WEATHER ALERTS                -->
+    <!-- ========================================================= -->
+    <section id="section-planner" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input Form -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm h-fit">
+          <span class="text-xs font-bold uppercase tracking-wide text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
+            AI Cost, Risk & Advisory Engine
+          </span>
+          <h2 class="text-lg font-bold text-slate-900 mt-2 mb-4">Smart Farm Input & Risk Planner</h2>
+
+          <form id="farm-planner-form" onsubmit="generateFarmPlan(event)" class="space-y-4">
+            <div>
+              <label for="planner-district" class="block text-xs font-semibold text-slate-700 mb-1">District & Upazila</label>
+              <select id="planner-district" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Bogura (Shajahanpur)">Bogura — Shajahanpur</option>
+                <option value="Chattogram (Rangunia)">Chattogram — Rangunia</option>
+                <option value="Dinajpur (Birganj)">Dinajpur — Birganj</option>
+                <option value="Rangpur (Mithapukur)">Rangpur — Mithapukur</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="planner-crop" class="block text-xs font-semibold text-slate-700 mb-1">Crop Type</label>
+              <select id="planner-crop" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Potato (Diamant/Cardinal)">Potato (আলু)</option>
+                <option value="Aman / Boro Paddy">Paddy / Rice (ধান)</option>
+                <option value="Sugarcane">Sugarcane (আখ)</option>
+                <option value="Winter Vegetables (Tomato/Cauliflower)">Winter Vegetables (শীতকালীন সবজি)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="planner-land" class="block text-xs font-semibold text-slate-700 mb-1">Land Size</label>
+                <input id="planner-land" type="number" min="1" max="500" step="0.5" value="3" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label for="planner-unit" class="block text-xs font-semibold text-slate-700 mb-1">Unit</label>
+                <select id="planner-unit" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="Bigha">Bigha (বিঘা)</option>
+                  <option value="Decimal">Decimal (শতক)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="planner-capital" class="block text-xs font-semibold text-slate-700 mb-1">Available Capital (BDT)</label>
+              <input id="planner-capital" type="number" min="1000" step="500" value="30000" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+
+            <button type="submit" class="w-full bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-3 px-4 rounded-xl shadow transition">
+              Calculate Plan & Risks
+            </button>
+          </form>
+        </div>
+
+        <!-- Generated Plan & Alerts Output -->
+        <div id="planner-output" class="lg:col-span-7 space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: AI CROP DOCTOR (LEAF DISEASE SCANNER)               -->
+    <!-- ========================================================= -->
+    <section id="section-doctor" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wide text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
+              Computer Vision Diagnostic Demo
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">AI Crop Doctor — Leaf Disease Detection</h2>
+            <p class="text-sm text-slate-600">
+              Upload a leaf photo or test one of the 4 sample crop presets below to inspect diagnosis confidence, Bangla/English notes, and treatment steps.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Upload + Sample Presets -->
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <label for="leaf-file-input" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Upload Leaf Image (JPG / PNG)
+              </label>
+              <input id="leaf-file-input" type="file" accept="image/*" onchange="handleLeafUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-100 file:text-emerald-900 hover:file:bg-emerald-200 cursor-pointer border border-slate-200 rounded-xl p-1.5" />
+            </div>
+
+            <div>
+              <p class="text-xs font-semibold text-slate-700 mb-2">Or Select a Sample Crop Preset:</p>
+              <div id="sample-presets-grid" class="grid grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Live Image / SVG Preview Card -->
+            <div class="border border-slate-200 rounded-2xl p-4 bg-cream flex flex-col items-center justify-center min-h-[210px]">
+              <img id="uploaded-leaf-preview" alt="Uploaded crop leaf preview" class="hidden max-h-44 w-auto rounded-xl object-cover shadow-sm" />
+              <div id="preset-svg-container" class="w-full flex flex-col items-center justify-center"></div>
+              <p id="preview-caption" class="mt-2 text-xs font-medium text-slate-600 text-center"></p>
+            </div>
+          </div>
+
+          <!-- Right: Diagnosis Report -->
+          <div id="doctor-result-card" class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p><strong>Agri Master</strong> • Built for Aethermind 2026 (BUCC) • Aligned with UN SDGs 1, 2, 8 & 13</p>
+      <p>Prototype uses simulated agricultural & market datasets for hackathon demonstration.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- EMBEDDED JAVASCRIPT (INTERACTIVE STATE & LOGIC)           -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. MOCK DATA & APPLICATION STATE
+    // ---------------------------------------------------------
+    const appState = {
+      activeTab: 'pool',
+      selectedPoolId: null,
+      totalFunded: 345000,
+      activeFarmers: 128,
+      poolProjects: [
+        {
+          id: 'bogura-potato',
+          farmerName: 'Md. Karim Mia',
+          location: 'Bogura Sadar, Bogura',
+          crop: 'Diamant Potato Cycle',
+          land: '4.5 Bigha',
+          targetAmount: 120000,
+          raisedAmount: 84000,
+          aiTrustScore: 91,
+          riskLevel: 'Low-Moderate Risk',
+          investorSharePct: 55,
+          farmerSharePct: 45,
+          expectedProfitPct: 22,
+          cycleDays: 85,
+          note: 'Soil tested for sandy-loam drainage; seed storage contract lined up.'
+        },
+        {
+          id: 'dinajpur-paddy',
+          farmerName: 'Ayesha Khatun',
+          location: 'Birganj, Dinajpur',
+          crop: 'Boro BRRI-28 Paddy',
+          land: '6.0 Bigha',
+          targetAmount: 150000,
+          raisedAmount: 112500,
+          aiTrustScore: 88,
+          riskLevel: 'Low Risk',
+          investorSharePct: 50,
+          farmerSharePct: 50,
+          expectedProfitPct: 19,
+          cycleDays: 105,
+          note: 'Solar irrigation pump access reduces diesel cost by 30%.'
+        },
+        {
+          id: 'rajshahi-mango',
+          farmerName: 'Tanvir Ahmed',
+          location: 'Paba, Rajshahi',
+          crop: 'Himsagar Mango Orchard',
+          land: '3.5 Bigha',
+          targetAmount: 100000,
+          raisedAmount: 58000,
+          aiTrustScore: 84,
+          riskLevel: 'Moderate Risk',
+          investorSharePct: 60,
+          farmerSharePct: 40,
+          expectedProfitPct: 26,
+          cycleDays: 120,
+          note: 'Bagging technique planned to prevent fruit fly & export spoilage.'
+        }
+      ],
+      marketplaceItems: [
+        {
+          id: 'sugarcane',
+          crop: 'Sugarcane (আখ)',
+          buyer: 'North Bengal Sugar Mill & Direct Processors',
+          directPricePerMaund: 260,
+          middlemanPricePerMaund: 205,
+          trend: '+8.4% vs last month',
+          trendPositive: true,
+          availableMaunds: 450,
+          district: 'Rajshahi / Natore Belt'
+        },
+        {
+          id: 'miniket-rice',
+          crop: 'Miniket Rice (মিনিকেট চাল)',
+          buyer: 'Dhaka & Chattogram Superstore Chains',
+          directPricePerMaund: 2480,
+          middlemanPricePerMaund: 2120,
+          trend: '+4.1% steady demand',
+          trendPositive: true,
+          availableMaunds: 320,
+          district: 'Naogaon / Dinajpur'
+        },
+        {
+          id: 'cauliflower',
+          crop: 'Fresh Cauliflower (ফুলকপি)',
+          buyer: 'Agro-Processor & Wholesale Cold Chain',
+          directPricePerMaund: 1150,
+          middlemanPricePerMaund: 860,
+          trend: '-3.2% peak winter supply',
+          trendPositive: false,
+          availableMaunds: 210,
+          district: 'Bogura / Jashore'
+        },
+        {
+          id: 'tomato',
+          crop: 'Ripe Tomato (টমেটো)',
+          buyer: 'Food Processing & Urban Retail Hubs',
+          directPricePerMaund: 1420,
+          middlemanPricePerMaund: 1050,
+          trend: '+11.0% high urban demand',
+          trendPositive: true,
+          availableMaunds: 185,
+          district: 'Rangpur / Cumilla'
+        }
+      ],
+      leafPresets: [
+        {
+          id: 'rice-blast',
+          label: 'Rice Blast',
+          cropName: 'Paddy (ধান)',
+          diseaseName: 'Leaf Blast (Magnaporthe oryzae)',
+          confidence: '94.6%',
+          severity: 'High — Act Within 48 Hours',
+          badgeColor: 'bg-red-100 text-red-800 border-red-200',
+          accentHex: '#DC2626',
+          spotHex: '#7F1D1D',
+          banglaNote: 'পাতায় ডায়মন্ড বা চোখের মতো বাদামি-ছাই রঙের দাগ দেখা গেলে ব্লাস্ট রোগ হতে পারে। অতিরিক্ত ইউরিয়া সার সাময়িকভাবে বন্ধ রাখুন।',
+          englishNote: 'Diamond-shaped lesions with gray centers and dark brown margins indicate leaf blast, favored by high humidity and excess nitrogen.',
+          steps: [
+            'Pause top-dressing of excess nitrogen (Urea) fertilizer immediately.',
+            'Maintain thin water layer rather than deep stagnant flooding where possible.',
+            'Apply an agronomist-recommended Tricyclazole-based fungicide if lesion spread exceeds threshold.'
+          ]
+        },
+        {
+          id: 'potato-blight',
+          label: 'Potato Late Blight',
+          cropName: 'Potato (আলু)',
+          diseaseName: 'Late Blight (Phytophthora infestans)',
+          confidence: '96.2%',
+          severity: 'Critical — Rapid Spread Risk',
+          badgeColor: 'bg-rose-100 text-rose-900 border-rose-300',
+          accentHex: '#B91C1C',
+          spotHex: '#1E293B',
+          banglaNote: 'কুয়াশাচ্ছন্ন ও ঠান্ডা আবহাওয়ায় আলুর পাতায় দ্রুত কালচে-বাদামি দাগ পড়লে লেট ব্লাইট ছড়াতে পারে। আক্রান্ত গাছের অংশ আলাদা করুন।',
+          englishNote: 'Cool, damp weather accelerates late blight water-soaked dark patches on leaves and stems, threatening tuber yield.',
+          steps: [
+            'Inspect nearby plots immediately during cool, foggy mornings.',
+            'Improve airflow and avoid overhead evening watering.',
+            'Consult local Upazila Agriculture Extension officer for protective fungicide schedule.'
+          ]
+        },
+        {
+          id: 'tomato-curl',
+          label: 'Tomato Leaf Curl',
+          cropName: 'Tomato (টমেটো)',
+          diseaseName: 'Tomato Yellow Leaf Curl Virus (TYLCV)',
+          confidence: '91.8%',
+          severity: 'Moderate — Vector Control Needed',
+          badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
+          accentHex: '#D97706',
+          spotHex: '#92400E',
+          banglaNote: 'পাতা কুঁকড়ে হলদে হয়ে গেলে সাদা মাছি (Whitefly) নিয়ন্ত্রণ জরুরি। আক্রান্ত চারা তুলে ফেলা উত্তম।',
+          englishNote: 'Upward leaf curling and yellowing are typically transmitted by whiteflies; viral infections cannot be cured chemically once established.',
+          steps: [
+            'Deploy yellow sticky traps to monitor and reduce whitefly populations.',
+            'Rogue out (remove and destroy) severely infected young plants early.',
+            'Use insect-netting or border crops to limit whitefly movement.'
+          ]
+        },
+        {
+          id: 'healthy-leaf',
+          label: 'Healthy Leaf',
+          cropName: 'General Crop Leaf',
+          diseaseName: 'Healthy Foliage — No Disease Detected',
+          confidence: '97.9%',
+          severity: 'Optimal — Normal Care',
+          badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+          accentHex: '#059669',
+          spotHex: '#047857',
+          banglaNote: 'পাতা সুস্থ ও স্বাভাবিক সবুজ রয়েছে। নিয়মিত মাটির আর্দ্রতা ও আবহাওয়ার সতর্কতা অনুসরণ করুন।',
+          englishNote: 'Uniform green pigmentation with no necrotic lesions, curling, or fungal spots detected.',
+          steps: [
+            'Continue balanced NPK nutrition and scheduled moisture checks.',
+            'Keep field bunds clean of weeds that harbor pests.',
+            'Re-scan weekly or whenever unusual spots appear.'
+          ]
+        }
+      ],
+      selectedPresetId: 'rice-blast',
+      customUploadedImage: null
+    };
+
+    // ---------------------------------------------------------
+    // 2. UTILITY & NOTIFICATION HELPERS
+    // ---------------------------------------------------------
+    function formatBDT(amount) {
+      return '৳' + Math.round(Number(amount || 0)).toLocaleString('en-IN');
+    }
+
+    function showToast(message, type = 'success') {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      banner.className = 'mb-5 rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 transition-all';
+      if (type === 'error') {
+        banner.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
+      } else {
+        banner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner').classList.add('hidden');
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('stat-funded').textContent = formatBDT(appState.totalFunded);
+      document.getElementById('stat-farmers').textContent = appState.activeFarmers;
+    }
+
+    // ---------------------------------------------------------
+    // 3. TAB SWITCHING
+    // ---------------------------------------------------------
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      const tabs = ['pool', 'market', 'planner', 'doctor'];
+
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        const sec = document.getElementById(`section-${t}`);
+        if (t === tabName) {
+          btn.className = 'tab-active rounded-2xl px-4 py-3 text-left font-semibold text-xs sm:text-sm transition-all flex items-center gap-2.5';
+          sec.classList.remove('hidden');
+        } else {
+          btn.className = 'tab-inactive rounded-2xl px-4 py-3 text-left font-semibold text-xs sm:text-sm transition-all flex items-center gap-2.5';
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 4. AGRI-HALAL POOL LOGIC
+    // ---------------------------------------------------------
+    function renderPoolCards() {
+      const grid = document.getElementById('pool-cards-grid');
+      grid.innerHTML = '';
+
+      appState.poolProjects.forEach((proj) => {
+        const pct = Math.min(100, Math.round((proj.raisedAmount / proj.targetAmount) * 100));
+        const remaining = Math.max(0, proj.targetAmount - proj.raisedAmount);
+
+        const card = document.createElement('article');
+        card.className = 'bg-white border border-slate-200 rounded-2xl p-5 shadow-sm card-lift flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  ${proj.location}
+                </span>
+                <h3 class="text-lg font-bold text-slate-900 mt-2">${proj.crop}</h3>
+                <p class="text-xs text-slate-500">Farmer: <strong class="text-slate-700">${proj.farmerName}</strong> • ${proj.land} • ${proj.cycleDays} days</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-xl bg-emeraldDeep text-white">
+                  AI Score ${proj.aiTrustScore}/100
+                </span>
+                <p class="text-[11px] text-slate-500 mt-1">${proj.riskLevel}</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">${proj.note}</p>
+
+            <!-- Funding Progress Bar -->
+            <div class="mt-4">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-emerald-900">Raised: ${formatBDT(proj.raisedAmount)} (${pct}%)</span>
+                <span class="text-slate-500">Goal: ${formatBDT(proj.targetAmount)}</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Remaining needed: ${formatBDT(remaining)}</p>
+            </div>
+
+            <!-- Mudarabah Terms -->
+            <div class="mt-4 bg-cream border border-slate-200/80 rounded-xl p-3 text-xs space-y-1">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Profit Split (Investor : Farmer):</span>
+                <span class="font-bold text-slate-900">${proj.investorSharePct}% : ${proj.farmerSharePct}%</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Est. Harvest ROI (If Profitable):</span>
+                <span class="font-bold text-emerald-700">~${proj.expectedProfitPct}%</span>
+              </div>
+              <p class="text-[11px] text-amber-800 pt-1">
+                No interest: profit paid only if harvest earns profit.
+              </p>
+            </div>
+          </div>
+
+          <button type="button" onclick="openInvestPanel('${proj.id}')" class="mt-4 w-full bg-emerald-700 hover:bg-emeraldDeep text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+            Invest Amount (BDT)
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openInvestPanel(projectId) {
+      const proj = appState.poolProjects.find((p) => p.id === projectId);
+      if (!proj) return;
+
+      appState.selectedPoolId = projectId;
+      document.getElementById('invest-project-title').textContent = `${proj.crop} — ${proj.farmerName}`;
+      document.getElementById('invest-project-meta').textContent = `${proj.location} • AI Trust Score: ${proj.aiTrustScore}/100 • Cycle: ${proj.cycleDays} days`;
+      document.getElementById('invest-panel').classList.remove('hidden');
+      updateInvestmentPreview();
+      document.getElementById('invest-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeInvestPanel() {
+      appState.selectedPoolId = null;
+      document.getElementById('invest-panel').classList.add('hidden');
+    }
+
+    function setQuickInvest(amount) {
+      document.getElementById('invest-amount-input').value = amount;
+      updateInvestmentPreview();
+    }
+
+    function updateInvestmentPreview() {
+      const proj = appState.poolProjects.find((p) => p.id === appState.selectedPoolId);
+      if (!proj) return;
+
+      const amount = Math.max(0, Number(document.getElementById('invest-amount-input').value || 0));
+      // Projected gross harvest return scaled by investor's profit-sharing ratio
+      const grossEstReturn = amount * (proj.expectedProfitPct / 100) * (proj.investorSharePct / 50);
+      const platformFee = grossEstReturn * 0.02;
+      const netEstReturn = Math.max(0, grossEstReturn - platformFee);
+
+      document.getElementById('calc-ratio').textContent = `${proj.investorSharePct}% Investor / ${proj.farmerSharePct}% Farmer`;
+      document.getElementById('calc-profit').textContent = `+${formatBDT(netEstReturn)} (if profitable)`;
+      document.getElementById('calc-fee').textContent = formatBDT(platformFee);
+    }
+
+    function confirmInvestment() {
+      const proj = appState.poolProjects.find((p) => p.id === appState.selectedPoolId);
+      const amount = Number(document.getElementById('invest-amount-input').value || 0);
+      const agreed = document.getElementById('shariah-agree-checkbox').checked;
+
+      if (!proj) return;
+      if (amount < 500) {
+        showToast('Minimum Mudarabah pool contribution is ৳500.', 'error');
+        return;
+      }
+      if (!agreed) {
+        showToast('Please confirm the Shariah profit-sharing risk disclosure before investing.', 'error');
+        return;
+      }
+
+      proj.raisedAmount += amount;
+      appState.totalFunded += amount;
+      updateHeaderStats();
+      renderPoolCards();
+      updateInvestmentPreview();
+      showToast(`Added ${formatBDT(amount)} to ${proj.farmerName}'s ${proj.crop} Mudarabah pool!`, 'success');
+    }
+
+    // ---------------------------------------------------------
+    // 5. DIRECT MARKETPLACE LOGIC
+    // ---------------------------------------------------------
+    function renderMarketplace() {
+      const grid = document.getElementById('market-grid');
+      const select = document.getElementById('order-crop-select');
+      grid.innerHTML = '';
+      select.innerHTML = '';
+
+      appState.marketplaceItems.forEach((item) => {
+        const gainPerMaund = item.directPricePerMaund - item.middlemanPricePerMaund;
+        const gainPct = Math.round((gainPerMaund / item.middlemanPricePerMaund) * 100);
+
+        const card = document.createElement('article');
+        card.className = 'bg-white border border-slate-200 rounded-2xl p-5 shadow-sm card-lift flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">${item.crop}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Buyer: <strong class="text-slate-700">${item.buyer}</strong></p>
+                <p class="text-[11px] text-slate-500">Hub: ${item.district} • Available: <strong>${item.availableMaunds} Maund</strong></p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${item.trendPositive ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                ${item.trend}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-4 bg-cream border border-slate-200/80 rounded-xl p-3 text-xs">
+              <div>
+                <p class="text-slate-500">Direct Farmer Payout</p>
+                <p class="text-base font-extrabold text-emerald-800 mt-0.5">${formatBDT(item.directPricePerMaund)} <span class="text-[11px] font-normal">/ Maund</span></p>
+              </div>
+              <div>
+                <p class="text-slate-500">Typical Middleman Rate</p>
+                <p class="text-base font-bold text-slate-600 mt-0.5">${formatBDT(item.middlemanPricePerMaund)} <span class="text-[11px] font-normal">/ Maund</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="font-semibold text-emerald-700">Farmer earns +${formatBDT(gainPerMaund)}/Maund (+${gainPct}%)</span>
+            <button type="button" onclick="selectCropForOrder('${item.id}')" class="font-bold text-emeraldDeep hover:underline">
+              Select to Order →
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = `${item.crop} — ${formatBDT(item.directPricePerMaund)}/Maund`;
+        select.appendChild(opt);
+      });
+
+      updateOrderPreview();
+    }
+
+    function selectCropForOrder(itemId) {
+      document.getElementById('order-crop-select').value = itemId;
+      updateOrderPreview();
+      document.getElementById('order-crop-select').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function updateOrderPreview() {
+      const itemId = document.getElementById('order-crop-select').value;
+      const qty = Math.max(1, Number(document.getElementById('order-qty-input').value || 1));
+      const item = appState.marketplaceItems.find((i) => i.id === itemId) || appState.marketplaceItems[0];
+
+      const totalDirect = qty * item.directPricePerMaund;
+      const extraFarmerIncome = qty * (item.directPricePerMaund - item.middlemanPricePerMaund);
+      const totalKg = qty * 40;
+
+      document.getElementById('order-summary-box').innerHTML = `
+        <div>
+          <p class="text-xs text-slate-600">Total Direct Order Value (${totalKg} kg)</p>
+          <p class="text-lg font-extrabold text-slate-900 mt-0.5">${formatBDT(totalDirect)}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-600">Extra Income Going to Farmers</p>
+          <p class="text-lg font-extrabold text-emerald-700 mt-0.5">+${formatBDT(extraFarmerIncome)}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-600">Settlement & Traceability</p>
+          <p class="text-xs font-semibold text-slate-800 mt-1">Direct MFS / Bank + Batch QR origin log</p>
+        </div>
+      `;
+    }
+
+    function submitDirectOrder() {
+      const itemId = document.getElementById('order-crop-select').value;
+      const qty = Math.max(1, Number(document.getElementById('order-qty-input').value || 1));
+      const item = appState.marketplaceItems.find((i) => i.id === itemId);
+      if (!item) return;
+
+      if (qty > item.availableMaunds) {
+        showToast(`Only ${item.availableMaunds} Maund currently available for ${item.crop}.`, 'error');
+        return;
+      }
+
+      item.availableMaunds -= qty;
+      renderMarketplace();
+      showToast(`Direct order placed for ${qty} Maund of ${item.crop} (${formatBDT(qty * item.directPricePerMaund)})!`, 'success');
+    }
+
+    // ---------------------------------------------------------
+    // 6. SMART FARM PLANNER & WEATHER ALERTS LOGIC
+    // ---------------------------------------------------------
+    function generateFarmPlan(event) {
+      if (event) event.preventDefault();
+
+      const district = document.getElementById('planner-district').value;
+      const crop = document.getElementById('planner-crop').value;
+      const landVal = Math.max(0.5, Number(document.getElementById('planner-land').value || 1));
+      const unit = document.getElementById('planner-unit').value;
+      const capital = Math.max(0, Number(document.getElementById('planner-capital').value || 0));
+
+      // Convert everything to Bigha equivalent (1 Bigha ≈ 33 decimals) for uniform estimation
+      const bighaEquivalent = unit === 'Bigha' ? landVal : landVal / 33;
+
+      const cropProfiles = {
+        'Potato (Diamant/Cardinal)': {
+          costPerBigha: 26000,
+          expectedRevenuePerBigha: 41000,
+          riskScore: 34,
+          alerts: [
+            { title: 'Fog & Humidity Alert', detail: 'Morning mist expected in northern/central belts—monitor potato foliage for late blight and ensure drainage.' },
+            { title: 'Irrigation Window', detail: 'Light furrow irrigation recommended every 8–10 days during tuber bulking.' }
+          ]
+        },
+        'Aman / Boro Paddy': {
+          costPerBigha: 18500,
+          expectedRevenuePerBigha: 28500,
+          riskScore: 26,
+          alerts: [
+            { title: 'Water Level Advisory', detail: 'Maintain shallow standing water (2–5 cm) during active tillering to save pumping energy.' },
+            { title: 'Fertilizer Split Reminder', detail: 'Apply top-dress Urea in split doses rather than a single heavy application.' }
+          ]
+        },
+        'Sugarcane': {
+          costPerBigha: 22000,
+          expectedRevenuePerBigha: 35000,
+          riskScore: 22,
+          alerts: [
+            { title: 'Crop Propping & Stalk Care', detail: 'Tie/prop tall stalks before gusty winds to prevent lodging.' },
+            { title: 'Mill Delivery Sync', detail: 'Coordinate harvest schedule with direct sugar mill procurement slots.' }
+          ]
+        },
+        'Winter Vegetables (Tomato/Cauliflower)': {
+          costPerBigha: 21000,
+          expectedRevenuePerBigha: 34500,
+          riskScore: 38,
+          alerts: [
+            { title: 'Price Volatility & Pest Watch', detail: 'Monitor whiteflies and aphids; stagger harvesting to capture peak market prices.' },
+            { title: 'Soil Moisture Check', detail: 'Avoid waterlogging around root zones after sudden showers.' }
+          ]
+        }
+      };
+
+      const profile = cropProfiles[crop] || cropProfiles['Aman / Boro Paddy'];
+      const totalCost = Math.round(bighaEquivalent * profile.costPerBigha);
+      const estRevenue = Math.round(bighaEquivalent * profile.expectedRevenuePerBigha);
+      const estNetProfit = estRevenue - totalCost;
+      const capitalGap = Math.max(0, totalCost - capital);
+
+      const outputEl = document.getElementById('planner-output');
+      outputEl.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">${crop} — ${district}</h3>
+              <p class="text-xs text-slate-500">Assessed for ${landVal} ${unit} (${bighaEquivalent.toFixed(2)} Bigha eq.) • Available Capital: ${formatBDT(capital)}</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+              AI Risk Index: ${profile.riskScore}/100
+            </span>
+          </div>
+
+          <!-- Cost & Return Breakdown -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-cream border border-slate-200/80 rounded-xl p-3.5">
+              <p class="text-xs text-slate-500">Est. Input Cost (Seed/Fertilizer/Labor)</p>
+              <p class="text-lg font-extrabold text-slate-900 mt-1">${formatBDT(totalCost)}</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+              <p class="text-xs text-emerald-800">Est. Net Profit (Normal Yield)</p>
+              <p class="text-lg font-extrabold text-emerald-700 mt-1">+${formatBDT(estNetProfit)}</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="text-xs text-slate-500">Funding Gap vs. Capital</p>
+              <p class="text-lg font-extrabold ${capitalGap > 0 ? 'text-amber-700' : 'text-emerald-700'} mt-1">
+                ${capitalGap > 0 ? formatBDT(capitalGap) + ' needed' : 'Fully Covered'}
+              </p>
+            </div>
+          </div>
+
+          ${capitalGap > 0 ? `
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <p class="text-emerald-950">
+                <strong>Need ${formatBDT(capitalGap)} more?</strong> This farm plan can be listed in the <strong>Agri-Halal Mudarabah Pool</strong> so ethical investors can co-fund input costs.
+              </p>
+              <button type="button" onclick="switchTab('pool')" class="bg-emeraldDeep text-white font-semibold px-3.5 py-2 rounded-lg shrink-0 hover:bg-emeraldMid">
+                View Halal Pool
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Scheduled Alerts -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-900 mb-2.5">Active Weather & Next-Step Alerts</h4>
+            <div class="space-y-2.5">
+              ${profile.alerts.map((al) => `
+                <div class="border border-slate-200 rounded-xl p-3.5 bg-white">
+                  <p class="text-xs font-bold text-emerald-900">🔔 ${al.title}</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">${al.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 7. AI CROP DOCTOR (LEAF DISEASE SCANNER) LOGIC
+    // ---------------------------------------------------------
+    function renderLeafPresets() {
+      const container = document.getElementById('sample-presets-grid');
+      container.innerHTML = '';
+
+      appState.leafPresets.forEach((preset) => {
+        const isSelected = !appState.customUploadedImage && appState.selectedPresetId === preset.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectLeafPreset(preset.id);
+        btn.className = `text-left p-2.5 rounded-xl border text-xs font-semibold transition ${
+          isSelected
+            ? 'bg-emerald-50 border-emerald-600 text-emerald-950 ring-1 ring-emerald-600'
+            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+        }`;
+        btn.innerHTML = `
+          <div>${preset.label}</div>
+          <div class="text-[10px] font-normal text-slate-500 mt-0.5">${preset.cropName}</div>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function createLeafSvg(preset) {
+      return `
+        <svg viewBox="0 0 220 140" class="w-44 h-28" role="img" aria-label="${preset.label} illustration">
+          <path d="M25,75 C55,20 155,20 195,70 C155,120 55,120 25,75 Z" fill="${preset.accentHex}" opacity="0.22" stroke="${preset.accentHex}" stroke-width="2.5"/>
+          <path d="M25,75 Q110,72 195,70" fill="none" stroke="${preset.accentHex}" stroke-width="2" stroke-dasharray="4 3"/>
+          <ellipse cx="115" cy="56" rx="14" ry="7" fill="${preset.spotHex}" opacity="0.75"/>
+          <ellipse cx="142" cy="84" rx="11" ry="6" fill="${preset.spotHex}" opacity="0.65"/>
+          <circle cx="84" cy="82" r="5" fill="${preset.spotHex}" opacity="0.55"/>
+        </svg>
+      `;
+    }
+
+    function selectLeafPreset(presetId) {
+      appState.customUploadedImage = null;
+      appState.selectedPresetId = presetId;
+      document.getElementById('leaf-file-input').value = '';
+      renderLeafPresets();
+      renderDoctorView();
+    }
+
+    function handleLeafUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        appState.customUploadedImage = {
+          dataUrl: e.target.result,
+          fileName: file.name
+        };
+        renderLeafPresets();
+        renderDoctorView();
+        showToast(`Loaded "${file.name}" for AI leaf diagnostic preview.`, 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderDoctorView() {
+      const preset = appState.leafPresets.find((p) => p.id === appState.selectedPresetId) || appState.leafPresets[0];
+      const imgEl = document.getElementById('uploaded-leaf-preview');
+      const svgBox = document.getElementById('preset-svg-container');
+      const captionEl = document.getElementById('preview-caption');
+      const resultCard = document.getElementById('doctor-result-card');
+
+      if (appState.customUploadedImage) {
+        imgEl.src = appState.customUploadedImage.dataUrl;
+        imgEl.classList.remove('hidden');
+        svgBox.innerHTML = '';
+        captionEl.textContent = `Uploaded Image: ${appState.customUploadedImage.fileName} (Simulated Vision Analysis)`;
+      } else {
+        imgEl.classList.add('hidden');
+        imgEl.removeAttribute('src');
+        svgBox.innerHTML = createLeafSvg(preset);
+        captionEl.textContent = `Sample Preset: ${preset.label} (${preset.cropName})`;
+      }
+
+      resultCard.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">AI Diagnosis Output</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">${preset.diseaseName}</h3>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full border ${preset.badgeColor}">
+            ${preset.severity}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs bg-white border border-slate-200 rounded-xl px-4 py-2.5">
+          <span class="text-slate-500">Model Confidence:</span>
+          <span class="font-extrabold text-emerald-800 text-sm">${preset.confidence}</span>
+          <span class="text-slate-300">|</span>
+          <span class="text-slate-600">Target Crop: <strong>${preset.cropName}</strong></span>
+        </div>
+
+        <!-- Bangla & English Notes -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-white border border-emerald-200/80 rounded-xl p-3.5">
+            <p class="text-xs font-bold text-emerald-900 mb-1">বাংলা নোট (Farmer Advisory)</p>
+            <p class="font-bangla text-sm text-slate-800 leading-relaxed">${preset.banglaNote}</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs font-bold text-slate-700 mb-1">Agronomy Note (English)</p>
+            <p class="text-xs text-slate-700 leading-relaxed">${preset.englishNote}</p>
+          </div>
+        </div>
+
+        <!-- Action Steps -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Recommended Step-by-Step Action Plan</h4>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-700">
+            ${preset.steps.map((step) => `<li>${step}</li>`).join('')}
+          </ol>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 8. INITIALIZE PROTOTYPE ON LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderStats();
+      renderPoolCards();
+      renderMarketplace();
+      generateFarmPlan(null);
+      renderLeafPresets();
+      renderDoctorView();
+    });
+  </script>
+</body>
+</html>
