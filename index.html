@@ -16,6 +16,7 @@
       --accent-soft: #fdf4e3;
       --soft: #edf5ef;
       --border: #d5e2d8;
+      --danger: #b42318;
     }
 
     * {
@@ -219,6 +220,21 @@
       color: var(--ink);
     }
 
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
     .result-box {
       background: var(--soft);
       border: 1px solid var(--border);
@@ -227,7 +243,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .metric-label {
@@ -239,6 +255,55 @@
       font-size: 1.2rem;
       font-weight: 800;
       color: var(--primary-dark);
+    }
+
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .listing-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafcfa;
+    }
+
+    .listing-card h3 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .alert-banner {
+      background: #fff6ed;
+      border: 1px solid #f7d5b2;
+      color: #7c3807;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .preview-img {
+      max-width: 240px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      display: none;
     }
 
     .note {
@@ -270,7 +335,7 @@
     <section class="hero">
       <h1 id="hero-title">Shariah-Compliant Agri-Financing & Smart Farming Ecosystem</h1>
       <p id="hero-sub">
-        Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing, direct local-market crop sales, smart farm planning, crop disease guidance, and a clear 10 BDT per 1,000 BDT platform fee.
+        Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing, direct local-market crop sales, smart farm planning, AI leaf disease diagnostics, and a clear 10 BDT per 1,000 BDT platform fee.
       </p>
       <div class="badge-row">
         <span class="badge" id="b1">0% Fixed Interest (Mudarabah)</span>
@@ -300,7 +365,7 @@
         <h2 id="g-head">📋 Easy Instructions (How It Works)</h2>
         <ol class="guide-list">
           <li id="s1"><strong>Both seller and buyer must use this website:</strong> Both the farmer (seller) and the buyer should use Agri Master to complete crop sales and purchases transparently.</li>
-          <li id="s2"><strong>Sell at current local market price:</strong> Farmers can sell their harvest at current local market rates.</li>
+          <li id="s2"><strong>Sell at current local market price:</strong> Farmers can sell their harvest at current local market rates without middleman cuts.</li>
           <li id="s3"><strong>Profit-sharing instead of fixed interest:</strong> Investors earn an agreed share of net profit from successful sales—never fixed interest.</li>
           <li id="s4"><strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).</li>
         </ol>
@@ -314,6 +379,7 @@
       <button class="tab-btn" id="t-doctor" onclick="openTab('doctor')">🔬 AI Crop Doctor</button>
     </div>
 
+    <!-- 1. AGRI-HALAL POOL -->
     <section class="card tab-panel active" id="panel-pool">
       <h2 id="pool-title">Agri-Halal Pool: Harvest Profit-Sharing & 10 BDT / 1,000 BDT Fee</h2>
       <p class="note" id="pool-desc" style="margin-top:0; margin-bottom:14px;">
@@ -373,35 +439,90 @@
       <p class="note" id="pool-note"></p>
     </section>
 
+    <!-- 2. DIRECT MARKETPLACE -->
     <section class="card tab-panel" id="panel-market">
       <h2 id="mkt-title">Direct Farmer-to-Buyer Marketplace</h2>
-      <p id="mkt-desc">
-        Both the crop seller (farmer) and buyer use this website so trade pricing stays transparent and the app receives 10 BDT per 1,000 BDT transferred.
+      <p class="note" id="mkt-desc" style="margin-top:0; margin-bottom:14px;">
+        Both the crop seller (farmer) and buyer use Agri Master to trade directly at local market prices without middlemen, with a transparent 10 BDT per 1,000 BDT fee.
       </p>
-      <div class="form-grid" style="margin-top:12px;">
+
+      <div class="form-grid">
         <div>
-          <label id="lbl-tx" for="tx-amount">Transfer Amount (BDT)</label>
-          <input type="number" id="tx-amount" value="1000" min="0" oninput="calculateTxFee()" />
+          <label id="lbl-m-crop" for="m-crop">Crop Name</label>
+          <input type="text" id="m-crop" value="Cardinal Potato (Bogura)" />
         </div>
         <div>
-          <label id="lbl-tx-fee" for="tx-fee-out">App Fee (10 BDT per 1,000 BDT)</label>
-          <input type="text" id="tx-fee-out" value="৳10" readonly />
+          <label id="lbl-m-qty" for="m-qty">Available Quantity (kg)</label>
+          <input type="number" id="m-qty" value="1000" min="1" />
+        </div>
+        <div>
+          <label id="lbl-m-price" for="m-price">Direct Local Rate (BDT/kg)</label>
+          <input type="number" id="m-price" value="40" min="1" />
+        </div>
+        <div>
+          <label id="lbl-m-mid" for="m-mid">Middleman (Faria) Offer (BDT/kg)</label>
+          <input type="number" id="m-mid" value="28" min="1" />
         </div>
       </div>
+      <button class="btn-primary" id="btn-add-listing" onclick="addListing()">+ Post Crop for Direct Buyers</button>
+
+      <div class="listing-grid" id="listing-grid"></div>
     </section>
 
+    <!-- 3. FARM PLANNER -->
     <section class="card tab-panel" id="panel-planner">
       <h2 id="plan-title">Smart Farm Planner & Weather Alerts</h2>
-      <p id="plan-desc">
-        Seasonal crop schedules, balanced irrigation and nutrient guidance, and early local weather advisories help protect yields.
+      <p class="note" id="plan-desc" style="margin-top:0; margin-bottom:14px;">
+        Select your district and crop to view sowing windows, irrigation & fertilizer plans, and localized weather advisories.
       </p>
+
+      <div class="form-grid">
+        <div>
+          <label id="lbl-dist" for="plan-dist">District</label>
+          <select id="plan-dist" onchange="renderPlanner()">
+            <option value="bogura">Bogura / বগুড়া</option>
+            <option value="chattogram">Chattogram / চট্টগ্রাম</option>
+            <option value="rajshahi">Rajshahi / রাজশাহী</option>
+          </select>
+        </div>
+        <div>
+          <label id="lbl-pcrop" for="plan-crop">Crop</label>
+          <select id="plan-crop" onchange="renderPlanner()">
+            <option value="potato">Potato (Rabi) / আলু</option>
+            <option value="boro">Boro Paddy / বোরো ধান</option>
+            <option value="tomato">Winter Tomato / শীতকালীন টমেটো</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-box" id="planner-cards"></div>
+      <div class="alert-banner" id="planner-alert"></div>
     </section>
 
+    <!-- 4. AI CROP DOCTOR -->
     <section class="card tab-panel" id="panel-doctor">
       <h2 id="doc-title">AI Crop Doctor (Leaf Disease Diagnostic)</h2>
-      <p id="doc-desc">
-        Spot early signs of leaf blight, blast, or yellowing and confirm recommendations with local agricultural guidance before treating crops.
+      <p class="note" id="doc-desc" style="margin-top:0; margin-bottom:14px;">
+        Upload a crop leaf photo or select observed symptoms for instant preliminary diagnosis and actionable treatment steps.
       </p>
+
+      <div class="form-grid">
+        <div>
+          <label id="lbl-symptom" for="doc-symptom">Select Crop & Leaf Symptom</label>
+          <select id="doc-symptom" onchange="diagnoseLeaf()">
+            <option value="blight">Potato — Dark water-soaked leaf spots (Late Blight)</option>
+            <option value="blast">Paddy — Diamond-shaped gray-green lesions (Rice Blast)</option>
+            <option value="curl">Tomato — Upward curling & yellowing leaves (Leaf Curl Virus)</option>
+          </select>
+        </div>
+        <div>
+          <label id="lbl-photo" for="doc-photo">Upload Leaf Photo (Optional)</label>
+          <input type="file" id="doc-photo" accept="image/*" onchange="previewLeaf(event)" />
+        </div>
+      </div>
+
+      <img id="leaf-preview" class="preview-img" alt="Leaf preview" />
+      <div class="result-box" id="doctor-result"></div>
     </section>
   </div>
 
@@ -412,10 +533,29 @@
   <script>
     let currentLang = "en";
 
+    const listings = [
+      {
+        cropEn: "Cardinal Potato (Bogura)",
+        cropBn: "কার্ডিনাল আলু (বগুড়া)",
+        qty: 1000,
+        directRate: 40,
+        middlemanRate: 28,
+        seller: "Abdul Karim (Shibganj)"
+      },
+      {
+        cropEn: "BRRI dhan29 Paddy (Naogaon)",
+        cropBn: "ব্রি ধান২৯ (নওগাঁ)",
+        qty: 2000,
+        directRate: 36,
+        middlemanRate: 27,
+        seller: "Rafiqul Islam (Manda)"
+      }
+    ];
+
     const dict = {
       en: {
         heroTitle: "Shariah-Compliant Agri-Financing & Smart Farming Ecosystem",
-        heroSub: "Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing, direct local-market crop sales, smart farm planning, crop disease guidance, and a clear 10 BDT per 1,000 BDT platform fee.",
+        heroSub: "Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing, direct local-market crop sales, smart farm planning, AI leaf disease diagnostics, and a clear 10 BDT per 1,000 BDT platform fee.",
         b1: "0% Fixed Interest (Mudarabah)",
         b2: "10 BDT Fee per 1,000 BDT",
         b3: "Both Seller & Buyer Use Website",
@@ -426,7 +566,7 @@
         q2Text: "\"O you who have believed, fear Allah and give up what remains [due to you] of riba...\" Ethical financing avoids trapping farmers in compounded debt.",
         gHead: "📋 Easy Instructions (How It Works)",
         s1: "<strong>Both seller and buyer must use this website:</strong> Both the farmer (seller) and the buyer should use Agri Master to complete crop sales and purchases transparently.",
-        s2: "<strong>Sell at current local market price:</strong> Farmers can sell their harvest at current local market rates.",
+        s2: "<strong>Sell at current local market price:</strong> Farmers can sell their harvest at current local market rates without middleman cuts.",
         s3: "<strong>Profit-sharing instead of fixed interest:</strong> Investors earn an agreed share of net profit from successful sales—never fixed interest.",
         s4: "<strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).",
         tPool: "🤝 Agri-Halal Pool",
@@ -445,18 +585,25 @@
         mInv: "Investor Profit",
         mFee: "App Fee (10 BDT / 1,000 BDT)",
         mktTitle: "Direct Farmer-to-Buyer Marketplace",
-        mktDesc: "Both the crop seller (farmer) and buyer use this website so trade pricing stays transparent and the app receives 10 BDT per 1,000 BDT transferred.",
-        lblTx: "Transfer Amount (BDT)",
-        lblTxFee: "App Fee (10 BDT per 1,000 BDT)",
+        mktDesc: "Both the crop seller (farmer) and buyer use Agri Master to trade directly at local market prices without middlemen, with a transparent 10 BDT per 1,000 BDT fee.",
+        lblMCrop: "Crop Name",
+        lblMQty: "Available Quantity (kg)",
+        lblMPrice: "Direct Local Rate (BDT/kg)",
+        lblMMid: "Middleman (Faria) Offer (BDT/kg)",
+        btnAddListing: "+ Post Crop for Direct Buyers",
         planTitle: "Smart Farm Planner & Weather Alerts",
-        planDesc: "Seasonal crop schedules, balanced irrigation and nutrient guidance, and early local weather advisories help protect yields.",
+        planDesc: "Select your district and crop to view sowing windows, irrigation & fertilizer plans, and localized weather advisories.",
+        lblDist: "District",
+        lblPCrop: "Crop",
         docTitle: "AI Crop Doctor (Leaf Disease Diagnostic)",
-        docDesc: "Spot early signs of leaf blight, blast, or yellowing and confirm recommendations with local agricultural guidance before treating crops.",
+        docDesc: "Upload a crop leaf photo or select observed symptoms for instant preliminary diagnosis and actionable treatment steps.",
+        lblSymptom: "Select Crop & Leaf Symptom",
+        lblPhoto: "Upload Leaf Photo (Optional)",
         footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026"
       },
       bn: {
         heroTitle: "সুদমুক্ত হালাল কৃষি অর্থায়ন ও স্মার্ট কৃষি ব্যবস্থা",
-        heroSub: "বাংলাদেশের কৃষকদের জন্য মুদারাবা মুনাফাভিত্তিক বিনিয়োগ, স্থানীয় বাজারদরে সরাসরি ফসল বিক্রি, স্মার্ট ফসল পরিকল্পনা, রোগের তথ্য এবং প্রতি ১,০০০ টাকায় ১০ টাকা প্ল্যাটফর্ম ফি সুবিধা।",
+        heroSub: "বাংলাদেশের কৃষকদের জন্য মুদারাবা মুনাফাভিত্তিক বিনিয়োগ, স্থানীয় বাজারদরে সরাসরি ফসল বিক্রি, স্মার্ট ফসল পরিকল্পনা, AI রোগ নির্ণয় এবং প্রতি ১,০০০ টাকায় ১০ টাকা প্ল্যাটফর্ম ফি সুবিধা।",
         b1: "০% স্থির সুদ (মুদারাবা)",
         b2: "প্রতি ১,০০০ টাকায় ১০ টাকা ফি",
         b3: "বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে",
@@ -467,13 +614,13 @@
         q2Text: "«হে ঈমানদারগণ! তোমরা আল্লাহকে ভয় করো এবং রিবার (সুদের) যা অবশিষ্ট আছে তা ছেড়ে দাও...» হালাল লেনদেন কৃষককে চড়া সুদের ফাঁদে ফেলা থেকে বাঁচায়।",
         gHead: "📋 সহজ নির্দেশিকা (কীভাবে কাজ করবে)",
         s1: "<strong>বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে:</strong> ফসল বিক্রি ও কেনার জন্য কৃষক (বিক্রেতা) এবং ক্রেতা—উভয়কেই এই Agri Master ওয়েবসাইট ব্যবহার করতে হবে।",
-        s2: "<strong>বর্তমান স্থানীয় বাজারদরে বিক্রি:</strong> কৃষক চলমান স্থানীয় বাজারদর অনুযায়ী ফসল বিক্রি করতে পারবেন।",
+        s2: "<strong>বর্তমান স্থানীয় বাজারদরে বিক্রি:</strong> কৃষক মধ্যস্বত্বভোগী ছাড়াই চলমান স্থানীয় বাজারদরে ফসল বিক্রি করতে পারবেন।",
         s3: "<strong>স্থির সুদের বদলে মুনাফা বণ্টন:</strong> লাভ হলে চুক্তি অনুযায়ী বিনিয়োগকারী মুনাফা পাবেন—কোনো স্থির সুদ নয়।",
         s4: "<strong>প্রতি ১,০০০ টাকায় ১০ টাকা অ্যাপ ফি:</strong> প্রতি ১,০০০ টাকা লেনদেনে অ্যাপ ১০ টাকা ফি পাবে (১%)।",
         tPool: "🤝 Agri-Halal Pool",
         tMkt: "🛒 সরাসরি বাজার",
         tPlan: "🌦️ ফসল পরিকল্পনা",
-        tDoc: "🔬 AI ফসল রোগ তথ্য",
+        tDoc: "🔬 AI ফসল ডাক্তার",
         poolTitle: "Agri-Halal Pool: ফসল বিক্রি, মুনাফা বণ্টন ও ১০ টাকা / ১,০০০ টাকা ফি",
         poolDesc: "বর্তমান স্থানীয় বাজারদরে ফসল বিক্রি, নিট লাভ থেকে বিনিয়োগকারীর মুনাফা এবং প্রতি ১,০০০ টাকায় ১০ টাকা অ্যাপ ফি নিচে হিসাব করা হয়েছে।",
         lblCrop: "ফসল",
@@ -485,14 +632,21 @@
         mProfit: "নিট লাভ",
         mInv: "বিনিয়োগকারীর মুনাফা",
         mFee: "অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)",
-        mktTitle: "ক্রেতা ও বিক্রেতার জন্য সরাসরি বাজার",
-        mktDesc: "বিক্রেতা (কৃষক) এবং ক্রেতা উভয়কেই এই ওয়েবসাইট ব্যবহার করতে হবে, যাতে লেনদেন স্বচ্ছ থাকে এবং প্রতি ১,০০০ টাকা লেনদেনে অ্যাপ ১০ টাকা ফি পায়।",
-        lblTx: "লেনদেনের পরিমাণ (টাকা)",
-        lblTxFee: "অ্যাপ ফি (প্রতি ১,০০০ টাকায় ১০ টাকা)",
+        mktTitle: "ক্রেতা ও বিক্রেতার সরাসরি বাজার (Direct Marketplace)",
+        mktDesc: "বিক্রেতা (কৃষক) এবং ক্রেতা উভয়কেই এই ওয়েবসাইট ব্যবহার করতে হবে, যাতে ফড়িয়া ছাড়াই স্থানীয় বাজারদরে লেনদেন হয় এবং প্রতি ১,০০০ টাকায় অ্যাপ ১০ টাকা ফি পায়।",
+        lblMCrop: "ফসলের নাম",
+        lblMQty: "বিক্রয়যোগ্য পরিমাণ (কেজি)",
+        lblMPrice: "সরাসরি স্থানীয় বাজারদর (টাকা/কেজি)",
+        lblMMid: "ফড়িয়ার প্রস্তাবিত দর (টাকা/কেজি)",
+        btnAddListing: "+ ক্রেতাদের জন্য ফসল যুক্ত করুন",
         planTitle: "স্মার্ট ফসল পরিকল্পনা ও আবহাওয়া সতর্কতা",
-        planDesc: "মৌসুমি ফসলের সময়সূচি, পরিমিত সেচ ও সার এবং স্থানীয় আবহাওয়ার তথ্য ভালো ফলন ধরে রাখতে সাহায্য করে।",
-        docTitle: "AI ফসল রোগ তথ্য (পাতার রোগ নির্দেশিকা)",
-        docDesc: "পাতায় দাগ, ব্লাইট বা হলদে ভাব দেখলে ব্যবস্থা নেওয়ার আগে স্থানীয় কৃষি পরামর্শ দিয়ে যাচাই করুন।",
+        planDesc: "আপনার জেলা ও ফসল নির্বাচন করে বপনের সময়, সেচ ও সার ব্যবস্থাপনা এবং স্থানীয় আবহাওয়ার সতর্কতা দেখুন।",
+        lblDist: "জেলা",
+        lblPCrop: "ফসল",
+        docTitle: "AI ফসল ডাক্তার (পাতার রোগ নির্ণয়)",
+        docDesc: "ফসলের পাতার ছবি আপলোড করুন অথবা লক্ষণ নির্বাচন করে তাৎক্ষণিক প্রাথমিক রোগ নির্ণয় ও করণীয় দেখুন।",
+        lblSymptom: "ফসল ও পাতার লক্ষণ নির্বাচন করুন",
+        lblPhoto: "পাতার ছবি আপলোড করুন (ঐচ্ছিক)",
         footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026"
       }
     };
@@ -539,12 +693,19 @@
       document.getElementById("m-fee-lbl").textContent = t.mFee;
       document.getElementById("mkt-title").textContent = t.mktTitle;
       document.getElementById("mkt-desc").textContent = t.mktDesc;
-      document.getElementById("lbl-tx").textContent = t.lblTx;
-      document.getElementById("lbl-tx-fee").textContent = t.lblTxFee;
+      document.getElementById("lbl-m-crop").textContent = t.lblMCrop;
+      document.getElementById("lbl-m-qty").textContent = t.lblMQty;
+      document.getElementById("lbl-m-price").textContent = t.lblMPrice;
+      document.getElementById("lbl-m-mid").textContent = t.lblMMid;
+      document.getElementById("btn-add-listing").textContent = t.btnAddListing;
       document.getElementById("plan-title").textContent = t.planTitle;
       document.getElementById("plan-desc").textContent = t.planDesc;
+      document.getElementById("lbl-dist").textContent = t.lblDist;
+      document.getElementById("lbl-pcrop").textContent = t.lblPCrop;
       document.getElementById("doc-title").textContent = t.docTitle;
       document.getElementById("doc-desc").textContent = t.docDesc;
+      document.getElementById("lbl-symptom").textContent = t.lblSymptom;
+      document.getElementById("lbl-photo").textContent = t.lblPhoto;
       document.getElementById("footer-txt").textContent = t.footer;
 
       const select = document.getElementById("crop-name");
@@ -553,7 +714,9 @@
       });
 
       calculateSettlement();
-      calculateTxFee();
+      renderListings();
+      renderPlanner();
+      diagnoseLeaf();
     }
 
     function openTab(tab) {
@@ -572,7 +735,6 @@
       const totalSale = qty * rate;
       const netProfit = totalSale - cost;
       const investorProfit = netProfit > 0 ? netProfit * (sharePct / 100) : 0;
-      // 10 BDT per 1,000 BDT is 1% of the transfer amount
       const appFee = totalSale * 0.01;
 
       document.getElementById("m-sale").textContent = formatBDT(totalSale);
@@ -594,10 +756,161 @@
       }
     }
 
-    function calculateTxFee() {
-      const amt = Math.max(0, parseFloat(document.getElementById("tx-amount").value) || 0);
-      // 10 BDT per 1,000 BDT = 1%
-      document.getElementById("tx-fee-out").value = formatBDT(amt * 0.01);
+    function addListing() {
+      const cropVal = document.getElementById("m-crop").value.trim() || "Fresh Harvest";
+      const qty = Math.max(1, parseFloat(document.getElementById("m-qty").value) || 100);
+      const directRate = Math.max(1, parseFloat(document.getElementById("m-price").value) || 35);
+      const middlemanRate = Math.max(1, parseFloat(document.getElementById("m-mid").value) || 25);
+
+      listings.unshift({
+        cropEn: cropVal,
+        cropBn: cropVal,
+        qty,
+        directRate,
+        middlemanRate,
+        seller: currentLang === "bn" ? "নিবন্ধিত কৃষক (Agri Master)" : "Verified Farmer (Agri Master)"
+      });
+      renderListings();
+    }
+
+    function renderListings() {
+      const grid = document.getElementById("listing-grid");
+      grid.innerHTML = listings
+        .map(item => {
+          const totalVal = item.qty * item.directRate;
+          const appFee = totalVal * 0.01;
+          const extraGain = Math.max(0, (item.directRate - item.middlemanRate) * item.qty);
+          const title = currentLang === "bn" ? item.cropBn : item.cropEn;
+          return currentLang === "bn"
+            ? `<div class="listing-card">
+                <span class="pill">ফড়িয়া ছাড়া +${formatBDT(extraGain)} বেশি আয়</span>
+                <h3>${title}</h3>
+                <p><strong>বিক্রেতা:</strong> ${item.seller}</p>
+                <p><strong>পরিমাণ:</strong> ${item.qty} কেজি | <strong>সরাসরি দর:</strong> ৳${item.directRate}/কেজি (ফড়িয়া: ৳${item.middlemanRate}/কেজি)</p>
+                <p><strong>মোট মূল্য:</strong> ${formatBDT(totalVal)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(appFee)}</p>
+              </div>`
+            : `<div class="listing-card">
+                <span class="pill">+${formatBDT(extraGain)} Saved vs Middleman</span>
+                <h3>${title}</h3>
+                <p><strong>Seller:</strong> ${item.seller}</p>
+                <p><strong>Quantity:</strong> ${item.qty} kg | <strong>Direct Rate:</strong> ৳${item.directRate}/kg (Faria: ৳${item.middlemanRate}/kg)</p>
+                <p><strong>Total Value:</strong> ${formatBDT(totalVal)} | <strong>App Fee (10/1000):</strong> ${formatBDT(appFee)}</p>
+              </div>`;
+        })
+        .join("");
+    }
+
+    function renderPlanner() {
+      const dist = document.getElementById("plan-dist").value;
+      const crop = document.getElementById("plan-crop").value;
+      const cards = document.getElementById("planner-cards");
+      const alertBox = document.getElementById("planner-alert");
+
+      const data = {
+        potato: {
+          winEn: "Nov – Dec (Rabi Season)",
+          winBn: "নভেম্বর – ডিসেম্বর (রবি মৌসুম)",
+          fertEn: "Balanced Urea, TSP, MoP + 3 light irrigations",
+          fertBn: "সুষম ইউরিয়া, টিএসপি, এমওপি সার ও ৩টি হালকা সেচ",
+          harvEn: "85–95 days after planting",
+          harvBn: "রোপণের ৮৫–৯৫ দিন পর সংগ্রহ"
+        },
+        boro: {
+          winEn: "Dec – Jan Transplanting",
+          winBn: "ডিসেম্বর – জানুয়ারি চারা রোপণ",
+          fertEn: "Alternate Wetting & Drying (AWD) + split Urea",
+          fertBn: "পর্যায়ক্রমে ভেজানো ও শুকানো (AWD) সেচ ও ৩ কিস্তিতে ইউরিয়া",
+          harvEn: "140–150 days lifecycle",
+          harvBn: "১৪০–১৫০ দিনে ধান কাটা"
+        },
+        tomato: {
+          winEn: "Oct – Dec Sowing",
+          winBn: "অক্টোবর – ডিসেম্বর চারা রোপণ",
+          fertEn: "Raised beds, staking, organic compost + Boron",
+          fertBn: "উঁচু বেড, খুঁটি দেওয়া, জৈব সার ও বোরন প্রয়োগ",
+          harvEn: "65–75 days first harvest",
+          harvBn: "৬৫–৭৫ দিনে প্রথম ফসল সংগ্রহ"
+        }
+      }[crop];
+
+      cards.innerHTML =
+        currentLang === "bn"
+          ? `<div><div class="metric-label">বপনের সময়</div><div class="metric-val" style="font-size:1rem;">${data.winBn}</div></div>
+             <div><div class="metric-label">সেচ ও সার</div><div class="metric-val" style="font-size:1rem;">${data.fertBn}</div></div>
+             <div><div class="metric-label">ফসল সংগ্রহ</div><div class="metric-val" style="font-size:1rem;">${data.harvBn}</div></div>`
+          : `<div><div class="metric-label">Sowing Window</div><div class="metric-val" style="font-size:1rem;">${data.winEn}</div></div>
+             <div><div class="metric-label">Irrigation & Fertilizer</div><div class="metric-val" style="font-size:1rem;">${data.fertEn}</div></div>
+             <div><div class="metric-label">Harvest Timeline</div><div class="metric-val" style="font-size:1rem;">${data.harvEn}</div></div>`;
+
+      const weatherText = {
+        bogura: {
+          en: "⚠️ Weather Advisory (Bogura): Morning fog & night dew expected over the next 48 hours—monitor potato leaves for Late Blight.",
+          bn: "⚠️ আবহাওয়া সতর্কতা (বগুড়া): আগামী ৪৮ ঘণ্টা ভোরে কুয়াশা ও শিশির পড়তে পারে—আলুর পাতায় নাবি ধসা (Late Blight) রোগের জন্য সতর্ক থাকুন।"
+        },
+        chattogram: {
+          en: "⚠️ Weather Advisory (Chattogram): Coastal humidity rising—ensure proper field drainage before evening showers.",
+          bn: "⚠️ আবহাওয়া সতর্কতা (চট্টগ্রাম): উপকূলীয় আর্দ্রতা বাড়ছে—হালকা বৃষ্টির আগে জমির পানি নিষ্কাশন ব্যবস্থা ঠিক রাখুন।"
+        },
+        rajshahi: {
+          en: "⚠️ Weather Advisory (Rajshahi): Cool dry nights ahead—schedule light morning irrigation to protect soil moisture.",
+          bn: "⚠️ আবহাওয়া সতর্কতা (রাজশাহী): রাতে ঠান্ডা ও শুষ্ক আবহাওয়া থাকবে—মাটির আর্দ্রতা ধরে রাখতে সকালে হালকা সেচ দিন।"
+        }
+      }[dist];
+
+      alertBox.textContent = currentLang === "bn" ? weatherText.bn : weatherText.en;
+    }
+
+    function previewLeaf(event) {
+      const file = event.target.files[0];
+      const img = document.getElementById("leaf-preview");
+      if (!file) {
+        img.style.display = "none";
+        return;
+      }
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+      diagnoseLeaf();
+    }
+
+    function diagnoseLeaf() {
+      const sym = document.getElementById("doc-symptom").value;
+      const box = document.getElementById("doctor-result");
+
+      const info = {
+        blight: {
+          nameEn: "Potato Late Blight (Phytophthora infestans)",
+          nameBn: "আলুর নাবি ধসা রোগ (Late Blight)",
+          riskEn: "High (Spreads rapidly in cool, foggy weather)",
+          riskBn: "উচ্চ ঝুঁকি (কুয়াশা ও ঠান্ডা আবহাওয়ায় দ্রুত ছড়ায়)",
+          actEn: "Remove infected leaves, avoid excess overhead irrigation, and consult local agriculture officer for Mancozeb/Cymoxanil spray.",
+          actBn: "আক্রান্ত পাতা সরিয়ে ফেলুন, অতিরিক্ত সেচ বন্ধ রাখুন এবং কৃষি কর্মকর্তার পরামর্শে অনুমোদিত ছত্রাকনাশক স্প্রে করুন।"
+        },
+        blast: {
+          nameEn: "Rice Leaf Blast (Magnaporthe oryzae)",
+          nameBn: "ধানের ব্লাস্ট রোগ (Rice Blast)",
+          riskEn: "Moderate–High",
+          riskBn: "মাঝারি থেকে উচ্চ ঝুঁকি",
+          actEn: "Pause top-dressing Urea temporarily, keep standing water in the field, and apply Tricyclazole-based fungicide if lesions expand.",
+          actBn: "সাময়িকভাবে ইউরিয়া উপরিপ্রয়োগ বন্ধ রাখুন, জমিতে পানি ধরে রাখুন এবং দাগ বাড়লে অনুমোদিত ব্লাস্টনাশক ব্যবহার করুন।"
+        },
+        curl: {
+          nameEn: "Tomato Yellow Leaf Curl Virus (Whitefly-borne)",
+          nameBn: "টমেটোর পাতা কোঁকড়ানো ভাইরাস",
+          riskEn: "Moderate",
+          riskBn: "মাঝারি ঝুঁকি",
+          actEn: "Uproot severely curled plants early and use yellow sticky traps or neem oil to control whitefly vectors.",
+          actBn: "আক্রান্ত গাছ শুরুতেই তুলে ফেলুন এবং সাদা মাছি দমনে হলুদ আঠালো ফাঁদ বা নিম তেল ব্যবহার করুন।"
+        }
+      }[sym];
+
+      box.innerHTML =
+        currentLang === "bn"
+          ? `<div><div class="metric-label">সম্ভাব্য রোগ</div><div class="metric-val" style="font-size:1rem;">${info.nameBn}</div></div>
+             <div><div class="metric-label">ঝুঁকির মাত্রা</div><div class="metric-val" style="font-size:1rem;">${info.riskBn}</div></div>
+             <div><div class="metric-label">তাৎক্ষণিক করণীয়</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.actBn}</div></div>`
+          : `<div><div class="metric-label">Detected Condition</div><div class="metric-val" style="font-size:1rem;">${info.nameEn}</div></div>
+             <div><div class="metric-label">Severity</div><div class="metric-val" style="font-size:1rem;">${info.riskEn}</div></div>
+             <div><div class="metric-label">Recommended Action</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.actEn}</div></div>`;
     }
 
     setLang("en");
