@@ -144,7 +144,7 @@
     .card h3 {
       font-size: 1.05rem;
       color: var(--primary-dark);
-      margin-top: 14px;
+      margin-top: 16px;
       margin-bottom: 10px;
     }
 
@@ -260,6 +260,55 @@
     .metric-val {
       font-size: 1.15rem;
       font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .compare-box {
+      background: #f9fcf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .compare-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .compare-card.best {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .price-table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--soft);
       color: var(--primary-dark);
     }
 
@@ -519,9 +568,9 @@
 
     <!-- 3. FARM PLANNER -->
     <section class="card tab-panel" id="panel-planner">
-      <h2 id="plan-title">Smart Farm Planner, Soil Suitability & Weather Alerts</h2>
+      <h2 id="plan-title">Smart Farm Planner, Investment & Profit, Crop Comparison & Input Prices</h2>
       <p class="note" id="plan-desc" style="margin-top:0; margin-bottom:14px;">
-        Enter land amount and soil type to see area suitability (%) for your selected crop, risk level, and regular weather-based advice.
+        Enter land amount and soil type to see area suitability (%), risk level, estimated investment & profit, December/January Potato vs. Boro Rice comparison, weather-based advice, and fertilizer/insecticide prices.
       </p>
 
       <div class="form-grid">
@@ -576,8 +625,45 @@
       </div>
 
       <div class="result-box" id="planner-cards"></div>
+      <div class="result-box" id="planner-finance-cards"></div>
       <div class="result-box" id="planner-plan-details"></div>
       <div class="alert-banner" id="planner-alert"></div>
+
+      <!-- DECEMBER / JANUARY POTATO VS BORO RICE COMPARISON -->
+      <div class="compare-box" style="margin-top:16px;">
+        <h3 id="cmp-title" style="margin-top:0;">⚖️ December / January Decision: Potato vs. Boro Rice Comparison</h3>
+        <div class="form-grid" style="margin-bottom:8px;">
+          <div>
+            <label id="lbl-cmp-month" for="cmp-month">Select Planting / Decision Window</label>
+            <select id="cmp-month" onchange="renderCropComparison()">
+              <option value="dec" data-en="December (Early/Mid Rabi Window)" data-bn="ডিসেম্বর (রবি মৌসুমের সময়)">December (Early/Mid Rabi Window)</option>
+              <option value="jan" data-en="January (Late Rabi / Boro Transplanting Window)" data-bn="জানুয়ারি (বোরো রোপণ ও শেষ রবি সময়)">January (Late Rabi / Boro Transplanting Window)</option>
+            </select>
+          </div>
+        </div>
+        <div class="compare-grid" id="crop-compare-grid"></div>
+      </div>
+
+      <!-- FERTILIZER & INSECTICIDE PRICES SECTION -->
+      <div class="compare-box" style="margin-top:16px;">
+        <h3 id="price-title" style="margin-top:0;">🧪 Fertilizer & Insecticide Price Reference (সার ও কীটনাশকের দর)</h3>
+        <p class="note" id="price-note" style="margin-top:0; margin-bottom:10px;">
+          Indicative benchmark prices in Bangladesh (govt. subsidized/reference rates for major fertilizers and typical retail ranges for crop protection inputs; actual local shop prices may vary slightly by brand and area).
+        </p>
+        <div class="price-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-item">Input Item (সার / কীটনাশক)</th>
+                <th id="th-unit">Unit</th>
+                <th id="th-price">Approx. Price (BDT)</th>
+                <th id="th-use">Main Role</th>
+              </tr>
+            </thead>
+            <tbody id="input-price-tbody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- 4. AI CROP DOCTOR -->
@@ -678,14 +764,22 @@
         lblMPrice: "Direct Local Rate (BDT/kg)",
         lblMMid: "Middleman (Faria) Offer (BDT/kg)",
         btnAddListing: "+ Post Crop for Direct Buyers",
-        planTitle: "Smart Farm Planner, Soil Suitability & Weather Alerts",
-        planDesc: "Enter land amount and soil type to see area suitability (%) for your selected crop, risk level, and regular weather-based advice.",
+        planTitle: "Smart Farm Planner, Investment & Profit, Crop Comparison & Input Prices",
+        planDesc: "Enter land amount and soil type to see area suitability (%), risk level, estimated investment & profit, December/January Potato vs. Boro Rice comparison, weather-based advice, and fertilizer/insecticide prices.",
         lblDist: "District",
         lblPCrop: "Crop",
         lblLandAmt: "Land Amount",
         lblLandUnit: "Land Unit",
         lblSoilType: "Soil Type (Kemon Jomi)",
         lblWeatherMode: "Weather Condition (Auto-Updates Advice)",
+        cmpTitle: "⚖️ December / January Decision: Potato vs. Boro Rice Comparison",
+        lblCmpMonth: "Select Planting / Decision Window",
+        priceTitle: "🧪 Fertilizer & Insecticide Price Reference (সার ও কীটনাশকের দর)",
+        priceNote: "Indicative benchmark prices in Bangladesh (reference rates for major fertilizers and typical retail ranges for crop protection inputs; actual local shop prices may vary slightly by brand and area).",
+        thItem: "Input Item (সার / কীটনাশক)",
+        thUnit: "Unit",
+        thPrice: "Approx. Price (BDT)",
+        thUse: "Main Role",
         docTitle: "AI Crop Doctor (Leaf Disease Diagnostic)",
         docDesc: "Upload a crop leaf photo or select observed symptoms for instant preliminary diagnosis and actionable treatment steps.",
         lblSymptom: "Select Crop & Leaf Symptom",
@@ -736,14 +830,22 @@
         lblMPrice: "সরাসরি স্থানীয় বাজারদর (টাকা/কেজি)",
         lblMMid: "ফড়িয়ার প্রস্তাবিত দর (টাকা/কেজি)",
         btnAddListing: "+ ক্রেতাদের জন্য ফসল যুক্ত করুন",
-        planTitle: "স্মার্ট ফসল পরিকল্পনা, মাটির অনুকূলতা ও আবহাওয়া সতর্কতা",
-        planDesc: "জমির পরিমাণ ও মাটির ধরন দিলে ওই এলাকায় ফসলটির জন্য মাটি কত শতাংশ অনুকূল, ঝুঁকির মাত্রা এবং আবহাওয়া অনুযায়ী নিয়মিত পরামর্শ দেখা যাবে।",
+        planTitle: "স্মার্ট ফসল পরিকল্পনা, বিনিয়োগ ও লাভ, ফসল তুলনা ও সার/কীটনাশকের দর",
+        planDesc: "জমির পরিমাণ ও মাটির ধরন দিলে অনুকূলতার %, ঝুঁকি, আনুমানিক বিনিয়োগ ও লাভ, ডিসেম্বর/জানুয়ারি আলু বনাম বোরো ধান তুলনা, আবহাওয়া পরামর্শ এবং সার ও কীটনাশকের দর দেখা যাবে।",
         lblDist: "জেলা",
         lblPCrop: "ফসল",
         lblLandAmt: "জমির পরিমাণ",
         lblLandUnit: "জমির একক",
         lblSoilType: "কেমন জমি (মাটির ধরন)",
         lblWeatherMode: "আবহাওয়ার অবস্থা (পরামর্শ নিয়মিত বদলাবে)",
+        cmpTitle: "⚖️ ডিসেম্বর / জানুয়ারি সিদ্ধান্ত: আলু বনাম বোরো ধান তুলনা",
+        lblCmpMonth: "মাস / রোপণের সময় নির্বাচন করুন",
+        priceTitle: "🧪 সার ও কীটনাশকের দর (Fertilizer & Insecticide Price Reference)",
+        priceNote: "বাংলাদেশের প্রচলিত রেফারেন্স/আনুমানিক দর (প্রধান সার ও ফসল সুরক্ষার সাধারণ খুচরা রেঞ্জ; এলাকা ও ব্র্যান্ডভেদে স্থানীয় দোকানে কিছুটা কমবেশি হতে পারে)।",
+        thItem: "সার / কীটনাশক",
+        thUnit: "একক",
+        thPrice: "আনুমানিক দর (টাকা)",
+        thUse: "মূল কাজ",
         docTitle: "AI ফসল ডাক্তার (পাতার রোগ নির্ণয়)",
         docDesc: "ফসলের পাতার ছবি আপলোড করুন অথবা লক্ষণ নির্বাচন করে তাৎক্ষণিক প্রাথমিক রোগ নির্ণয় ও করণীয় দেখুন।",
         lblSymptom: "ফসল ও পাতার লক্ষণ নির্বাচন করুন",
@@ -753,7 +855,7 @@
     };
 
     function formatBDT(val) {
-      return "৳" + val.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      return "৳" + Math.round(val).toLocaleString("en-US");
     }
 
     function toggleThirdInvestor() {
@@ -818,13 +920,21 @@
       document.getElementById("lbl-land-unit").textContent = t.lblLandUnit;
       document.getElementById("lbl-soil-type").textContent = t.lblSoilType;
       document.getElementById("lbl-weather-mode").textContent = t.lblWeatherMode;
+      document.getElementById("cmp-title").textContent = t.cmpTitle;
+      document.getElementById("lbl-cmp-month").textContent = t.lblCmpMonth;
+      document.getElementById("price-title").textContent = t.priceTitle;
+      document.getElementById("price-note").textContent = t.priceNote;
+      document.getElementById("th-item").textContent = t.thItem;
+      document.getElementById("th-unit").textContent = t.thUnit;
+      document.getElementById("th-price").textContent = t.thPrice;
+      document.getElementById("th-use").textContent = t.thUse;
       document.getElementById("doc-title").textContent = t.docTitle;
       document.getElementById("doc-desc").textContent = t.docDesc;
       document.getElementById("lbl-symptom").textContent = t.lblSymptom;
       document.getElementById("lbl-photo").textContent = t.lblPhoto;
       document.getElementById("footer-txt").textContent = t.footer;
 
-      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode"].forEach(id => {
+      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode", "cmp-month"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         Array.from(el.options).forEach(opt => {
@@ -838,6 +948,8 @@
       calculateSettlement();
       renderListings();
       renderPlanner();
+      renderCropComparison();
+      renderInputPrices();
       diagnoseLeaf();
     }
 
@@ -956,7 +1068,7 @@
       const soilType = document.getElementById("soil-type").value;
       const weatherMode = document.getElementById("weather-mode").value;
 
-      // Convert Bigha to Acre approx (1 Bigha ~ 0.33 Acre in Bangladesh standard reference)
+      // 1 Bigha ~ 0.33 Acre in Bangladesh standard reference
       const acres = landUnit === "acre" ? landAmt : landAmt * 0.33;
 
       const suitabilityMatrix = {
@@ -978,6 +1090,18 @@
       };
 
       const suitabilityPct = suitabilityMatrix[dist][crop][soilType];
+      const suitabilityFactor = suitabilityPct / 100;
+
+      // Benchmark per-acre investment and gross revenue estimates in BDT
+      const econBase = {
+        potato: { invPerAcre: 115000, revPerAcre: 235000 },
+        boro: { invPerAcre: 78000, revPerAcre: 122000 },
+        tomato: { invPerAcre: 95000, revPerAcre: 185000 }
+      }[crop];
+
+      const estInvestment = econBase.invPerAcre * acres;
+      const estRevenue = econBase.revPerAcre * acres * (0.75 + 0.25 * suitabilityFactor);
+      const estProfit = estRevenue - estInvestment;
 
       const riskMap = {
         dec_dry_fog: {
@@ -1041,6 +1165,15 @@
              <div><div class="metric-label">Area Soil Suitability</div><div class="metric-val" style="font-size:1.15rem;">${suitabilityPct}% Favourable</div></div>
              <div><div class="metric-label">Risk Level</div><div class="metric-val" style="font-size:1rem;">${riskMap.en}</div></div>`;
 
+      document.getElementById("planner-finance-cards").innerHTML =
+        currentLang === "bn"
+          ? `<div><div class="metric-label">আনুমানিক বিনিয়োগ (খরচ)</div><div class="metric-val">${formatBDT(estInvestment)}</div></div>
+             <div><div class="metric-label">সম্ভাব্য মোট আয়</div><div class="metric-val">${formatBDT(estRevenue)}</div></div>
+             <div><div class="metric-label">সম্ভাব্য নিট লাভ</div><div class="metric-val">${formatBDT(estProfit)}</div></div>`
+          : `<div><div class="metric-label">Est. Money to Invest</div><div class="metric-val">${formatBDT(estInvestment)}</div></div>
+             <div><div class="metric-label">Expected Gross Return</div><div class="metric-val">${formatBDT(estRevenue)}</div></div>
+             <div><div class="metric-label">Expected Net Profit</div><div class="metric-val">${formatBDT(estProfit)}</div></div>`;
+
       document.getElementById("planner-plan-details").innerHTML =
         currentLang === "bn"
           ? `<div><div class="metric-label">মৌসুম ও সময়</div><div class="metric-val" style="font-size:1rem;">${planInfo.winBn}</div></div>
@@ -1067,6 +1200,112 @@
 
       document.getElementById("planner-alert").textContent =
         currentLang === "bn" ? weatherAdvice.bn : weatherAdvice.en;
+    }
+
+    function renderCropComparison() {
+      const month = document.getElementById("cmp-month").value;
+      const grid = document.getElementById("crop-compare-grid");
+
+      const potatoBest = month === "dec";
+      const riceBest = month === "jan";
+
+      grid.innerHTML =
+        currentLang === "bn"
+          ? `<div class="compare-card ${potatoBest ? "best" : ""}">
+              <span class="pill">${potatoBest ? "ডিসেম্বরে বেশি উপযোগী (উচ্চ মুনাফা সম্ভাবনা)" : "জানুয়ারিতে দেরি হয়ে যায়"}</span>
+              <h3>🥔 আলু (Potato — রবি মৌসুম)</h3>
+              <p><strong>সময়:</strong> নভেম্বর–ডিসেম্বর লাগানো ভালো; জানুয়ারিতে লাগালে ফলন ও সংরক্ষণে ঝুঁকি বাড়ে।</p>
+              <p><strong>বিনিয়োগ ও লাভ:</strong> প্রতি একরে খরচ তুলনামূলক বেশি হলেও নিট মুনাফার সম্ভাবনা সাধারণত বোরো ধানের চেয়ে বেশি থাকে (বাজারদর ও নাবি ধসা নিয়ন্ত্রণের ওপর নির্ভরশীল)।</p>
+            </div>
+            <div class="compare-card ${riceBest ? "best" : ""}">
+              <span class="pill">${riceBest ? "জানুয়ারিতে নিরাপদ ও মানানসই" : "বিকল্প / সেচনির্ভর ফসল"}</span>
+              <h3>🌾 বোরো ধান (Boro Rice)</h3>
+              <p><strong>সময়:</strong> ডিসেম্বর–জানুয়ারি চারা রোপণের উপযুক্ত সময়।</p>
+              <p><strong>বিনিয়োগ ও লাভ:</strong> প্রতি একরে খরচ আলুর চেয়ে তুলনামূলক কম ও খাদ্যনিরাপত্তায় স্থিতিশীল, তবে সেচ ও সারের খরচ হিসেবে নিট লাভ সাধারণত পরিমিত থাকে।</p>
+            </div>`
+          : `<div class="compare-card ${potatoBest ? "best" : ""}">
+              <span class="pill">${potatoBest ? "Better in December (Higher Profit Potential)" : "Late in January (Higher Yield Risk)"}</span>
+              <h3>🥔 Potato (Rabi Crop)</h3>
+              <p><strong>Timing:</strong> Best planted Nov–Dec; January planting faces shorter optimal growth and storage risk.</p>
+              <p><strong>Investment & Profit:</strong> Higher upfront seed/input cost per acre than rice, but typically higher net profit potential when blight and market price are managed well.</p>
+            </div>
+            <div class="compare-card ${riceBest ? "best" : ""}">
+              <span class="pill">${riceBest ? "Strong Fit for January Transplanting" : "Steady Alternative (Irrigation-Dependent)"}</span>
+              <h3>🌾 Boro Rice (Paddy)</h3>
+              <p><strong>Timing:</strong> Well-suited for Dec–Jan transplanting across irrigated zones.</p>
+              <p><strong>Investment & Profit:</strong> Lower per-acre capital requirement than potato and reliable demand, though net profit per acre is usually more moderate after irrigation and fertilizer costs.</p>
+            </div>`;
+    }
+
+    function renderInputPrices() {
+      const tbody = document.getElementById("input-price-tbody");
+      const rows = [
+        {
+          itemEn: "Urea Fertilizer (Reference)",
+          itemBn: "ইউরিয়া সার (রেফারেন্স দর)",
+          unitEn: "1 kg",
+          unitBn: "১ কেজি",
+          price: "৳27",
+          useEn: "Leaf & vegetative growth (nitrogen)",
+          useBn: "গাছের বৃদ্ধি ও পাতার সবুজ ভাব (নাইট্রোজেন)"
+        },
+        {
+          itemEn: "TSP Fertilizer (Reference)",
+          itemBn: "টিএসপি সার (রেফারেন্স দর)",
+          unitEn: "1 kg",
+          unitBn: "১ কেজি",
+          price: "৳27",
+          useEn: "Root development & early crop strength (phosphorus)",
+          useBn: "শিকড়ের গঠন ও শুরুর বৃদ্ধি (ফসফরাস)"
+        },
+        {
+          itemEn: "DAP Fertilizer (Reference)",
+          itemBn: "ডিএপি সার (রেফারেন্স দর)",
+          unitEn: "1 kg",
+          unitBn: "১ কেজি",
+          price: "৳20",
+          useEn: "Nitrogen + phosphorus supply at basal/early stage",
+          useBn: "শুরুতে নাইট্রোজেন ও ফসফরাস সরবরাহ"
+        },
+        {
+          itemEn: "MoP / Potash Fertilizer (Reference)",
+          itemBn: "এমওপি / পটাশ সার (রেফারেন্স দর)",
+          unitEn: "1 kg",
+          unitBn: "১ কেজি",
+          price: "৳21",
+          useEn: "Tuber/grain quality & stress tolerance (potassium)",
+          useBn: "কন্দ/দানা পুষ্ট করা ও রোগ প্রতিরোধ ক্ষমতা (পটাশ)"
+        },
+        {
+          itemEn: "Fungicide (Blight / Blast Protection)",
+          itemBn: "ছত্রাকনাশক (ধসা / ব্লাস্ট দমন)",
+          unitEn: "100 g / pack",
+          unitBn: "১০০ গ্রাম / প্যাকেট",
+          price: "৳140 – ৳260",
+          useEn: "Controls fungal leaf spots in humid/foggy weather",
+          useBn: "কুয়াশা বা আর্দ্র আবহাওয়ায় ছত্রাকজনিত দাগ দমন"
+        },
+        {
+          itemEn: "Insecticide / Sucking Pest Spray",
+          itemBn: "কীটনাশক (পোকা / শোষক পোকা দমন)",
+          unitEn: "100 ml bottle",
+          unitBn: "১০০ মিলি বোতল",
+          price: "৳130 – ৳240",
+          useEn: "Manages aphids, whiteflies, and stem/leaf pests",
+          useBn: "জাবপোকা, সাদা মাছি ও অন্যান্য পোকা দমন"
+        }
+      ];
+
+      tbody.innerHTML = rows
+        .map(
+          r => `<tr>
+            <td>${currentLang === "bn" ? r.itemBn : r.itemEn}</td>
+            <td>${currentLang === "bn" ? r.unitBn : r.unitEn}</td>
+            <td><strong>${r.price}</strong></td>
+            <td>${currentLang === "bn" ? r.useBn : r.useEn}</td>
+          </tr>`
+        )
+        .join("");
     }
 
     function previewLeaf(event) {
