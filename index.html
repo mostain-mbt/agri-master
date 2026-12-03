@@ -258,7 +258,7 @@
     }
 
     .metric-val {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--primary-dark);
     }
@@ -447,7 +447,7 @@
         </div>
       </div>
 
-      <h3 id="sub-inv-weights">Investor Capital Weightage (Auto-Normalized)</h3>
+      <h3 id="sub-inv-weights">Investor Capital Contribution (Auto-Proportional Profit Split)</h3>
       <div class="form-grid">
         <div>
           <label id="lbl-w1" for="w1">Investor 1 Capital (BDT)</label>
@@ -519,31 +519,64 @@
 
     <!-- 3. FARM PLANNER -->
     <section class="card tab-panel" id="panel-planner">
-      <h2 id="plan-title">Smart Farm Planner & Weather Alerts</h2>
+      <h2 id="plan-title">Smart Farm Planner, Soil Suitability & Weather Alerts</h2>
       <p class="note" id="plan-desc" style="margin-top:0; margin-bottom:14px;">
-        Select your district and crop to view sowing windows, irrigation & fertilizer plans, and localized weather advisories.
+        Enter land amount and soil type to see area suitability (%) for your selected crop, risk level, and regular weather-based advice.
       </p>
 
       <div class="form-grid">
         <div>
           <label id="lbl-dist" for="plan-dist">District</label>
           <select id="plan-dist" onchange="renderPlanner()">
-            <option value="bogura">Bogura / বগুড়া</option>
-            <option value="chattogram">Chattogram / চট্টগ্রাম</option>
-            <option value="rajshahi">Rajshahi / রাজশাহী</option>
+            <option value="bogura" data-en="Bogura" data-bn="বগুড়া">Bogura</option>
+            <option value="chattogram" data-en="Chattogram" data-bn="চট্টগ্রাম">Chattogram</option>
+            <option value="rajshahi" data-en="Rajshahi" data-bn="রাজশাহী">Rajshahi</option>
           </select>
         </div>
+
         <div>
           <label id="lbl-pcrop" for="plan-crop">Crop</label>
           <select id="plan-crop" onchange="renderPlanner()">
-            <option value="potato">Potato (Rabi) / আলু</option>
-            <option value="boro">Boro Paddy / বোরো ধান</option>
-            <option value="tomato">Winter Tomato / শীতকালীন টমেটো</option>
+            <option value="potato" data-en="Potato (Rabi)" data-bn="আলু (রবি)">Potato (Rabi)</option>
+            <option value="boro" data-en="Boro Paddy" data-bn="বোরো ধান">Boro Paddy</option>
+            <option value="tomato" data-en="Winter Tomato" data-bn="শীতকালীন টমেটো">Winter Tomato</option>
+          </select>
+        </div>
+
+        <div>
+          <label id="lbl-land-amt" for="land-amount">Land Amount</label>
+          <input type="number" id="land-amount" value="2" min="0.1" step="0.1" oninput="renderPlanner()" />
+        </div>
+
+        <div>
+          <label id="lbl-land-unit" for="land-unit">Land Unit</label>
+          <select id="land-unit" onchange="renderPlanner()">
+            <option value="bigha" data-en="Bigha" data-bn="বিঘা">Bigha</option>
+            <option value="acre" data-en="Acre" data-bn="একর">Acre</option>
+          </select>
+        </div>
+
+        <div>
+          <label id="lbl-soil-type" for="soil-type">Soil Type (Kemon Jomi)</label>
+          <select id="soil-type" onchange="renderPlanner()">
+            <option value="loam" data-en="Sandy Loam / Loam (Doash)" data-bn="দোআঁশ / বেলে-দোআঁশ">Sandy Loam / Loam (Doash)</option>
+            <option value="clay_loam" data-en="Clay Loam / Alluvial (Poli-Doash)" data-bn="পলি / এঁটেল-দোআঁশ">Clay Loam / Alluvial (Poli-Doash)</option>
+            <option value="terrace" data-en="Terrace / Heavy Clay (Atel)" data-bn="উঁচু বরেন্দ্র / এঁটেল মাটি">Terrace / Heavy Clay (Atel)</option>
+          </select>
+        </div>
+
+        <div>
+          <label id="lbl-weather-mode" for="weather-mode">Weather Condition (Auto-Updates Advice)</label>
+          <select id="weather-mode" onchange="renderPlanner()">
+            <option value="dec_dry_fog" data-en="Dec 2026 Outlook: Dry, Morning Fog & Slight Cool" data-bn="ডিসেম্বর ২০২৬ পূর্বাভাস: শুষ্ক, ভোরের কুয়াশা ও সামান্য শীত">Dec 2026 Outlook: Dry, Morning Fog & Slight Cool</option>
+            <option value="cold_dew" data-en="Cold Drop & Heavy Night Dew" data-bn="তাপমাত্রা কমে যাওয়া ও ভারী শিশির">Cold Drop & Heavy Night Dew</option>
+            <option value="rain_humidity" data-en="Sudden Rain & High Humidity" data-bn="হঠাৎ বৃষ্টি ও উচ্চ আর্দ্রতা">Sudden Rain & High Humidity</option>
           </select>
         </div>
       </div>
 
       <div class="result-box" id="planner-cards"></div>
+      <div class="result-box" id="planner-plan-details"></div>
       <div class="alert-banner" id="planner-alert"></div>
     </section>
 
@@ -645,10 +678,14 @@
         lblMPrice: "Direct Local Rate (BDT/kg)",
         lblMMid: "Middleman (Faria) Offer (BDT/kg)",
         btnAddListing: "+ Post Crop for Direct Buyers",
-        planTitle: "Smart Farm Planner & Weather Alerts",
-        planDesc: "Select your district and crop to view sowing windows, irrigation & fertilizer plans, and localized weather advisories.",
+        planTitle: "Smart Farm Planner, Soil Suitability & Weather Alerts",
+        planDesc: "Enter land amount and soil type to see area suitability (%) for your selected crop, risk level, and regular weather-based advice.",
         lblDist: "District",
         lblPCrop: "Crop",
+        lblLandAmt: "Land Amount",
+        lblLandUnit: "Land Unit",
+        lblSoilType: "Soil Type (Kemon Jomi)",
+        lblWeatherMode: "Weather Condition (Auto-Updates Advice)",
         docTitle: "AI Crop Doctor (Leaf Disease Diagnostic)",
         docDesc: "Upload a crop leaf photo or select observed symptoms for instant preliminary diagnosis and actionable treatment steps.",
         lblSymptom: "Select Crop & Leaf Symptom",
@@ -699,10 +736,14 @@
         lblMPrice: "সরাসরি স্থানীয় বাজারদর (টাকা/কেজি)",
         lblMMid: "ফড়িয়ার প্রস্তাবিত দর (টাকা/কেজি)",
         btnAddListing: "+ ক্রেতাদের জন্য ফসল যুক্ত করুন",
-        planTitle: "স্মার্ট ফসল পরিকল্পনা ও আবহাওয়া সতর্কতা",
-        planDesc: "আপনার জেলা ও ফসল নির্বাচন করে বপনের সময়, সেচ ও সার ব্যবস্থাপনা এবং স্থানীয় আবহাওয়ার সতর্কতা দেখুন।",
+        planTitle: "স্মার্ট ফসল পরিকল্পনা, মাটির অনুকূলতা ও আবহাওয়া সতর্কতা",
+        planDesc: "জমির পরিমাণ ও মাটির ধরন দিলে ওই এলাকায় ফসলটির জন্য মাটি কত শতাংশ অনুকূল, ঝুঁকির মাত্রা এবং আবহাওয়া অনুযায়ী নিয়মিত পরামর্শ দেখা যাবে।",
         lblDist: "জেলা",
         lblPCrop: "ফসল",
+        lblLandAmt: "জমির পরিমাণ",
+        lblLandUnit: "জমির একক",
+        lblSoilType: "কেমন জমি (মাটির ধরন)",
+        lblWeatherMode: "আবহাওয়ার অবস্থা (পরামর্শ নিয়মিত বদলাবে)",
         docTitle: "AI ফসল ডাক্তার (পাতার রোগ নির্ণয়)",
         docDesc: "ফসলের পাতার ছবি আপলোড করুন অথবা লক্ষণ নির্বাচন করে তাৎক্ষণিক প্রাথমিক রোগ নির্ণয় ও করণীয় দেখুন।",
         lblSymptom: "ফসল ও পাতার লক্ষণ নির্বাচন করুন",
@@ -773,17 +814,24 @@
       document.getElementById("plan-desc").textContent = t.planDesc;
       document.getElementById("lbl-dist").textContent = t.lblDist;
       document.getElementById("lbl-pcrop").textContent = t.lblPCrop;
+      document.getElementById("lbl-land-amt").textContent = t.lblLandAmt;
+      document.getElementById("lbl-land-unit").textContent = t.lblLandUnit;
+      document.getElementById("lbl-soil-type").textContent = t.lblSoilType;
+      document.getElementById("lbl-weather-mode").textContent = t.lblWeatherMode;
       document.getElementById("doc-title").textContent = t.docTitle;
       document.getElementById("doc-desc").textContent = t.docDesc;
       document.getElementById("lbl-symptom").textContent = t.lblSymptom;
       document.getElementById("lbl-photo").textContent = t.lblPhoto;
       document.getElementById("footer-txt").textContent = t.footer;
 
-      Array.from(document.getElementById("crop-name").options).forEach(opt => {
-        opt.textContent = lang === "bn" ? opt.dataset.bn : opt.dataset.en;
-      });
-      Array.from(document.getElementById("investor-count").options).forEach(opt => {
-        opt.textContent = lang === "bn" ? opt.dataset.bn : opt.dataset.en;
+      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        Array.from(el.options).forEach(opt => {
+          if (opt.dataset.bn && opt.dataset.en) {
+            opt.textContent = lang === "bn" ? opt.dataset.bn : opt.dataset.en;
+          }
+        });
       });
 
       toggleThirdInvestor();
@@ -903,61 +951,122 @@
     function renderPlanner() {
       const dist = document.getElementById("plan-dist").value;
       const crop = document.getElementById("plan-crop").value;
-      const cards = document.getElementById("planner-cards");
-      const alertBox = document.getElementById("planner-alert");
+      const landAmt = Math.max(0.1, parseFloat(document.getElementById("land-amount").value) || 1);
+      const landUnit = document.getElementById("land-unit").value;
+      const soilType = document.getElementById("soil-type").value;
+      const weatherMode = document.getElementById("weather-mode").value;
 
-      const data = {
+      // Convert Bigha to Acre approx (1 Bigha ~ 0.33 Acre in Bangladesh standard reference)
+      const acres = landUnit === "acre" ? landAmt : landAmt * 0.33;
+
+      const suitabilityMatrix = {
+        bogura: {
+          potato: { loam: 92, clay_loam: 84, terrace: 71 },
+          boro: { loam: 82, clay_loam: 90, terrace: 76 },
+          tomato: { loam: 88, clay_loam: 81, terrace: 69 }
+        },
+        chattogram: {
+          potato: { loam: 76, clay_loam: 74, terrace: 62 },
+          boro: { loam: 84, clay_loam: 89, terrace: 74 },
+          tomato: { loam: 82, clay_loam: 78, terrace: 66 }
+        },
+        rajshahi: {
+          potato: { loam: 89, clay_loam: 83, terrace: 72 },
+          boro: { loam: 80, clay_loam: 88, terrace: 75 },
+          tomato: { loam: 87, clay_loam: 80, terrace: 68 }
+        }
+      };
+
+      const suitabilityPct = suitabilityMatrix[dist][crop][soilType];
+
+      const riskMap = {
+        dec_dry_fog: {
+          en: "Moderate (Fog & Cool Shift)",
+          bn: "মাঝারি (ভোরের কুয়াশা ও শীতের চাপ)"
+        },
+        cold_dew: {
+          en: "High (Blight & Frost Stress)",
+          bn: "উচ্চ (নাবি ধসা ও শিশিরজনিত ঝুঁকি)"
+        },
+        rain_humidity: {
+          en: "High (Fungal & Drainage Risk)",
+          bn: "উচ্চ (ছত্রাক ও জলাবদ্ধতার ঝুঁকি)"
+        }
+      }[weatherMode];
+
+      const planInfo = {
         potato: {
-          winEn: "Nov – Dec (Rabi Season)",
-          winBn: "নভেম্বর – ডিসেম্বর (রবি মৌসুম)",
-          fertEn: "Balanced Urea, TSP, MoP + 3 light irrigations",
-          fertBn: "সুষম ইউরিয়া, টিএসপি, এমওপি সার ও ৩টি হালকা সেচ",
-          harvEn: "85–95 days after planting",
-          harvBn: "রোপণের ৮৫–৯৫ দিন পর সংগ্রহ"
+          winEn: "Nov – Dec (Rabi)",
+          winBn: "নভেম্বর – ডিসেম্বর (রবি)",
+          fertEn: `${(acres * 90).toFixed(0)} kg Urea + ${(acres * 60).toFixed(0)} kg TSP + ${(acres * 80).toFixed(0)} kg MoP`,
+          fertBn: `${(acres * 90).toFixed(0)} কেজি ইউরিয়া + ${(acres * 60).toFixed(0)} কেজি টিএসপি + ${(acres * 80).toFixed(0)} কেজি এমওপি`,
+          irrEn: `${Math.max(2, Math.round(acres * 3))} light irrigations`,
+          irrBn: `${Math.max(2, Math.round(acres * 3))} বার হালকা সেচ`
         },
         boro: {
-          winEn: "Dec – Jan Transplanting",
-          winBn: "ডিসেম্বর – জানুয়ারি চারা রোপণ",
-          fertEn: "Alternate Wetting & Drying (AWD) + split Urea",
-          fertBn: "পর্যায়ক্রমে ভেজানো ও শুকানো (AWD) সেচ ও ৩ কিস্তিতে ইউরিয়া",
-          harvEn: "140–150 days lifecycle",
-          harvBn: "১৪০–১৫০ দিনে ধান কাটা"
+          winEn: "Dec – Jan (Boro)",
+          winBn: "ডিসেম্বর – জানুয়ারি (বোরো)",
+          fertEn: `${(acres * 110).toFixed(0)} kg Urea (3 splits) + ${(acres * 45).toFixed(0)} kg TSP`,
+          fertBn: `${(acres * 110).toFixed(0)} কেজি ইউরিয়া (৩ কিস্তি) + ${(acres * 45).toFixed(0)} কেজি টিএসপি`,
+          irrEn: "AWD controlled irrigation",
+          irrBn: "পরিমিত AWD সেচ ব্যবস্থাপনা"
         },
         tomato: {
-          winEn: "Oct – Dec Sowing",
-          winBn: "অক্টোবর – ডিসেম্বর চারা রোপণ",
-          fertEn: "Raised beds, staking, organic compost + Boron",
-          fertBn: "উঁচু বেড, খুঁটি দেওয়া, জৈব সার ও বোরন প্রয়োগ",
-          harvEn: "65–75 days first harvest",
-          harvBn: "৬৫–৭৫ দিনে প্রথম ফসল সংগ্রহ"
+          winEn: "Oct – Dec (Winter)",
+          winBn: "অক্টোবর – ডিসেম্বর (শীত)",
+          fertEn: `${(acres * 75).toFixed(0)} kg Urea + compost & Boron`,
+          fertBn: `${(acres * 75).toFixed(0)} কেজি ইউরিয়া + জৈব সার ও বোরন`,
+          irrEn: "Drip / ridge furrow every 7–10 days",
+          irrBn: "৭–১০ দিন পরপর নালা/হালকা সেচ"
         }
       }[crop];
 
-      cards.innerHTML =
+      const soilName = {
+        loam: { en: "Sandy Loam / Loam", bn: "দোআঁশ / বেলে-দোআঁশ" },
+        clay_loam: { en: "Clay Loam / Alluvial", bn: "পলি / এঁটেল-দোআঁশ" },
+        terrace: { en: "Terrace / Heavy Clay", bn: "উঁচু বরেন্দ্র / এঁটেল" }
+      }[soilType];
+
+      const unitLabel =
+        landUnit === "acre"
+          ? currentLang === "bn" ? "একর" : "Acre"
+          : currentLang === "bn" ? "বিঘা" : "Bigha";
+
+      document.getElementById("planner-cards").innerHTML =
         currentLang === "bn"
-          ? `<div><div class="metric-label">বপনের সময়</div><div class="metric-val" style="font-size:1rem;">${data.winBn}</div></div>
-             <div><div class="metric-label">সেচ ও সার</div><div class="metric-val" style="font-size:1rem;">${data.fertBn}</div></div>
-             <div><div class="metric-label">ফসল সংগ্রহ</div><div class="metric-val" style="font-size:1rem;">${data.harvBn}</div></div>`
-          : `<div><div class="metric-label">Sowing Window</div><div class="metric-val" style="font-size:1rem;">${data.winEn}</div></div>
-             <div><div class="metric-label">Irrigation & Fertilizer</div><div class="metric-val" style="font-size:1rem;">${data.fertEn}</div></div>
-             <div><div class="metric-label">Harvest Timeline</div><div class="metric-val" style="font-size:1rem;">${data.harvEn}</div></div>`;
+          ? `<div><div class="metric-label">জমির পরিমাণ ও ধরন</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} (${soilName.bn})</div></div>
+             <div><div class="metric-label">ওই এলাকার মাটি কত শতাংশ অনুকূল</div><div class="metric-val" style="font-size:1.15rem;">${suitabilityPct}% অনুকূল</div></div>
+             <div><div class="metric-label">ঝুঁকির মাত্রা</div><div class="metric-val" style="font-size:1rem;">${riskMap.bn}</div></div>`
+          : `<div><div class="metric-label">Land Amount & Soil Type</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} (${soilName.en})</div></div>
+             <div><div class="metric-label">Area Soil Suitability</div><div class="metric-val" style="font-size:1.15rem;">${suitabilityPct}% Favourable</div></div>
+             <div><div class="metric-label">Risk Level</div><div class="metric-val" style="font-size:1rem;">${riskMap.en}</div></div>`;
 
-      const weatherText = {
-        bogura: {
-          en: "⚠️ Weather Advisory (Bogura): Morning fog & night dew expected over the next 48 hours—monitor potato leaves for Late Blight.",
-          bn: "⚠️ আবহাওয়া সতর্কতা (বগুড়া): আগামী ৪৮ ঘণ্টা ভোরে কুয়াশা ও শিশির পড়তে পারে—আলুর পাতায় নাবি ধসা (Late Blight) রোগের জন্য সতর্ক থাকুন।"
+      document.getElementById("planner-plan-details").innerHTML =
+        currentLang === "bn"
+          ? `<div><div class="metric-label">মৌসুম ও সময়</div><div class="metric-val" style="font-size:1rem;">${planInfo.winBn}</div></div>
+             <div><div class="metric-label">আনুমানিক সার (${landAmt} ${unitLabel})</div><div class="metric-val" style="font-size:0.95rem;">${planInfo.fertBn}</div></div>
+             <div><div class="metric-label">সেচ পরামর্শ</div><div class="metric-val" style="font-size:0.95rem;">${planInfo.irrBn}</div></div>`
+          : `<div><div class="metric-label">Season & Window</div><div class="metric-val" style="font-size:1rem;">${planInfo.winEn}</div></div>
+             <div><div class="metric-label">Est. Fertilizer (${landAmt} ${unitLabel})</div><div class="metric-val" style="font-size:0.95rem;">${planInfo.fertEn}</div></div>
+             <div><div class="metric-label">Irrigation Plan</div><div class="metric-val" style="font-size:0.95rem;">${planInfo.irrEn}</div></div>`;
+
+      const weatherAdvice = {
+        dec_dry_fog: {
+          en: "🌤️ Regular Weather Advisory (Dec 2026): Dry spell with light morning fog and slight temperature drop ahead—irrigate lightly in the morning, avoid standing water at night, and check leaves regularly.",
+          bn: "🌤️ নিয়মিত আবহাওয়া পরামর্শ (ডিসেম্বর ২০২৬): শুষ্ক আবহাওয়ার সাথে ভোরে হালকা কুয়াশা ও তাপমাত্রা সামান্য কমার পূর্বাভাস রয়েছে—সকালে হালকা সেচ দিন, রাতে পানি জমতে দেবেন না এবং পাতা নিয়মিত পর্যবেক্ষণ করুন।"
         },
-        chattogram: {
-          en: "⚠️ Weather Advisory (Chattogram): Coastal humidity rising—ensure proper field drainage before evening showers.",
-          bn: "⚠️ আবহাওয়া সতর্কতা (চট্টগ্রাম): উপকূলীয় আর্দ্রতা বাড়ছে—হালকা বৃষ্টির আগে জমির পানি নিষ্কাশন ব্যবস্থা ঠিক রাখুন।"
+        cold_dew: {
+          en: "❄️ Regular Weather Advisory (Cold & Dew Alert): Cool night air and heavy dew raise fungal risk—inspect foliage daily and consult local agri extension early if spots appear.",
+          bn: "❄️ নিয়মিত আবহাওয়া পরামর্শ (শীত ও শিশির সতর্কতা): ঠান্ডা রাত ও ভারী শিশিরে ছত্রাকজনিত রোগের ঝুঁকি বাড়ে—প্রতিদিন পাতা দেখুন এবং দাগ দেখা দিলে দ্রুত কৃষি পরামর্শ নিন।"
         },
-        rajshahi: {
-          en: "⚠️ Weather Advisory (Rajshahi): Cool dry nights ahead—schedule light morning irrigation to protect soil moisture.",
-          bn: "⚠️ আবহাওয়া সতর্কতা (রাজশাহী): রাতে ঠান্ডা ও শুষ্ক আবহাওয়া থাকবে—মাটির আর্দ্রতা ধরে রাখতে সকালে হালকা সেচ দিন।"
+        rain_humidity: {
+          en: "🌧️ Regular Weather Advisory (Rain & Humidity): Keep drainage channels open, pause top-dress fertilizer during wet spells, and prevent waterlogging around roots.",
+          bn: "🌧️ নিয়মিত আবহাওয়া পরামর্শ (বৃষ্টি ও আর্দ্রতা): জমির পানি নিষ্কাশনের নালা পরিষ্কার রাখুন, ভেজা আবহাওয়ায় সার প্রয়োগ সাময়িক বন্ধ রাখুন এবং শিকড়ের গোড়ায় জলাবদ্ধতা ঠেকান।"
         }
-      }[dist];
+      }[weatherMode];
 
-      alertBox.textContent = currentLang === "bn" ? weatherText.bn : weatherText.en;
+      document.getElementById("planner-alert").textContent =
+        currentLang === "bn" ? weatherAdvice.bn : weatherAdvice.en;
     }
 
     function previewLeaf(event) {
