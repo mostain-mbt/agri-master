@@ -3,36 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agri Master — Shariah Agri-Financing & Smart Farming Platform</title>
+  <title>Agri Master — Shariah-Compliant Agri-Finance & Smart Farming</title>
   <style>
-    /* =====================================================================
-       AGRI MASTER — ZERO-DEPENDENCY EMBEDDED DESIGN SYSTEM
-       Clean agricultural green & harvest gold palette, mobile-first layout
-       ===================================================================== */
     :root {
-      --bg-cream: #FAF7F2;
-      --surface-white: #FFFFFF;
-      --surface-soft: #F3EFE6;
-      --green-deep: #064E3B;
-      --green-mid: #047857;
-      --green-accent: #10B981;
-      --green-tint: #ECFDF5;
-      --green-border: #A7F3D0;
-      --gold-warm: #D97706;
-      --gold-tint: #FFFBEB;
-      --gold-border: #FDE68A;
-      --red-alert: #B91C1C;
-      --red-tint: #FEF2F2;
-      --red-border: #FECACA;
-      --text-main: #1E293B;
-      --text-muted: #475569;
-      --text-light: #64748B;
-      --border-neutral: #E2E8F0;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 24px -6px rgba(6, 78, 59, 0.14);
+      --bg: #f4f7f2;
+      --card: #ffffff;
+      --ink: #16261b;
+      --muted: #4d6253;
+      --primary: #1b6b3a;
+      --primary-dark: #124b28;
+      --accent: #d98a1c;
+      --accent-soft: #fdf4e4;
+      --border: #d8e3da;
+      --soft: #eef5ef;
     }
 
     * {
@@ -42,1652 +25,352 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--text-main);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
     }
 
-    /* HEADER */
-    .topbar {
-      background: linear-gradient(135deg, var(--green-deep) 0%, #065F46 100%);
-      color: #FFFFFF;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    header {
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.22);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
 
-    .container {
-      max-width: 1200px;
-      width: 100%;
+    .nav-wrap {
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .topbar-inner {
-      padding: 14px 0;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
       gap: 12px;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
     }
 
-    .brand-title {
-      font-size: 1.35rem;
+    .brand {
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.2px;
     }
 
-    .badge-event {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: rgba(251, 191, 36, 0.2);
-      color: #FDE68A;
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .brand-subtitle {
-      font-size: 0.8rem;
-      color: #D1FAE5;
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* LANGUAGE TOGGLE */
-    .lang-toggle {
+    .lang-switch {
       display: inline-flex;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
       border-radius: 999px;
-      padding: 3px;
+      gap: 4px;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      color: #E2E8F0;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 13px;
+      color: #ffffff;
+      padding: 6px 14px;
       border-radius: 999px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
+      font-size: 0.9rem;
     }
 
     .lang-btn.active {
-      background: #FFFFFF;
-      color: var(--green-deep);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      background: #ffffff;
+      color: var(--primary-dark);
     }
 
-    /* QUICK PITCH DEMO BAR */
-    .pitch-bar {
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border-neutral);
-      padding: 10px 0;
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
     }
 
-    .pitch-bar-inner {
+    .hero {
+      background: linear-gradient(135deg, #1b6b3a 0%, #27884d 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 780px;
+      font-size: 1rem;
+      opacity: 0.96;
+    }
+
+    .badge-row {
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .sdg-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .sdg-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 10px;
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--green-tint);
-      color: var(--green-deep);
-      border: 1px solid var(--green-border);
-    }
-
-    .preset-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .preset-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .btn-preset {
-      background: var(--gold-tint);
-      color: #92400E;
-      border: 1px solid var(--gold-border);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-preset:hover {
-      background: #FEF3C7;
-      transform: translateY(-1px);
-    }
-
-    /* MAIN CONTENT & TABS */
-    main {
-      flex: 1;
-      padding: 20px 0 36px;
-    }
-
-    .status-banner {
-      display: none;
-      margin-bottom: 16px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .status-banner.show {
-      display: flex;
-    }
-
-    .status-banner.success {
-      background: var(--green-tint);
-      border: 1px solid var(--green-border);
-      color: var(--green-deep);
-    }
-
-    .status-banner.error {
-      background: var(--red-tint);
-      border: 1px solid var(--red-border);
-      color: var(--red-alert);
-    }
-
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    @media (max-width: 860px) {
-      .nav-tabs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .nav-tabs {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tab-btn {
-      background: var(--surface-white);
-      border: 1.5px solid var(--border-neutral);
-      border-radius: var(--radius-lg);
-      padding: 12px 14px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.18s ease;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tab-btn:hover {
-      border-color: var(--green-accent);
-      background: var(--green-tint);
-    }
-
-    .tab-btn.active {
-      background: var(--green-deep);
-      border-color: var(--green-deep);
-      color: #FFFFFF;
-      box-shadow: var(--shadow-md);
-    }
-
-    .tab-icon {
-      font-size: 1.35rem;
-      line-height: 1;
-    }
-
-    .tab-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: block;
-    }
-
-    .tab-sub {
-      font-size: 0.74rem;
-      opacity: 0.82;
-      display: block;
-      margin-top: 1px;
-    }
-
-    /* CARDS & GRIDS */
-    .module-section {
-      display: none;
-    }
-
-    .module-section.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-neutral);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
-    }
-
-    .card-highlight-green {
-      border-left: 5px solid var(--green-mid);
-    }
-
-    .card-highlight-gold {
-      border-left: 5px solid var(--gold-warm);
-      background: linear-gradient(to right, #FFFBEB, #FFFFFF 35%);
-    }
-
-    .section-kicker {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--green-tint);
-      color: var(--green-deep);
-      border: 1px solid var(--green-border);
-      margin-bottom: 8px;
-    }
-
-    .section-heading {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #0F172A;
-      margin-bottom: 6px;
-    }
-
-    .section-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
     }
 
-    @media (max-width: 900px) {
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(16, 36, 22, 0.04);
+      margin-bottom: 18px;
     }
 
-    @media (max-width: 720px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
     }
 
-    /* FORM CONTROLS */
-    .form-group {
+    .quran-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quran-ref {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #8c5305;
+      margin-bottom: 4px;
+    }
+
+    .steps-list {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .form-label {
+    label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
       margin-bottom: 5px;
+      color: var(--muted);
     }
 
-    .form-control {
+    input, select {
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px solid #CBD5E1;
-      border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #0F172A;
-      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--ink);
     }
 
-    .form-control:focus {
-      outline: none;
-      border-color: var(--green-mid);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
-    }
-
-    .btn-primary {
-      background: var(--green-deep);
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 11px 16px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      transition: background 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--green-mid);
-    }
-
-    .btn-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .btn-chip {
-      background: var(--surface-soft);
-      border: 1px solid var(--border-neutral);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text-main);
-    }
-
-    .btn-chip:hover {
-      background: var(--green-tint);
-      border-color: var(--green-border);
-      color: var(--green-deep);
-    }
-
-    /* PROGRESS BAR & METRICS */
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: #E2E8F0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--green-mid), var(--green-accent));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .stat-box {
-      background: var(--bg-cream);
-      border: 1px solid var(--border-neutral);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-    }
-
-    .stat-box.green {
-      background: var(--green-tint);
-      border-color: var(--green-border);
-    }
-
-    .stat-box.gold {
-      background: var(--gold-tint);
-      border-color: var(--gold-border);
-    }
-
-    .stat-box.red {
-      background: var(--red-tint);
-      border-color: var(--red-border);
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .stat-value {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: #0F172A;
-      margin-top: 3px;
-    }
-
-    .stat-value.green-text {
-      color: var(--green-deep);
-    }
-
-    .stat-value.gold-text {
-      color: #B45309;
-    }
-
-    .stat-value.red-text {
-      color: var(--red-alert);
-    }
-
-    .data-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 0;
-      border-bottom: 1px dashed var(--border-neutral);
-      font-size: 0.85rem;
-    }
-
-    .data-row:last-child {
-      border-bottom: none;
-    }
-
-    .alert-item {
-      border: 1px solid var(--border-neutral);
-      border-left: 4px solid var(--gold-warm);
-      background: #FFFFFF;
-      border-radius: var(--radius-sm);
-      padding: 11px 13px;
-      margin-bottom: 10px;
-    }
-
-    .alert-item.danger {
-      border-left-color: var(--red-alert);
-      background: var(--red-tint);
-    }
-
-    .leaf-svg-box {
-      background: var(--bg-cream);
-      border: 1px solid var(--border-neutral);
-      border-radius: var(--radius-md);
+    .result-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 16px;
-      text-align: center;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
     footer {
-      background: #FFFFFF;
-      border-top: 1px solid var(--border-neutral);
-      padding: 16px 0;
-      font-size: 0.78rem;
-      color: var(--text-light);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
-
-  <!-- TOP NAVIGATION BAR -->
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand-group">
-        <div class="brand-logo" aria-hidden="true">🌾</div>
-        <div>
-          <div class="brand-title-row">
-            <h1 class="brand-title">Agri Master</h1>
-            <span class="badge-event" data-i18n="eventBadge">Aethermind 2026</span>
-          </div>
-          <p class="brand-subtitle" data-i18n="brandSubtitle">
-            Shariah Mudarabah Agri-Funding • Direct Market Sales • Smart Crop Advisory
-          </p>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <!-- Instant English / Bangla Switcher -->
-        <div class="lang-toggle" role="group" aria-label="Language switcher">
-          <button type="button" id="btn-lang-en" class="lang-btn active" onclick="setLanguage('en')">English</button>
-          <button type="button" id="btn-lang-bn" class="lang-btn" onclick="setLanguage('bn')">বাংলা</button>
-        </div>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">🌾 Agri Master</div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-bn" onclick="setLang('bn')">বাংলা</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
       </div>
     </div>
   </header>
 
-  <!-- SDG & ONE-CLICK PITCH DEMO PRESET BAR -->
-  <div class="pitch-bar">
-    <div class="container pitch-bar-inner">
-      <div class="sdg-pills">
-        <span class="sdg-pill">SDG 1: No Poverty</span>
-        <span class="sdg-pill">SDG 2: Zero Hunger</span>
-        <span class="sdg-pill">SDG 8: Decent Work</span>
-        <span class="sdg-pill">SDG 13: Climate Action</span>
-      </div>
-
-      <div class="preset-group">
-        <span class="preset-label" data-i18n="demoPresetsLabel">Pitch Demo Presets:</span>
-        <button type="button" class="btn-preset" onclick="applyPitchPreset('halal-profit')" data-i18n="presetHalalProfit">
-          1. Halal Market Profit
-        </button>
-        <button type="button" class="btn-preset" onclick="applyPitchPreset('halal-loss')" data-i18n="presetHalalLoss">
-          2. Crop Loss (0% Riba)
-        </button>
-        <button type="button" class="btn-preset" onclick="applyPitchPreset('direct-trade')" data-i18n="presetDirectTrade">
-          3. Direct Mill Sale
-        </button>
-        <button type="button" class="btn-preset" onclick="applyPitchPreset('leaf-doctor')" data-i18n="presetLeafDoctor">
-          4. Rice Blast Scan
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN APPLICATION AREA -->
-  <main class="container">
-    <!-- Toast Status Notification -->
-    <div id="status-banner" class="status-banner" role="status">
-      <span id="status-text"></span>
-      <button type="button" onclick="hideToast()" style="background:none;border:none;font-weight:800;cursor:pointer;text-decoration:underline;color:inherit;">✕</button>
-    </div>
-
-    <!-- 4 MODULE TABS -->
-    <nav class="nav-tabs" aria-label="Platform modules">
-      <button type="button" id="tab-halal" class="tab-btn active" onclick="switchTab('halal')">
-        <span class="tab-icon">🤝</span>
-        <span>
-          <span class="tab-title" data-i18n="tabHalalTitle">Agri-Halal Pool & Market</span>
-          <span class="tab-sub" data-i18n="tabHalalSub">Mudarabah Profit-Sharing</span>
-        </span>
-      </button>
-
-      <button type="button" id="tab-market" class="tab-btn" onclick="switchTab('market')">
-        <span class="tab-icon">🚜</span>
-        <span>
-          <span class="tab-title" data-i18n="tabMarketTitle">Direct Marketplace</span>
-          <span class="tab-sub" data-i18n="tabMarketSub">Bypass Middlemen</span>
-        </span>
-      </button>
-
-      <button type="button" id="tab-planner" class="tab-btn" onclick="switchTab('planner')">
-        <span class="tab-icon">🌦️</span>
-        <span>
-          <span class="tab-title" data-i18n="tabPlannerTitle">Smart Farm Planner</span>
-          <span class="tab-sub" data-i18n="tabPlannerSub">Weather & Input Guide</span>
-        </span>
-      </button>
-
-      <button type="button" id="tab-doctor" class="tab-btn" onclick="switchTab('doctor')">
-        <span class="tab-icon">🩺</span>
-        <span>
-          <span class="tab-title" data-i18n="tabDoctorTitle">AI Crop Doctor</span>
-          <span class="tab-sub" data-i18n="tabDoctorSub">Leaf Disease Scanner</span>
-        </span>
-      </button>
-    </nav>
-
-    <!-- =================================================================
-         MODULE 1: AGRI-HALAL POOL & HARVEST MARKET SETTLEMENT
-         ================================================================= -->
-    <section id="sec-halal" class="module-section active">
-      <div class="card card-highlight-green">
-        <span class="section-kicker" data-i18n="halalKicker">☪️ 100% Shariah-Compliant Mudarabah Model (Zero Riba)</span>
-        <h2 class="section-heading" data-i18n="halalHeading">Agri-Halal Crowd-Funding & Live Market Profit Settlement</h2>
-        <p class="section-desc" data-i18n="halalDesc">
-          Farmers raise input capital without high-interest loans. At harvest, the farmer sells crops at current local market prices (bypassing middlemen), and investors earn a pre-agreed profit share ONLY if the harvest generates net profit.
-        </p>
-      </div>
-
-      <!-- 3 Funded Farm Projects -->
-      <div id="halal-projects-grid" class="grid-3"></div>
-
-      <!-- Interactive Harvest Market Settlement & Investor Payout Simulator -->
-      <div class="card card-highlight-gold">
-        <span class="section-kicker" data-i18n="settlementKicker">Live Harvest-to-Market Profit Calculator</span>
-        <h3 class="section-heading" data-i18n="settlementHeading">Simulate Harvest Sale & Investor Profit-Share Distribution</h3>
-        <p class="section-desc" style="margin-bottom: 16px;" data-i18n="settlementDesc">
-          Select a crop project, enter your investment amount, and choose how the farmer sells the harvest in the current market to see exact Halal profit sharing.
-        </p>
-
-        <div class="grid-2">
-          <!-- Left Inputs -->
-          <div>
-            <div class="form-group">
-              <label class="form-label" for="sim-project-select" data-i18n="labelSelectProject">Select Farm Project</label>
-              <select id="sim-project-select" class="form-control" onchange="recalculateHalalSettlement()"></select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="sim-invest-amount" data-i18n="labelInvestAmount">Your Investment Contribution (BDT)</label>
-              <input id="sim-invest-amount" type="number" min="500" step="500" value="10000" class="form-control" oninput="recalculateHalalSettlement()" />
-              <div class="btn-chip-row">
-                <button type="button" class="btn-chip" onclick="setInvestAmount(2000)">৳2,000</button>
-                <button type="button" class="btn-chip" onclick="setInvestAmount(5000)">৳5,000</button>
-                <button type="button" class="btn-chip" onclick="setInvestAmount(10000)">৳10,000</button>
-                <button type="button" class="btn-chip" onclick="setInvestAmount(25000)">৳25,000</button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="sim-sale-channel" data-i18n="labelSaleChannel">Harvest Market Sale Outcome</label>
-              <select id="sim-sale-channel" class="form-control" onchange="recalculateHalalSettlement()">
-                <option value="direct" data-i18n="optDirectMarket">Direct Current Local Market Rate (No Middleman — Peak Profit)</option>
-                <option value="middleman" data-i18n="optMiddlemanMarket">Sold via Local Middleman / Aratdar (Lower Margin)</option>
-                <option value="loss" data-i18n="optCropLoss">Flood / Natural Crop Loss (Zero Net Profit — 0% Interest)</option>
-              </select>
-            </div>
-
-            <button type="button" class="btn-primary" onclick="commitPoolInvestment()" data-i18n="btnInvestNow">
-              Contribute to Selected Halal Pool
-            </button>
-          </div>
-
-          <!-- Right Settlement Breakdown -->
-          <div id="halal-settlement-output"></div>
-        </div>
+  <div class="container">
+    <section class="hero">
+      <h1 id="hero-title">সুদমুক্ত হালাল কৃষি অর্থায়ন ও স্মার্ট বাজার ব্যবস্থা</h1>
+      <p id="hero-sub">
+        বাংলাদেশের কৃষকদের জন্য সহজ ও বিশ্বাসযোগ্য প্ল্যাটফর্ম—যেখানে সুদের চাপ ছাড়া মুনাফাভিত্তিক বিনিয়োগ, স্থানীয় বাজারদরে সরাসরি ফসল বিক্রি এবং স্পষ্ট নিয়মে প্ল্যাটফর্ম ফি কাজ করে।
+      </p>
+      <div class="badge-row">
+        <span class="badge" id="badge-1">০% স্থির সুদ (মুনাফা ভিত্তিক)</span>
+        <span class="badge" id="badge-2">প্রতি ১,০০০ টাকায় ১০ টাকা ফি</span>
+        <span class="badge" id="badge-3">বিক্রেতা ও ক্রেতা উভয়ের জন্য ওয়েবসাইট</span>
       </div>
     </section>
 
-    <!-- =================================================================
-         MODULE 2: DIRECT FARMER-TO-BUYER MARKETPLACE
-         ================================================================= -->
-    <section id="sec-market" class="module-section">
-      <div class="card card-highlight-green">
-        <span class="section-kicker" data-i18n="marketKicker">Farm-to-Mill & Wholesale Direct Trade</span>
-        <h2 class="section-heading" data-i18n="marketHeading">Direct Crop Marketplace — Cut Out Multi-Layer Middlemen</h2>
-        <p class="section-desc" data-i18n="marketDesc">
-          Compare traditional local middleman (Faria/Aratdar) rates against verified direct buyers (Sugar Mills, Superstores, Agro-Processors) and calculate instant farmer income gains.
-        </p>
-      </div>
-
-      <div id="marketplace-cards-grid" class="grid-2"></div>
-
-      <div class="card">
-        <h3 class="section-heading" data-i18n="orderCalcHeading">Direct Bulk Quote & Farmer Payout Calculator</h3>
-        <div class="grid-3" style="margin-top: 12px; align-items: end;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label" for="market-crop-select" data-i18n="labelSelectCrop">Select Crop Listing</label>
-            <select id="market-crop-select" class="form-control" onchange="updateMarketQuote()"></select>
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label" for="market-qty-input" data-i18n="labelQuantityMaund">Quantity (Maund / মণ — 40 kg)</label>
-            <input id="market-qty-input" type="number" min="1" value="30" class="form-control" oninput="updateMarketQuote()" />
-          </div>
-          <div>
-            <button type="button" class="btn-primary" onclick="placeDirectMarketOrder()" data-i18n="btnPlaceOrder">
-              Confirm Direct Purchase Quote
-            </button>
-          </div>
-        </div>
-        <div id="market-quote-summary" class="grid-3" style="margin-top: 16px;"></div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         MODULE 3: SMART FARM PLANNER & WEATHER ALERTS
-         ================================================================= -->
-    <section id="sec-planner" class="module-section">
-      <div class="grid-2">
-        <div class="card">
-          <span class="section-kicker" data-i18n="plannerKicker">Localized Agronomy & Risk Engine</span>
-          <h2 class="section-heading" data-i18n="plannerHeading">Smart Farm Planner & Weather Alerts</h2>
-
-          <div class="form-group" style="margin-top: 12px;">
-            <label class="form-label" for="plan-district" data-i18n="labelDistrict">District / Region</label>
-            <select id="plan-district" class="form-control" onchange="renderFarmPlanner()">
-              <option value="Bogura">Bogura (বগুড়া)</option>
-              <option value="Rajshahi">Rajshahi (রাজশাহী)</option>
-              <option value="Sylhet">Sylhet (সিলেট)</option>
-              <option value="Rangpur">Rangpur (রংপুর)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="plan-crop" data-i18n="labelPlanCrop">Target Crop</label>
-            <select id="plan-crop" class="form-control" onchange="renderFarmPlanner()">
-              <option value="potato">Diamant Potato (ডায়মন্ড আলু)</option>
-              <option value="paddy">Boro Paddy (বোরো ধান)</option>
-              <option value="sugarcane">Sugarcane (আখ)</option>
-              <option value="tomato">Winter Tomato (শীতকালীন টমেটো)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="plan-bigha" data-i18n="labelLandBigha">Cultivation Area (Bigha / বিঘা)</label>
-            <input id="plan-bigha" type="number" min="0.5" step="0.5" value="3" class="form-control" oninput="renderFarmPlanner()" />
-          </div>
-        </div>
-
-        <div id="planner-result-panel"></div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         MODULE 4: AI CROP DOCTOR / LEAF SCANNER
-         ================================================================= -->
-    <section id="sec-doctor" class="module-section">
-      <div class="card">
-        <span class="section-kicker" data-i18n="doctorKicker">Computer Vision Leaf Diagnostic Demo</span>
-        <h2 class="section-heading" data-i18n="doctorHeading">AI Crop Doctor — Instant Leaf Disease Diagnosis</h2>
-        <p class="section-desc" style="margin-bottom: 16px;" data-i18n="doctorDesc">
-          Select a sample crop leaf preset below to inspect AI confidence, disease severity, and step-by-step organic & targeted treatment guidance.
-        </p>
-
-        <div class="grid-2">
-          <div>
-            <label class="form-label" data-i18n="labelChooseLeafPreset">Choose Sample Leaf Scan Preset:</label>
-            <div id="leaf-preset-buttons" class="grid-2" style="margin-bottom: 14px;"></div>
-
-            <div class="leaf-svg-box">
-              <div id="leaf-svg-render"></div>
-              <p id="leaf-svg-caption" style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-top: 8px;"></p>
-            </div>
-          </div>
-
-          <div id="doctor-diagnosis-output"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span data-i18n="footerLeft">Agri Master • Built for Aethermind 2026 (BUCC) • UN SDGs 1, 2, 8 & 13</span>
-      <span data-i18n="footerRight">Self-contained prototype with simulated Bangladesh market & agronomy datasets.</span>
-    </div>
-  </footer>
-
-  <!-- =====================================================================
-       EMBEDDED VANILLA JAVASCRIPT (BILINGUAL STATE + 4 MODULES)
-       ===================================================================== -->
-  <script>
-    const state = {
-      lang: 'en',
-      activeTab: 'halal',
-      selectedLeafId: 'rice-blast',
-      projects: [
-        {
-          id: 'bogura-potato',
-          farmerEn: 'Md. Karim Mia',
-          farmerBn: 'মোঃ করিম মিয়া',
-          locationEn: 'Shajahanpur, Bogura',
-          locationBn: 'শাজাহানপুর, বগুড়া',
-          cropEn: 'Bogura Diamant Potato',
-          cropBn: 'বগুড়ার ডায়মন্ড আলু',
-          landEn: '4 Bigha',
-          landBn: '৪ বিঘা',
-          targetCapital: 100000,
-          raisedCapital: 76000,
-          expectedYieldMaund: 220,
-          directMarketRate: 820,     // BDT per Maund (current local wholesale rate)
-          middlemanRate: 610,        // BDT per Maund
-          investorSharePct: 50,
-          farmerSharePct: 50,
-          aiTrustScore: 92
-        },
-        {
-          id: 'rajshahi-sugarcane',
-          farmerEn: 'Abdul Hannan',
-          farmerBn: 'আব্দুল হান্নান',
-          locationEn: 'Paba, Rajshahi',
-          locationBn: 'পবা, রাজশাহী',
-          cropEn: 'Rajshahi High-Yield Sugarcane',
-          cropBn: 'রাজশাহীর উচ্চফলনশীল আখ',
-          landEn: '5 Bigha',
-          landBn: '৫ বিঘা',
-          targetCapital: 120000,
-          raisedCapital: 90000,
-          expectedYieldMaund: 750,
-          directMarketRate: 265,     // BDT per Maund direct sugar mill price
-          middlemanRate: 205,
-          investorSharePct: 55,
-          farmerSharePct: 45,
-          aiTrustScore: 89
-        },
-        {
-          id: 'sylhet-paddy',
-          farmerEn: 'Rahima Begum',
-          farmerBn: 'রহিমা বেগম',
-          locationEn: 'Golapganj, Sylhet',
-          locationBn: 'গোলাপগঞ্জ, সিলেট',
-          cropEn: 'Sylhet Boro BRRI-29 Paddy',
-          cropBn: 'সিলেটের বোরো ব্রি-২৯ ধান',
-          landEn: '6 Bigha',
-          landBn: '৬ বিঘা',
-          targetCapital: 110000,
-          raisedCapital: 82500,
-          expectedYieldMaund: 135,
-          directMarketRate: 1320,    // BDT per Maund direct husking mill rate
-          middlemanRate: 1080,
-          investorSharePct: 50,
-          farmerSharePct: 50,
-          aiTrustScore: 90
-        }
-      ],
-      marketListings: [
-        {
-          id: 'sugarcane-mill',
-          cropEn: 'Fresh Sugarcane (আখ)',
-          cropBn: 'তাজা আখ (Sugarcane)',
-          buyerEn: 'North Bengal Sugar Mill (Direct Gate)',
-          buyerBn: 'নর্থ বেঙ্গল সুগার মিল (সরাসরি ক্রয় কেন্দ্র)',
-          directRate: 265,
-          middlemanRate: 205,
-          availableMaund: 600,
-          trendEn: '+9.2% Live Mill Demand',
-          trendBn: '+৯.২% মিল চাহিদা বৃদ্ধি'
-        },
-        {
-          id: 'bogura-potato-hub',
-          cropEn: 'Grade-A Potato (আলু)',
-          cropBn: 'এ-গ্রেড আলু (Potato)',
-          buyerEn: 'Dhaka Superstore & Cold-Chain Hub',
-          buyerBn: 'ঢাকা সুপারশপ ও কোল্ড-চেইন হাব',
-          directRate: 820,
-          middlemanRate: 610,
-          availableMaund: 420,
-          trendEn: '+6.5% Fair Farm-Gate Rate',
-          trendBn: '+৬.৫% ন্যায্য খামার মূল্য'
-        },
-        {
-          id: 'boro-paddy-mill',
-          cropEn: 'Aromatic & Boro Paddy (ধান)',
-          cropBn: 'বোরো ও সুগন্ধি ধান (Paddy)',
-          buyerEn: 'Auto Rice Millers Association',
-          buyerBn: 'অটো রাইস মিলার্স অ্যাসোসিয়েশন',
-          directRate: 1320,
-          middlemanRate: 1080,
-          availableMaund: 510,
-          trendEn: '+4.8% Stable Wholesale',
-          trendBn: '+৪.৮% স্থিতিশীল পাইকারি বাজার'
-        },
-        {
-          id: 'winter-tomato',
-          cropEn: 'Ripe Red Tomato (টমেটো)',
-          cropBn: 'পাকা লাল টমেটো (Tomato)',
-          buyerEn: 'Agro-Sauce & Urban Retail Buyers',
-          buyerBn: 'এগ্রো-সস ও শহুরে খুচরা ক্রেতা',
-          directRate: 1450,
-          middlemanRate: 1050,
-          availableMaund: 240,
-          trendEn: '+11.4% High Urban Demand',
-          trendBn: '+১১.৪% শহুরে চাহিদা বেশি'
-        }
-      ],
-      leafCases: [
-        {
-          id: 'rice-blast',
-          nameEn: 'Rice Leaf Blast',
-          nameBn: 'ধানের ব্লাস্ট রোগ',
-          cropEn: 'Boro / Aman Paddy',
-          cropBn: 'বোরো / আমন ধান',
-          confidence: '95.4%',
-          severityEn: 'High — Act Within 48 Hours',
-          severityBn: 'উচ্চ ঝুঁকি — ৪৮ ঘণ্টার মধ্যে ব্যবস্থা নিন',
-          accentColor: '#DC2626',
-          spotColor: '#7F1D1D',
-          summaryEn: 'Diamond-shaped gray-centered lesions with brown borders caused by Magnaporthe oryzae under high humidity and excess urea.',
-          summaryBn: 'অতিরিক্ত ইউরিয়া সার ও আর্দ্র আবহাওয়ায় পাতায় চোখের মতো বাদামি-ছাই দাগ দেখা যায়। দ্রুত ব্যবস্থা না নিলে ফলন কমে যেতে পারে।',
-          stepsEn: [
-            'Stop top-dressing extra Urea (nitrogen) fertilizer immediately.',
-            'Keep balanced shallow water and avoid stagnant deep flooding.',
-            'Apply recommended Tricyclazole fungicide per Upazila Agriculture Officer advice.'
-          ],
-          stepsBn: [
-            'জমিতে অতিরিক্ত ইউরিয়া সার প্রয়োগ সাময়িকভাবে সম্পূর্ণ বন্ধ রাখুন।',
-            'জমিতে হালকা ও পরিমিত পানি রাখুন, অতিরিক্ত জলাবদ্ধতা এড়িয়ে চলুন।',
-            'উপজেলা কৃষি কর্মকর্তার পরামর্শ অনুযায়ী অনুমোদিত ছত্রাকনাশক স্প্রে করুন।'
-          ]
-        },
-        {
-          id: 'potato-blight',
-          nameEn: 'Potato Late Blight',
-          nameBn: 'আলুর লেট ব্লাইট (মড়ক)',
-          cropEn: 'Diamant Potato',
-          cropBn: 'ডায়মন্ড আলু',
-          confidence: '96.8%',
-          severityEn: 'Critical — Fog & Cold Alert',
-          severityBn: 'জরুরি — কুয়াশা ও শীত সতর্কতা',
-          accentColor: '#B91C1C',
-          spotColor: '#1E293B',
-          summaryEn: 'Water-soaked dark patches on potato leaves triggered by cool, foggy winter mornings.',
-          summaryBn: 'শীতের ঘন কুয়াশা ও ঠান্ডা আবহাওয়ায় আলুর পাতায় পানিভেজা কালচে দাগ দ্রুত ছড়িয়ে পড়ে।',
-          stepsEn: [
-            'Scout field edges early every foggy morning.',
-            'Avoid late-evening sprinkler/overhead irrigation.',
-            'Use protective Mancozeb/Cymoxanil spray before spread reaches tubers.'
-          ],
-          stepsBn: [
-            'কুয়াশাচ্ছন্ন সকালে প্রতিদিন আলু ক্ষেতের পাতা পর্যবেক্ষণ করুন।',
-            'সন্ধ্যা বা রাতে আলু ক্ষেতে সেচ দেওয়া থেকে বিরত থাকুন।',
-            'রোগ ছড়ানোর আগেই অনুমোদিত প্রতিরোধক ছত্রাকনাশক ব্যবহার করুন।'
-          ]
-        },
-        {
-          id: 'tomato-curl',
-          nameEn: 'Tomato Leaf Curl',
-          nameBn: 'টমেটোর পাতা কোঁকড়ানো রোগ',
-          cropEn: 'Winter Tomato',
-          cropBn: 'শীতকালীন টমেটো',
-          confidence: '92.1%',
-          severityEn: 'Moderate — Whitefly Vector',
-          severityBn: 'মাঝারি — সাদা মাছি নিয়ন্ত্রণ জরুরি',
-          accentColor: '#D97706',
-          spotColor: '#92400E',
-          summaryEn: 'Upward leaf curling and yellowing transmitted by whiteflies.',
-          summaryBn: 'সাদা মাছির (Whitefly) আক্রমণে টমেটোর কচি পাতা কুঁকড়ে হলুদ হয়ে যায়।',
-          stepsEn: [
-            'Install yellow sticky traps (10–12 per Bigha) to catch whiteflies.',
-            'Remove and bury severely infected young plants early.',
-            'Spray organic neem oil solution in the late afternoon.'
-          ],
-          stepsBn: [
-            'প্রতি বিঘায় ১০–১২টি হলুদ আঠালো ফাঁদ স্থাপন করে সাদা মাছি দমন করুন।',
-            'আক্রান্ত চারা দ্রুত তুলে মাটিতে পুঁতে ফেলুন যাতে রোগ না ছড়ায়।',
-            'বিকেলে জৈব নিম তেল দ্রবণ স্প্রে করুন।'
-          ]
-        },
-        {
-          id: 'healthy-leaf',
-          nameEn: 'Healthy Crop Leaf',
-          nameBn: 'সুস্থ ও স্বাভাবিক পাতা',
-          cropEn: 'General Crop',
-          cropBn: 'সাধারণ ফসল',
-          confidence: '98.2%',
-          severityEn: 'Optimal — Healthy Foliage',
-          severityBn: 'চমৎকার — পাতা সম্পূর্ণ সুস্থ',
-          accentColor: '#059669',
-          spotColor: '#047857',
-          summaryEn: 'Rich chlorophyll green color with zero fungal lesions or pest damage.',
-          summaryBn: 'পাতায় কোনো ছত্রাক বা পোকামাকড়ের আক্রমণ নেই; গাছের বৃদ্ধি স্বাভাবিক রয়েছে।',
-          stepsEn: [
-            'Maintain scheduled balanced NPK fertilizer and soil moisture.',
-            'Keep field borders free of host weeds.',
-            'Re-scan weekly for early prevention.'
-          ],
-          stepsBn: [
-            'নিয়মিত সুষম সার ও পরিমিত সেচ ব্যবস্থাপনা বজায় রাখুন।',
-            'ক্ষেতের আইল আগাছামুক্ত রাখুন।',
-            'আগাম সতর্কতার জন্য প্রতি সপ্তাহে পাতা পরীক্ষা করুন।'
-          ]
-        }
-      ]
-    };
-
-    const i18n = {
-      en: {
-        eventBadge: 'Aethermind 2026',
-        brandSubtitle: 'Shariah Mudarabah Agri-Funding • Direct Market Sales • Smart Crop Advisory',
-        demoPresetsLabel: 'Pitch Demo Presets:',
-        presetHalalProfit: '1. Halal Market Profit',
-        presetHalalLoss: '2. Crop Loss (0% Riba)',
-        presetDirectTrade: '3. Direct Mill Sale',
-        presetLeafDoctor: '4. Rice Blast Scan',
-        tabHalalTitle: 'Agri-Halal Pool & Market',
-        tabHalalSub: 'Mudarabah Profit-Sharing',
-        tabMarketTitle: 'Direct Marketplace',
-        tabMarketSub: 'Bypass Middlemen',
-        tabPlannerTitle: 'Smart Farm Planner',
-        tabPlannerSub: 'Weather & Input Guide',
-        tabDoctorTitle: 'AI Crop Doctor',
-        tabDoctorSub: 'Leaf Disease Scanner',
-        halalKicker: '☪️ 100% Shariah-Compliant Mudarabah Model (Zero Riba)',
-        halalHeading: 'Agri-Halal Crowd-Funding & Live Market Profit Settlement',
-        halalDesc: 'Farmers raise input capital without high-interest loans. At harvest, the farmer sells crops at current local market prices (bypassing middlemen), and investors earn a pre-agreed profit share ONLY if the harvest generates net profit.',
-        settlementKicker: 'Live Harvest-to-Market Profit Calculator',
-        settlementHeading: 'Simulate Harvest Sale & Investor Profit-Share Distribution',
-        settlementDesc: 'Select a crop project, enter your investment amount, and choose how the farmer sells the harvest in the current market to see exact Halal profit sharing.',
-        labelSelectProject: 'Select Farm Project',
-        labelInvestAmount: 'Your Investment Contribution (BDT)',
-        labelSaleChannel: 'Harvest Market Sale Outcome',
-        optDirectMarket: 'Direct Current Local Market Rate (No Middleman — Peak Profit)',
-        optMiddlemanMarket: 'Sold via Local Middleman / Aratdar (Lower Margin)',
-        optCropLoss: 'Flood / Natural Crop Loss (Zero Net Profit — 0% Interest)',
-        btnInvestNow: 'Contribute to Selected Halal Pool',
-        marketKicker: 'Farm-to-Mill & Wholesale Direct Trade',
-        marketHeading: 'Direct Crop Marketplace — Cut Out Multi-Layer Middlemen',
-        marketDesc: 'Compare traditional local middleman (Faria/Aratdar) rates against verified direct buyers (Sugar Mills, Superstores, Agro-Processors) and calculate instant farmer income gains.',
-        orderCalcHeading: 'Direct Bulk Quote & Farmer Payout Calculator',
-        labelSelectCrop: 'Select Crop Listing',
-        labelQuantityMaund: 'Quantity (Maund / মণ — 40 kg)',
-        btnPlaceOrder: 'Confirm Direct Purchase Quote',
-        plannerKicker: 'Localized Agronomy & Risk Engine',
-        plannerHeading: 'Smart Farm Planner & Weather Alerts',
-        labelDistrict: 'District / Region',
-        labelPlanCrop: 'Target Crop',
-        labelLandBigha: 'Cultivation Area (Bigha / বিঘা)',
-        doctorKicker: 'Computer Vision Leaf Diagnostic Demo',
-        doctorHeading: 'AI Crop Doctor — Instant Leaf Disease Diagnosis',
-        doctorDesc: 'Select a sample crop leaf preset below to inspect AI confidence, disease severity, and step-by-step organic & targeted treatment guidance.',
-        labelChooseLeafPreset: 'Choose Sample Leaf Scan Preset:',
-        footerLeft: 'Agri Master • Built for Aethermind 2026 (BUCC) • UN SDGs 1, 2, 8 & 13',
-        footerRight: 'Self-contained prototype with simulated Bangladesh market & agronomy datasets.'
-      },
-      bn: {
-        eventBadge: 'অ্যাথারমাইন্ড ২০২৬',
-        brandSubtitle: 'শরিয়াহ ভিত্তিক মুদারাবা কৃষি অর্থায়ন • সরাসরি বাজার বিক্রয় • স্মার্ট কৃষি পরামর্শ',
-        demoPresetsLabel: 'ডেমো প্রিসেট:',
-        presetHalalProfit: '১. হালাল বাজার মুনাফা',
-        presetHalalLoss: '২. ফসল ক্ষতি (০% সুদ)',
-        presetDirectTrade: '৩. সরাসরি মিল বিক্রয়',
-        presetLeafDoctor: '৪. ধানের ব্লাস্ট পরীক্ষা',
-        tabHalalTitle: 'এগ্রি-হালাল পুল ও বাজার',
-        tabHalalSub: 'মুদারাবা মুনাফা বণ্টন',
-        tabMarketTitle: 'সরাসরি মার্কেটপ্লেস',
-        tabMarketSub: 'মধ্যস্বত্বভোগী ছাড়া বিক্রয়',
-        tabPlannerTitle: 'স্মার্ট খামার পরিকল্পনা',
-        tabPlannerSub: 'আবহাওয়া ও সার নির্দেশিকা',
-        tabDoctorTitle: 'এআই ক্রপ ডক্টর',
-        tabDoctorSub: 'পাতার রোগ নির্ণয়',
-        halalKicker: '☪️ ১০০% শরিয়াহ-সম্মত মুদারাবা মডেল (সুদমুক্ত)',
-        halalHeading: 'এগ্রি-হালাল ক্রাউড-ফান্ডিং ও বর্তমান বাজারদরে মুনাফা বণ্টন',
-        halalDesc: 'কৃষকরা চড়া সুদের ঋণ ছাড়াই চাষাবাদের মূলধন পান। ফসল কাটার পর কৃষক বর্তমান স্থানীয় বাজারদরে (মধ্যস্বত্বভোগী ছাড়া) ফসল বিক্রি করেন এবং কেবল নিট মুনাফা হলেই বিনিয়োগকারীরা পূর্বনির্ধারিত হারে লভ্যাংশ পান।',
-        settlementKicker: 'সরাসরি ফসল বিক্রয় ও মুনাফা ক্যালকুলেটর',
-        settlementHeading: 'বর্তমান বাজারদরে ফসল বিক্রয় ও বিনিয়োগকারীর লভ্যাংশ হিসাব',
-        settlementDesc: 'একটি ফসল প্রকল্প নির্বাচন করুন, বিনিয়োগের পরিমাণ দিন এবং বর্তমান বাজারে ফসল বিক্রির ধরন বেছে নিয়ে হালাল মুনাফা বণ্টন দেখুন।',
-        labelSelectProject: 'খামার প্রকল্প নির্বাচন করুন',
-        labelInvestAmount: 'আপনার বিনিয়োগের পরিমাণ (টাকা)',
-        labelSaleChannel: 'বর্তমান বাজারে ফসল বিক্রির ধরন',
-        optDirectMarket: 'বর্তমান সরাসরি স্থানীয় বাজারদর (মধ্যস্বত্বভোগী ছাড়া — সর্বোচ্চ মুনাফা)',
-        optMiddlemanMarket: 'স্থানীয় ফড়িয়া / আড়তদারের মাধ্যমে বিক্রয় (কম মুনাফা)',
-        optCropLoss: 'বন্যা / প্রাকৃতিক দুর্যোগে ফসল ক্ষতি (নিট মুনাফা শূন্য — ০% সুদ)',
-        btnInvestNow: 'নির্বাচিত হালাল পুলে বিনিয়োগ করুন',
-        marketKicker: 'খামার থেকে সরাসরি মিল ও পাইকারি বাণিজ্য',
-        marketHeading: 'সরাসরি ফসল মার্কেটপ্লেস — মধ্যস্বত্বভোগী দূর করুন',
-        marketDesc: 'স্থানীয় ফড়িয়া/আড়তদারের দরের সাথে সরাসরি ক্রেতা (সুগার মিল, সুপারশপ ও এগ্রো-প্রসেসর)-এর দরের তুলনা করুন এবং কৃষকের অতিরিক্ত আয় দেখুন।',
-        orderCalcHeading: 'সরাসরি বাল্ক ক্রয় ও কৃষকের আয় ক্যালকুলেটর',
-        labelSelectCrop: 'ফসলের তালিকা নির্বাচন করুন',
-        labelQuantityMaund: 'পরিমাণ (মণ — ৪০ কেজি)',
-        btnPlaceOrder: 'সরাসরি ক্রয় অর্ডার নিশ্চিত করুন',
-        plannerKicker: 'আঞ্চলিক কৃষি ও ঝুঁকি বিশ্লেষণ',
-        plannerHeading: 'স্মার্ট খামার পরিকল্পনা ও আবহাওয়া সতর্কতা',
-        labelDistrict: 'জেলা / অঞ্চল',
-        labelPlanCrop: 'ফসলের নাম',
-        labelLandBigha: 'জমির পরিমাণ (বিঘা)',
-        doctorKicker: 'কম্পিউটার ভিশন পাতার রোগ নির্ণয় ডেমো',
-        doctorHeading: 'এআই ক্রপ ডক্টর — তাৎক্ষণিক পাতার রোগ শনাক্তকরণ',
-        doctorDesc: 'নিচের নমুনা পাতাগুলোর যেকোনো একটি নির্বাচন করে রোগের তীব্রতা এবং বাংলা ও ইংরেজিতে সমাধানের ধাপগুলো দেখুন।',
-        labelChooseLeafPreset: 'নমুনা পাতার রোগ নির্বাচন করুন:',
-        footerLeft: 'এগ্রি মাস্টার (Agri Master) • অ্যাথারমাইন্ড ২০২৬ (BUCC) • জাতিসংঘ এসডিজি ১, ২, ৮ ও ১৩',
-        footerRight: 'হ্যাকাথন প্রদর্শনের জন্য বাংলাদেশের কৃষি ও বাজার তথ্যের সিমুলেশন ব্যবহৃত হয়েছে।'
-      }
-    };
-
-    function formatBDT(val) {
-      return '৳' + Math.round(Number(val || 0)).toLocaleString('en-IN');
-    }
-
-    function showToast(msg, type = 'success') {
-      const el = document.getElementById('status-banner');
-      document.getElementById('status-text').textContent = msg;
-      el.className = 'status-banner show ' + type;
-    }
-
-    function hideToast() {
-      document.getElementById('status-banner').className = 'status-banner';
-    }
-
-    function setLanguage(lang) {
-      state.lang = lang;
-      document.documentElement.lang = lang;
-      document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-lang-bn').classList.toggle('active', lang === 'bn');
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[lang][key]) {
-          el.textContent = i18n[lang][key];
-        }
-      });
-
-      renderAll();
-    }
-
-    function switchTab(tab) {
-      state.activeTab = tab;
-      ['halal', 'market', 'planner', 'doctor'].forEach((t) => {
-        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
-        document.getElementById('sec-' + t).classList.toggle('active', t === tab);
-      });
-    }
-
-    function applyPitchPreset(preset) {
-      hideToast();
-      if (preset === 'halal-profit') {
-        switchTab('halal');
-        document.getElementById('sim-project-select').value = 'bogura-potato';
-        document.getElementById('sim-invest-amount').value = 10000;
-        document.getElementById('sim-sale-channel').value = 'direct';
-        recalculateHalalSettlement();
-        showToast(state.lang === 'bn'
-          ? 'ডেমো প্রিসেট: বগুড়ার আলু সরাসরি বর্তমান বাজারদরে বিক্রয় ও মুনাফা বণ্টন লোড হয়েছে।'
-          : 'Demo Preset Loaded: Bogura Potato sold at direct current market rate with Mudarabah profit share.');
-      } else if (preset === 'halal-loss') {
-        switchTab('halal');
-        document.getElementById('sim-project-select').value = 'sylhet-paddy';
-        document.getElementById('sim-invest-amount').value = 10000;
-        document.getElementById('sim-sale-channel').value = 'loss';
-        recalculateHalalSettlement();
-        showToast(state.lang === 'bn'
-          ? 'ডেমো প্রিসেট: ফসল ক্ষতি হলে ০% সুদ এবং কোনো জোরপূর্বক কিস্তি নেই—তা দেখানো হচ্ছে।'
-          : 'Demo Preset Loaded: Natural crop loss simulation — 0% fixed interest charged to farmer.');
-      } else if (preset === 'direct-trade') {
-        switchTab('market');
-        document.getElementById('market-crop-select').value = 'sugarcane-mill';
-        document.getElementById('market-qty-input').value = 50;
-        updateMarketQuote();
-        showToast(state.lang === 'bn'
-          ? 'ডেমো প্রিসেট: সুগার মিলে সরাসরি ৫০ মণ আখ বিক্রয়ের হিসাব লোড হয়েছে।'
-          : 'Demo Preset Loaded: Direct Sugar Mill bulk sale (50 Maund Sugarcane) bypassing middlemen.');
-      } else if (preset === 'leaf-doctor') {
-        switchTab('doctor');
-        state.selectedLeafId = 'rice-blast';
-        renderDoctorModule();
-        showToast(state.lang === 'bn'
-          ? 'ডেমো প্রিসেট: ধানের ব্লাস্ট রোগ শনাক্তকরণ ও বাংলা পরামর্শ লোড হয়েছে।'
-          : 'Demo Preset Loaded: Rice Leaf Blast diagnosis with bilingual farmer advisory.');
-      }
-    }
-
-    // ---------------------------------------------------------------------
-    // MODULE 1: AGRI-HALAL POOL & HARVEST MARKET SETTLEMENT
-    // ---------------------------------------------------------------------
-    function renderHalalModule() {
-      const grid = document.getElementById('halal-projects-grid');
-      const select = document.getElementById('sim-project-select');
-      const prevSelect = select.value || state.projects[0].id;
-      const isBn = state.lang === 'bn';
-
-      grid.innerHTML = '';
-      select.innerHTML = '';
-
-      state.projects.forEach((p) => {
-        const pct = Math.min(100, Math.round((p.raisedCapital / p.targetCapital) * 100));
-        const estDirectRevenue = p.expectedYieldMaund * p.directMarketRate;
-        const estNetProfit = estDirectRevenue - p.targetCapital;
-
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.style.marginBottom = '0';
-        card.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
-            <span class="sdg-pill">${isBn ? p.locationBn : p.locationEn}</span>
-            <span style="font-size:0.74rem;font-weight:800;background:#064E3B;color:#fff;padding:3px 9px;border-radius:8px;">
-              AI Trust ${p.aiTrustScore}/100
-            </span>
-          </div>
-          <h3 style="font-size:1.05rem;font-weight:800;color:#0F172A;">${isBn ? p.cropBn : p.cropEn}</h3>
-          <p style="font-size:0.78rem;color:#475569;margin-bottom:10px;">
-            ${isBn ? 'কৃষক:' : 'Farmer:'} <strong>${isBn ? p.farmerBn : p.farmerEn}</strong> • ${isBn ? p.landBn : p.landEn}
+    <div class="grid-2">
+      <section class="card">
+        <h2 id="quran-heading">📖 আল-কুরআনে রিবা (সুদ) ও হালাল লেনদেন প্রসঙ্গে</h2>
+        <div class="quran-box">
+          <div class="quran-ref" id="q1-ref">সূরা আল-বাকারাহ (২:২৭৫) — মূলভাব</div>
+          <p id="q1-text">
+            আল্লাহ ব্যবসাকে হালাল করেছেন এবং রিবাকে (সুদকে) হারাম করেছেন। সুদ মানুষের ওপর একতরফা বোঝা চাপায়, whereas ন্যায্য ব্যবসা ও পারস্পরিক কল্যাণ লেনদেনকে স্বচ্ছ রাখে।
           </p>
+        </div>
+        <div class="quran-box">
+          <div class="quran-ref" id="q2-ref">সূরা আল-বাকারাহ (২:২৭৮) — মূলভাব</div>
+          <p id="q2-text">
+            যারা ঈমান এনেছ, তোমরা রিবার (সুদের) অবশিষ্ট অংশ ছেড়ে দাও, যাতে কৃষক বা ঋণগ্রহীতা অন্যায় ক্ষতির মুখে না পড়ে।
+          </p>
+        </div>
+      </section>
 
-          <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;">
-            <span style="color:#064E3B;">${isBn ? 'সংগৃহীত:' : 'Funded:'} ${formatBDT(p.raisedCapital)} (${pct}%)</span>
-            <span style="color:#64748B;">${isBn ? 'লক্ষ্য:' : 'Goal:'} ${formatBDT(p.targetCapital)}</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <section class="card">
+        <h2 id="guide-heading">📋 সহজ ব্যবহার নির্দেশিকা (কীভাবে কাজ করবে)</h2>
+        <ol class="steps-list">
+          <li id="step-1"><strong>বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে:</strong> ফসল বিক্রি করার জন্য কৃষক (বিক্রেতা) এবং ফসল কেনার জন্য ক্রেতা—উভয়কেই এই Agri Master ওয়েবসাইটে লেনদেন সম্পন্ন করতে হবে।</li>
+          <li id="step-2"><strong>চলমান স্থানীয় বাজারদরে বিক্রি:</strong> কৃষক বর্তমান স্থানীয় বাজারদর অনুযায়ী ফসল বিক্রি করতে পারবেন।</li>
+          <li id="step-3"><strong>বিনিয়োগকারীর মুনাফা:</strong> ফসল বিক্রির মাধ্যমে নির্ধারিত চুক্তি অনুযায়ী বিনিয়োগকারী মুনাফা পাবেন (কোনো স্থির সুদ নয়)।</li>
+          <li id="step-4"><strong>১,০০০ টাকায় ১০ টাকা প্ল্যাটফর্ম ফি:</strong> প্রতি ১,০০০ টাকা লেনদেনে অ্যাপ/প্ল্যাটফর্ম ১০ টাকা ফি পাবে (অর্থাৎ ১% ফি)।</li>
+        </ol>
+      </section>
+    </div>
 
-          <div style="margin-top:10px;background:#FAF7F2;border:1px solid #E2E8F0;border-radius:10px;padding:10px;font-size:0.78rem;">
-            <div class="data-row">
-              <span>${isBn ? 'বর্তমান সরাসরি বাজারদর:' : 'Current Direct Market Rate:'}</span>
-              <strong style="color:#047857;">${formatBDT(p.directMarketRate)} / ${isBn ? 'মণ' : 'Maund'}</strong>
-            </div>
-            <div class="data-row">
-              <span>${isBn ? 'সম্ভাব্য মোট ফলন:' : 'Est. Harvest Yield:'}</span>
-              <strong>${p.expectedYieldMaund} ${isBn ? 'মণ' : 'Maund'}</strong>
-            </div>
-            <div class="data-row">
-              <span>${isBn ? 'মুনাফা বণ্টন (বিনিয়োগকারী : কৃষক):' : 'Profit Split (Investor : Farmer):'}</span>
-              <strong>${p.investorSharePct}% : ${p.farmerSharePct}%</strong>
-            </div>
-            <div class="data-row">
-              <span>${isBn ? 'বাজার বিক্রয়ে সম্ভাব্য নিট লাভ:' : 'Est. Harvest Net Profit:'}</span>
-              <strong style="color:#064E3B;">+${formatBDT(estNetProfit)}</strong>
-            </div>
-          </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-pool-btn" onclick="openTab('pool')">🤝 Agri-Halal Pool ও বাজার বিক্রি</button>
+      <button class="tab-btn" id="tab-market-btn" onclick="openTab('market')">🛒 ক্রেতা-বিক্রেতা লেনদেন</button>
+      <button class="tab-btn" id="tab-planner-btn" onclick="openTab('planner')">🌦️ ফসল পরিকল্পনা</button>
+      <button class="tab-btn" id="tab-doctor-btn" onclick="openTab('doctor')">🔬 ফসলের রোগ তথ্য</button>
+    </div>
 
-          <button type="button" class="btn-chip" style="width:100%;margin-top:10px;padding:8px;text-align:center;" onclick="selectProjectForCalc('${p.id}')">
-            ${isBn ? 'এই প্রকল্পের বাজার মুনাফা হিসাব করুন →' : 'Simulate Market Profit for This Farm →'}
-          </button>
-        `;
-        grid.appendChild(card);
+    <section class="card tab-panel active" id="panel-pool">
+      <h2 id="pool-title">Agri-Halal Pool: স্থানীয় বাজারদরে ফসল বিক্রি ও মুনাফা বণ্টন</h2>
+      <p class="note" id="pool-desc" style="margin-top:0; margin-bottom:14px;">
+        কৃষক বর্তমান স্থানীয় বাজারদরে ফসল বিক্রি করলে মোট আয়, খরচের পর নিট মুনাফা, বিনিয়োগকারীর মুনাফা এবং প্রতি ১,০০০ টাকায় ১০ টাকা হারে প্ল্যাটফর্ম ফি নিচে দেখানো হয়েছে।
+      </p>
 
-        const opt = document.createElement('option');
-        opt.value = p.id;
-        opt.textContent = `${isBn ? p.cropBn : p.cropEn} — ${isBn ? p.farmerBn : p.farmerEn}`;
-        select.appendChild(opt);
-      });
-
-      select.value = prevSelect;
-      recalculateHalalSettlement();
-    }
-
-    function selectProjectForCalc(projectId) {
-      document.getElementById('sim-project-select').value = projectId;
-      recalculateHalalSettlement();
-      document.getElementById('halal-settlement-output').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function setInvestAmount(amt) {
-      document.getElementById('sim-invest-amount').value = amt;
-      recalculateHalalSettlement();
-    }
-
-    function recalculateHalalSettlement() {
-      const projId = document.getElementById('sim-project-select').value;
-      const investAmt = Math.max(0, Number(document.getElementById('sim-invest-amount').value || 0));
-      const channel = document.getElementById('sim-sale-channel').value;
-      const p = state.projects.find((item) => item.id === projId) || state.projects[0];
-      const isBn = state.lang === 'bn';
-
-      const investorPoolOwnership = Math.min(1, investAmt / p.targetCapital);
-      let saleRate = p.directMarketRate;
-      if (channel === 'middleman') saleRate = p.middlemanRate;
-      if (channel === 'loss') saleRate = 0;
-
-      const grossMarketRevenue = channel === 'loss'
-        ? Math.round(p.targetCapital * 0.45) // Partial salvage only in severe flood/loss
-        : p.expectedYieldMaund * saleRate;
-
-      const netHarvestProfit = grossMarketRevenue - p.targetCapital;
-
-      // Mudarabah Rule: Investor earns profit share ONLY when netHarvestProfit > 0
-      const totalInvestorPoolProfit = netHarvestProfit > 0 ? netHarvestProfit * (p.investorSharePct / 100) : 0;
-      const yourProfitPayout = totalInvestorPoolProfit * investorPoolOwnership;
-      const principalReturned = netHarvestProfit >= 0
-        ? investAmt
-        : Math.round(investAmt * (grossMarketRevenue / p.targetCapital));
-      const totalSettlement = principalReturned + yourProfitPayout;
-      const roiPct = investAmt > 0 ? ((yourProfitPayout / investAmt) * 100).toFixed(1) : '0.0';
-
-      const boxClass = channel === 'loss' ? 'red' : (channel === 'direct' ? 'green' : 'gold');
-      const valClass = channel === 'loss' ? 'red-text' : (channel === 'direct' ? 'green-text' : 'gold-text');
-
-      document.getElementById('halal-settlement-output').innerHTML = `
-        <div class="stat-box ${boxClass}" style="margin-bottom:12px;">
-          <div class="stat-label">
-            ${isBn
-              ? `আপনার বিনিয়োগ (${formatBDT(investAmt)}) থেকে মুদারাবা লভ্যাংশ`
-              : `Your Mudarabah Profit Payout on ${formatBDT(investAmt)} Investment`}
-          </div>
-          <div class="stat-value ${valClass}" style="font-size:1.45rem;">
-            ${netHarvestProfit > 0 ? '+' + formatBDT(yourProfitPayout) + ' (' + roiPct + '%)' : '৳0 (0% Riba / No Profit)'}
-          </div>
-          <div style="font-size:0.78rem;color:#334155;margin-top:4px;">
-            ${isBn
-              ? `মোট ফেরত (মূলধন + লভ্যাংশ): <strong>${formatBDT(totalSettlement)}</strong>`
-              : `Total Harvest Settlement (Capital + Profit Share): <strong>${formatBDT(totalSettlement)}</strong>`}
-          </div>
+      <div class="form-grid">
+        <div>
+          <label id="lbl-crop" for="crop-name">ফসলের ধরন</label>
+          <select id="crop-name" onchange="calculateSettlement()">
+            <option value="potato" data-bn="আলু (বগুড়া)" data-en="Potato (Bogura)">আলু (বগুড়া)</option>
+            <option value="paddy" data-bn="ধান (বোরো)" data-en="Paddy (Boro)">ধান (বোরো)</option>
+            <option value="sugarcane" data-bn="আখ (রাজশাহী)" data-en="Sugarcane (Rajshahi)">আখ (রাজশাহী)</option>
+          </select>
         </div>
 
-        <div class="stat-box">
-          <div class="data-row">
-            <span>${isBn ? 'বর্তমান বিক্রয় দর:' : 'Applied Market Sale Rate:'}</span>
-            <strong>${channel === 'loss' ? (isBn ? 'প্রাকৃতিক ক্ষতি' : 'Crop Loss Event') : formatBDT(saleRate) + (isBn ? ' / মণ' : ' / Maund')}</strong>
-          </div>
-          <div class="data-row">
-            <span>${isBn ? 'মোট ফসল বিক্রয় আয়:' : 'Total Harvest Market Revenue:'}</span>
-            <strong>${formatBDT(grossMarketRevenue)}</strong>
-          </div>
-          <div class="data-row">
-            <span>${isBn ? 'চাষাবাদ মূলধন বাদে নিট লাভ/ক্ষতি:' : 'Net Harvest Profit / Loss (After Input Cost):'}</span>
-            <strong style="color:${netHarvestProfit >= 0 ? '#047857' : '#B91C1C'};">
-              ${netHarvestProfit >= 0 ? '+' + formatBDT(netHarvestProfit) : formatBDT(netHarvestProfit)}
-            </strong>
-          </div>
-          <div class="data-row">
-            <span>${isBn ? 'কৃষকের নিট আয় (মূলধন বাদে):' : 'Farmer Net Profit Share:'}</span>
-            <strong>
-              ${netHarvestProfit > 0 ? '+' + formatBDT(netHarvestProfit * (p.farmerSharePct / 100)) : '৳0 (No Debt Penalty)'}
-            </strong>
-          </div>
-        </div>
-      `;
-    }
-
-    function commitPoolInvestment() {
-      const projId = document.getElementById('sim-project-select').value;
-      const investAmt = Number(document.getElementById('sim-invest-amount').value || 0);
-      const p = state.projects.find((item) => item.id === projId);
-      const isBn = state.lang === 'bn';
-
-      if (!p || investAmt < 500) {
-        showToast(isBn ? 'ন্যূনতম বিনিয়োগ ৫০০ টাকা হতে হবে।' : 'Minimum Halal pool investment is ৳500.', 'error');
-        return;
-      }
-
-      p.raisedCapital += investAmt;
-      renderHalalModule();
-      showToast(isBn
-        ? `${p.farmerBn}-এর ${p.cropBn} পুলে ${formatBDT(investAmt)} সফলভাবে যুক্ত হয়েছে!`
-        : `Successfully contributed ${formatBDT(investAmt)} to ${p.farmerEn}'s ${p.cropEn} pool!`, 'success');
-    }
-
-    // ---------------------------------------------------------------------
-    // MODULE 2: DIRECT MARKETPLACE
-    // ---------------------------------------------------------------------
-    function renderMarketplaceModule() {
-      const grid = document.getElementById('marketplace-cards-grid');
-      const select = document.getElementById('market-crop-select');
-      const prev = select.value || state.marketListings[0].id;
-      const isBn = state.lang === 'bn';
-
-      grid.innerHTML = '';
-      select.innerHTML = '';
-
-      state.marketListings.forEach((item) => {
-        const diff = item.directRate - item.middlemanRate;
-        const pctGain = Math.round((diff / item.middlemanRate) * 100);
-
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.style.marginBottom = '0';
-        card.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-            <div>
-              <h3 style="font-size:1.05rem;font-weight:800;">${isBn ? item.cropBn : item.cropEn}</h3>
-              <p style="font-size:0.78rem;color:#475569;">${isBn ? 'সরাসরি ক্রেতা:' : 'Direct Buyer:'} <strong>${isBn ? item.buyerBn : item.buyerEn}</strong></p>
-            </div>
-            <span class="sdg-pill">${isBn ? item.trendBn : item.trendEn}</span>
-          </div>
-
-          <div class="grid-2" style="margin-top:12px;">
-            <div class="stat-box green">
-              <div class="stat-label">${isBn ? 'সরাসরি বর্তমান বাজারদর' : 'Direct Current Rate'}</div>
-              <div class="stat-value green-text">${formatBDT(item.directRate)} <span style="font-size:0.72rem;font-weight:600;">/ ${isBn ? 'মণ' : 'Maund'}</span></div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">${isBn ? 'ফড়িয়া / আড়তদার দর' : 'Middleman Rate'}</div>
-              <div class="stat-value" style="color:#64748B;">${formatBDT(item.middlemanRate)} <span style="font-size:0.72rem;font-weight:600;">/ ${isBn ? 'মণ' : 'Maund'}</span></div>
-            </div>
-          </div>
-
-          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;">
-            <strong style="color:#047857;">+${formatBDT(diff)}/${isBn ? 'মণ' : 'Maund'} (+${pctGain}% ${isBn ? 'বেশি আয়' : 'extra'})</strong>
-            <span style="color:#64748B;">${isBn ? 'মজুদ:' : 'Available:'} ${item.availableMaund} ${isBn ? 'মণ' : 'Maund'}</span>
-          </div>
-        `;
-        grid.appendChild(card);
-
-        const opt = document.createElement('option');
-        opt.value = item.id;
-        opt.textContent = `${isBn ? item.cropBn : item.cropEn} — ${formatBDT(item.directRate)}/${isBn ? 'মণ' : 'Maund'}`;
-        select.appendChild(opt);
-      });
-
-      select.value = prev;
-      updateMarketQuote();
-    }
-
-    function updateMarketQuote() {
-      const id = document.getElementById('market-crop-select').value;
-      const qty = Math.max(1, Number(document.getElementById('market-qty-input').value || 1));
-      const item = state.marketListings.find((i) => i.id === id) || state.marketListings[0];
-      const isBn = state.lang === 'bn';
-
-      const directTotal = qty * item.directRate;
-      const extraGain = qty * (item.directRate - item.middlemanRate);
-
-      document.getElementById('market-quote-summary').innerHTML = `
-        <div class="stat-box">
-          <div class="stat-label">${isBn ? 'মোট সরাসরি বিক্রয় মূল্য' : 'Total Direct Sale Value'} (${qty * 40} kg)</div>
-          <div class="stat-value">${formatBDT(directTotal)}</div>
-        </div>
-        <div class="stat-box green">
-          <div class="stat-label">${isBn ? 'মধ্যস্বত্বভোগী বাদে কৃষকের অতিরিক্ত লাভ' : 'Extra Farmer Income vs. Middleman'}</div>
-          <div class="stat-value green-text">+${formatBDT(extraGain)}</div>
-        </div>
-        <div class="stat-box gold">
-          <div class="stat-label">${isBn ? 'পেমেন্ট ও স্বচ্ছতা' : 'Settlement & Traceability'}</div>
-          <div style="font-size:0.82rem;font-weight:700;color:#92400E;margin-top:4px;">
-            ${isBn ? 'সরাসরি ব্যাংক / বিকাশ পেমেন্ট + ডিজিটাল রসিদ' : 'Instant MFS / Bank Payout + Batch Receipt'}
-          </div>
-        </div>
-      `;
-    }
-
-    function placeDirectMarketOrder() {
-      const id = document.getElementById('market-crop-select').value;
-      const qty = Math.max(1, Number(document.getElementById('market-qty-input').value || 1));
-      const item = state.marketListings.find((i) => i.id === id);
-      const isBn = state.lang === 'bn';
-      if (!item) return;
-
-      if (qty > item.availableMaund) {
-        showToast(isBn ? `বর্তমানে সর্বোচ্চ ${item.availableMaund} মণ মজুদ আছে।` : `Only ${item.availableMaund} Maund available.`, 'error');
-        return;
-      }
-
-      item.availableMaund -= qty;
-      renderMarketplaceModule();
-      showToast(isBn
-        ? `${qty} মণ ${item.cropBn}-এর সরাসরি ক্রয় কোটেশন নিশ্চিত হয়েছে (${formatBDT(qty * item.directRate)})!`
-        : `Direct purchase quote confirmed for ${qty} Maund of ${item.cropEn} (${formatBDT(qty * item.directRate)})!`, 'success');
-    }
-
-    // ---------------------------------------------------------------------
-    // MODULE 3: SMART FARM PLANNER & WEATHER ALERTS
-    // ---------------------------------------------------------------------
-    function renderFarmPlanner() {
-      const district = document.getElementById('plan-district').value;
-      const crop = document.getElementById('plan-crop').value;
-      const bigha = Math.max(0.5, Number(document.getElementById('plan-bigha').value || 1));
-      const isBn = state.lang === 'bn';
-
-      const profiles = {
-        potato: {
-          costPerBigha: 25000,
-          revPerBigha: 41000,
-          alertTitleEn: 'Cold Wave & Dense Fog Advisory',
-          alertTitleBn: 'শৈত্যপ্রবাহ ও ঘন কুয়াশা সতর্কতা',
-          alertBodyEn: 'Morning fog increases Late Blight risk. Ensure raised beds have proper drainage and inspect leaves before 9 AM.',
-          alertBodyBn: 'সকালের ঘন কুয়াশায় লেট ব্লাইট রোগের ঝুঁকি বাড়ে। জমিতে নিষ্কাশন ব্যবস্থা ঠিক রাখুন এবং সকালে পাতা পরীক্ষা করুন।',
-          fertEn: 'Balanced TSP, MoP, Boron & split Urea; avoid excess nitrogen during foggy weeks.',
-          fertBn: 'সুষম টিএসপি, এমওপি, বোরন ও পরিমিত ইউরিয়া ব্যবহার করুন; কুয়াশার সময় অতিরিক্ত ইউরিয়া এড়িয়ে চলুন।'
-        },
-        paddy: {
-          costPerBigha: 18500,
-          revPerBigha: 29500,
-          alertTitleEn: 'AWD Water-Saving & Blast Watch',
-          alertTitleBn: 'পর্যায়ক্রমিক সেচ ও ব্লাস্ট সতর্কতা',
-          alertBodyEn: 'Use Alternate Wetting & Drying (AWD) to save 25% irrigation fuel while preventing fungal blast.',
-          alertBodyBn: 'পর্যায়ক্রমিক ভেজানো ও শুকানো (AWD) পদ্ধতিতে সেচ দিলে ২৫% জ্বালানি খরচ সাশ্রয় হয় এবং ব্লাস্ট রোগ কমে।',
-          fertEn: 'Apply Urea in 3 equal splits (basal, active tillering, panicle initiation) plus Zinc & Sulphur.',
-          fertBn: 'ইউরিয়া সার ৩ কিস্তিতে (জমি তৈরি, কুশি গজানো ও থোড় আসার আগে) প্রয়োগ করুন এবং জিংক ও সালফার দিন।'
-        },
-        sugarcane: {
-          costPerBigha: 23000,
-          revPerBigha: 39500,
-          alertTitleEn: 'Gusty Wind Stalk-Tying Alert',
-          alertTitleBn: 'দমকা হাওয়া ও আখ বাঁধার সতর্কতা',
-          alertBodyEn: 'Tie neighboring sugarcane clumps together before seasonal nor’wester winds to prevent lodging.',
-          alertBodyBn: 'কালবৈশাখী বা দমকা হাওয়ার আগে পাশাপাশি আখের ঝাড় বেঁধে দিন যাতে গাছ হেলে না পড়ে।',
-          fertEn: 'Organic compost + balanced NPK at trench planting and earthing-up stage.',
-          fertBn: 'জৈব সার ও সুষম এনপিকে সার সারিতে রোপণ এবং গোড়ায় মাটি দেওয়ার সময় প্রয়োগ করুন।'
-        },
-        tomato: {
-          costPerBigha: 22000,
-          revPerBigha: 38000,
-          alertTitleEn: 'Whitefly & Moisture Fluctuation Alert',
-          alertTitleBn: 'সাদা মাছি ও মাটির আর্দ্রতা সতর্কতা',
-          alertBodyEn: 'Mulch beds to maintain steady moisture and prevent fruit cracking and leaf curl vectors.',
-          alertBodyBn: 'খড় বা পলিথিন মাল্চিং ব্যবহার করলে মাটির আর্দ্রতা ঠিক থাকে এবং ফল ফাটা ও সাদা মাছি কমে।',
-          fertEn: 'Vermicompost + Calcium/Boron foliar spray during flowering to boost fruit set.',
-          fertBn: 'ফুল আসার সময় ভার্মিকম্পোস্ট এবং ক্যালসিয়াম ও বোরন স্প্রে করলে ফলন বাড়ে।'
-        }
-      };
-
-      const prof = profiles[crop] || profiles.potato;
-      const totalCost = Math.round(bigha * prof.costPerBigha);
-      const totalRev = Math.round(bigha * prof.revPerBigha);
-      const netGain = totalRev - totalCost;
-
-      document.getElementById('planner-result-panel').innerHTML = `
-        <div class="card card-highlight-green">
-          <span class="section-kicker">${district} • ${bigha} ${isBn ? 'বিঘা' : 'Bigha'}</span>
-          <h3 class="section-heading">${isBn ? 'খরচ, সম্ভাব্য আয় ও আবহাওয়া নির্দেশিকা' : 'Input Budget, Yield Projection & Weather Alerts'}</h3>
-
-          <div class="grid-3" style="margin:14px 0;">
-            <div class="stat-box">
-              <div class="stat-label">${isBn ? 'সম্ভাব্য মোট খরচ' : 'Est. Input Cost'}</div>
-              <div class="stat-value">${formatBDT(totalCost)}</div>
-            </div>
-            <div class="stat-box green">
-              <div class="stat-label">${isBn ? 'সরাসরি বাজার বিক্রয়ে নিট লাভ' : 'Est. Direct Market Profit'}</div>
-              <div class="stat-value green-text">+${formatBDT(netGain)}</div>
-            </div>
-            <div class="stat-box gold">
-              <div class="stat-label">${isBn ? 'হালাল পুল সুবিধা' : 'Halal Funding Option'}</div>
-              <div style="font-size:0.8rem;font-weight:700;color:#92400E;margin-top:4px;">
-                ${isBn ? '০% সুদে মূলধন সংগ্রহযোগ্য' : 'Eligible for 0%-Riba Pool'}
-              </div>
-            </div>
-          </div>
-
-          <div class="alert-item danger">
-            <strong style="font-size:0.85rem;color:#991B1B;">🔔 ${isBn ? prof.alertTitleBn : prof.alertTitleEn}</strong>
-            <p style="font-size:0.82rem;color:#334155;margin-top:4px;">${isBn ? prof.alertBodyBn : prof.alertBodyEn}</p>
-          </div>
-
-          <div class="alert-item">
-            <strong style="font-size:0.85rem;color:#064E3B;">🌱 ${isBn ? 'সুষম সার ও পরিচর্যা পরামর্শ' : 'Fertilizer & Soil Nutrition Plan'}</strong>
-            <p style="font-size:0.82rem;color:#334155;margin-top:4px;">${isBn ? prof.fertBn : prof.fertEn}</p>
-          </div>
-        </div>
-      `;
-    }
-
-    // ---------------------------------------------------------------------
-    // MODULE 4: AI CROP DOCTOR
-    // ---------------------------------------------------------------------
-    function renderDoctorModule() {
-      const btnWrap = document.getElementById('leaf-preset-buttons');
-      const isBn = state.lang === 'bn';
-      const activeLeaf = state.leafCases.find((l) => l.id === state.selectedLeafId) || state.leafCases[0];
-
-      btnWrap.innerHTML = '';
-      state.leafCases.forEach((leaf) => {
-        const isSel = leaf.id === activeLeaf.id;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-chip';
-        btn.style.padding = '10px';
-        btn.style.textAlign = 'left';
-        if (isSel) {
-          btn.style.background = '#ECFDF5';
-          btn.style.borderColor = '#047857';
-          btn.style.color = '#064E3B';
-        }
-        btn.onclick = () => {
-          state.selectedLeafId = leaf.id;
-          renderDoctorModule();
-        };
-        btn.innerHTML = `
-          <div style="font-weight:800;">${isBn ? leaf.nameBn : leaf.nameEn}</div>
-          <div style="font-size:0.72rem;color:#64748B;">${isBn ? leaf.cropBn : leaf.cropEn}</div>
-        `;
-        btnWrap.appendChild(btn);
-      });
-
-      document.getElementById('leaf-svg-render').innerHTML = `
-        <svg viewBox="0 0 220 120" width="200" height="110" role="img" aria-label="Leaf diagnostic visual">
-          <path d="M22,65 C55,15 155,15 198,60 C155,108 55,108 22,65 Z" fill="${activeLeaf.accentColor}" fill-opacity="0.22" stroke="${activeLeaf.accentColor}" stroke-width="2.5"/>
-          <path d="M22,65 Q110,62 198,60" fill="none" stroke="${activeLeaf.accentColor}" stroke-width="2" stroke-dasharray="4 3"/>
-          <ellipse cx="112" cy="48" rx="14" ry="6" fill="${activeLeaf.spotColor}" fill-opacity="0.75"/>
-          <ellipse cx="144" cy="74" rx="11" ry="5" fill="${activeLeaf.spotColor}" fill-opacity="0.65"/>
-        </svg>
-      `;
-      document.getElementById('leaf-svg-caption').textContent = `${isBn ? activeLeaf.nameBn : activeLeaf.nameEn} (${activeLeaf.confidence})`;
-
-      const steps = isBn ? activeLeaf.stepsBn : activeLeaf.stepsEn;
-      document.getElementById('doctor-diagnosis-output').innerHTML = `
-        <div class="stat-box ${activeLeaf.id === 'healthy-leaf' ? 'green' : 'red'}" style="margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <strong style="font-size:1.08rem;">${isBn ? activeLeaf.nameBn : activeLeaf.nameEn}</strong>
-            <span class="sdg-pill">${isBn ? 'নির্ভুলতা:' : 'AI Confidence:'} ${activeLeaf.confidence}</span>
-          </div>
-          <div style="font-size:0.8rem;font-weight:700;margin-top:4px;">${isBn ? activeLeaf.severityBn : activeLeaf.severityEn}</div>
+        <div>
+          <label id="lbl-qty" for="crop-qty">বিক্রিত পরিমাণ (কেজি)</label>
+          <input type="number" id="crop-qty" value="500" min="1" oninput="calculateSettlement()" />
         </div>
 
-        <p style="font-size:0.86rem;color:#334155;margin-bottom:12px;">
-          ${isBn ? activeLeaf.summaryBn : activeLeaf.summaryEn}
-        </p>
-
-        <div class="stat-box">
-          <strong style="font-size:0.82rem;color:#064E3B;display:block;margin-bottom:6px;">
-            ${isBn ? 'করণীয় পদক্ষেপসমূহ (Treatment Steps):' : 'Recommended Action Steps:'}
-          </strong>
-          <ol style="padding-left:18px;font-size:0.84rem;color:#1E293B;line-height:1.6;">
-            ${steps.map((s) => `<li>${s}</li>`).join('')}
-          </ol>
+        <div>
+          <label id="lbl-rate" for="market-rate">বর্তমান স্থানীয় বাজারদর (টাকা/কেজি)</label>
+          <input type="number" id="market-rate" value="40" min="1" oninput="calculateSettlement()" />
         </div>
-      `;
-    }
 
-    function renderAll() {
-      renderHalalModule();
-      renderMarketplaceModule();
-      renderFarmPlanner();
-      renderDoctorModule();
-    }
+        <div>
+          <label id="lbl-cost" for="farm-cost">মোট চাষাবাদ খরচ (টাকা)</label>
+          <input type="number" id="farm-cost" value="12000" min="0" oninput="calculateSettlement()" />
+        </div>
 
-    window.addEventListener('DOMContentLoaded', renderAll);
-  </script>
-</body>
-</html>
+        <div>
+          <label id="lbl-share" for="investor-share">বিনিয়োগকারীর মুনাফার হার (%)</label>
+          <input type="number" id="investor-share" value="30" min="0" max="80" oninput="calculateSettlement()" />
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div>
+          <div class="metric-label" id="m-sale-lbl">মোট ফসল বিক্রি</div>
+          <div class="metric-val" id="m-sale">৳20,000</div>
+        </div>
+        <div>
+          <div class="metric-label" id="m-profit-lbl">নিট লাভ (খরচ বাদে)</div>
+          <div class="metric-val" id="m-profit">৳8,000</div>
+        </div>
+        <div>
+          <div class="metric-label" id="m-inv-lbl">বিনিয়োগকারীর মুনাফা</div>
+          <div class="metric-val" id="m-inv">৳2,400</div>
+        </div>
+        <div>
+          <div class="metric-label" id="m-fee-lbl">অ্যাপ ফি (প্রতি ১০০০ টাকায় ১০ টাকা)</div>
+          <div class="metric-val" id="m-fee">৳200</div>
+        </div>
+      </div>
+
+      <p class="note" id="settlement-note">
+        নিয়ম: বিক্রির পরিমাণ ৳20,000 হলে (প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে) অ্যাপের ফি ৳200। লাভ থাকলে চুক্ত
