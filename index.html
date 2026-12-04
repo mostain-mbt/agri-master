@@ -328,7 +328,7 @@
 
     .listing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
       margin-top: 16px;
     }
@@ -405,13 +405,14 @@
     <section class="hero">
       <h1 id="hero-title">Shariah-Compliant Agri-Financing & Smart Farming Ecosystem</h1>
       <p id="hero-sub">
-        Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing (including 2–3 co-investors per farmer), direct local-market crop sales, smart farm planning, AI leaf disease diagnostics, and a clear 10 BDT per 1,000 BDT platform fee.
+        Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing (including 2–3 co-investors per farmer), direct local-market crop sales, smart farm planning, AI leaf disease diagnostics, Bogura BSCIC light engineering factory-direct sales to Chattogram buyers, and a clear 10 BDT per 1,000 BDT platform fee.
       </p>
       <div class="badge-row">
         <span class="badge" id="b1">0% Fixed Interest (Mudarabah)</span>
         <span class="badge" id="b2">2–3 Co-Investors per Farmer</span>
         <span class="badge" id="b3">10 BDT Fee per 1,000 BDT</span>
         <span class="badge" id="b4">Both Seller & Buyer Use Website</span>
+        <span class="badge" id="b5">Bogura BSCIC → Chattogram Direct</span>
       </div>
     </section>
 
@@ -438,7 +439,8 @@
           <li id="s1"><strong>Both seller and buyer must use this website:</strong> Both the farmer (seller) and the buyer should use Agri Master to complete crop sales and purchases transparently.</li>
           <li id="s2"><strong>2–3 co-investors can back one farmer:</strong> Instead of relying on a single lender or high-interest debt, 2–3 investors can pool capital for one farmer and share actual net profit.</li>
           <li id="s3"><strong>Sell at current local market price:</strong> Farmers can sell their harvest at current local market rates without middleman cuts.</li>
-          <li id="s4"><strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).</li>
+          <li id="s4"><strong>Bogura BSCIC light engineering to Chattogram:</strong> Factories list product prices and specs on the platform so Chattogram and distant district buyers can order directly from the industry.</li>
+          <li id="s5"><strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).</li>
         </ol>
       </section>
     </div>
@@ -448,6 +450,7 @@
       <button class="tab-btn" id="t-market" onclick="openTab('market')">🛒 Direct Marketplace</button>
       <button class="tab-btn" id="t-planner" onclick="openTab('planner')">🌦️ Farm Planner</button>
       <button class="tab-btn" id="t-doctor" onclick="openTab('doctor')">🔬 AI Crop Doctor</button>
+      <button class="tab-btn" id="t-eng" onclick="openTab('eng')">⚙️ Light Engineering (Bogura → Chattogram)</button>
     </div>
 
     <!-- 1. AGRI-HALAL POOL -->
@@ -629,7 +632,6 @@
       <div class="result-box" id="planner-plan-details"></div>
       <div class="alert-banner" id="planner-alert"></div>
 
-      <!-- DECEMBER / JANUARY POTATO VS BORO RICE COMPARISON -->
       <div class="compare-box" style="margin-top:16px;">
         <h3 id="cmp-title" style="margin-top:0;">⚖️ December / January Decision: Potato vs. Boro Rice Comparison</h3>
         <div class="form-grid" style="margin-bottom:8px;">
@@ -644,11 +646,10 @@
         <div class="compare-grid" id="crop-compare-grid"></div>
       </div>
 
-      <!-- FERTILIZER & INSECTICIDE PRICES SECTION -->
       <div class="compare-box" style="margin-top:16px;">
         <h3 id="price-title" style="margin-top:0;">🧪 Fertilizer & Insecticide Price Reference (সার ও কীটনাশকের দর)</h3>
         <p class="note" id="price-note" style="margin-top:0; margin-bottom:10px;">
-          Indicative benchmark prices in Bangladesh (govt. subsidized/reference rates for major fertilizers and typical retail ranges for crop protection inputs; actual local shop prices may vary slightly by brand and area).
+          Indicative benchmark prices in Bangladesh (reference rates for major fertilizers and typical retail ranges for crop protection inputs; actual local shop prices may vary slightly by brand and area).
         </p>
         <div class="price-table-wrap">
           <table>
@@ -691,6 +692,53 @@
       <img id="leaf-preview" class="preview-img" alt="Leaf preview" />
       <div class="result-box" id="doctor-result"></div>
     </section>
+
+    <!-- 5. LIGHT ENGINEERING (BOGURA BSCIC -> CHATTOGRAM) -->
+    <section class="card tab-panel" id="panel-eng">
+      <h2 id="eng-title">⚙️ Bogura BSCIC Light Engineering → Chattogram Direct Buyer Hub</h2>
+      <p class="note" id="eng-desc" style="margin-top:0; margin-bottom:14px;">
+        Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories use this app to post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.
+      </p>
+
+      <div class="form-grid">
+        <div>
+          <label id="lbl-eng-buyer-dist" for="eng-buyer-dist">Buyer Destination (Chattogram & Far Districts)</label>
+          <select id="eng-buyer-dist" onchange="renderEngCatalog()">
+            <option value="ctg_city" data-en="Chattogram City / Hathazari" data-bn="চট্টগ্রাম শহর / হাটহাজারী">Chattogram City / Hathazari</option>
+            <option value="sitakunda" data-en="Sitakunda / Mirsharai" data-bn="সীতাকুণ্ড / মীরসরাই">Sitakunda / Mirsharai</option>
+            <option value="coxs_bazar" data-en="Cox's Bazar / Ramu" data-bn="কক্সবাজার / রামু">Cox's Bazar / Ramu</option>
+            <option value="bandarban" data-en="Bandarban / Hill Tracts" data-bn="বান্দরবান / পার্বত্য এলাকা">Bandarban / Hill Tracts</option>
+          </select>
+        </div>
+        <div>
+          <label id="lbl-eng-qty" for="eng-order-qty">Order Quantity (Units)</label>
+          <input type="number" id="eng-order-qty" value="1" min="1" oninput="renderEngCatalog()" />
+        </div>
+      </div>
+
+      <h3 id="eng-add-heading">🏭 Industry Portal: Add Factory Product, Price & Details (Industry Must Use App)</h3>
+      <div class="form-grid">
+        <div>
+          <label id="lbl-fac-name" for="fac-name">Factory Name (Bogura BSCIC)</label>
+          <input type="text" id="fac-name" value="North Bengal Agro Foundry (BSCIC)" />
+        </div>
+        <div>
+          <label id="lbl-prod-name" for="prod-name">Product Name (Pump / Tractor Part)</label>
+          <input type="text" id="prod-name" value="2-inch Centrifugal Irrigation Pump" />
+        </div>
+        <div>
+          <label id="lbl-prod-price" for="prod-price">Factory Price (BDT)</label>
+          <input type="number" id="prod-price" value="14500" min="100" />
+        </div>
+        <div>
+          <label id="lbl-prod-spec" for="prod-spec">Details, Specs & Warranty</label>
+          <input type="text" id="prod-spec" value="Cast-iron impeller, high discharge, 1-yr factory support" />
+        </div>
+      </div>
+      <button class="btn-primary" id="btn-add-eng" onclick="addEngProduct()">+ Publish Factory Product on App</button>
+
+      <div class="listing-grid" id="eng-catalog-grid"></div>
+    </section>
   </div>
 
   <footer id="footer-txt">
@@ -719,14 +767,45 @@
       }
     ];
 
+    const engProducts = [
+      {
+        factoryEn: "Bogura BSCIC Agro Engineering Works",
+        factoryBn: "বগুড়া বিসিক এগ্রো ইঞ্জিনিয়ারিং ওয়ার্কস",
+        prodEn: "Shallow & Low-Lift Sech (Irrigation) Pump Set",
+        prodBn: "সেচ পাম্প সেট (লো-লিফট / শ্যালো)",
+        price: 16500,
+        specEn: "Heavy-duty cast body, high fuel efficiency, 1-year workshop service",
+        specBn: "মজবুত ঢালাই বডি, সাশ্রয়ী জ্বালানি ব্যবহার ও ১ বছরের ওয়ার্কশপ সেবা"
+      },
+      {
+        factoryEn: "Karatoa Light Engineering, BSCIC Bogura",
+        factoryBn: "করতোয়া লাইট ইঞ্জিনিয়ারিং, বিসিক বগুড়া",
+        prodEn: "Tractor & Power Tiller Gear/Shaft Assembly",
+        prodBn: "ট্রাক্টর ও পাওয়ার টিলার গিয়ার ও শ্যাফট পার্টস",
+        price: 8200,
+        specEn: "Heat-treated alloy steel, precision CNC finish, tested for heavy tillage",
+        specBn: "হিট-ট্রিটেড অ্যালয় স্টিল, নিখুঁত ফিনিশিং ও ভারী চাষে টেকসই"
+      },
+      {
+        factoryEn: "Pundra Precision Agro Parts, Bogura",
+        factoryBn: "পুণ্ড্র প্রিসিশন এগ্রো পার্টস, বগুড়া",
+        prodEn: "Thresher & Seed Drill Spare Kit",
+        prodBn: "মাড়াই যন্ত্র ও বীজ বপন যন্ত্রের যন্ত্রাংশ কিট",
+        price: 5400,
+        specEn: "Direct factory batch pricing, interchangeable standard fittings",
+        specBn: "সরাসরি কারখানার দর ও সহজে খাপ খাওয়ানো স্ট্যান্ডার্ড ফিটিংস"
+      }
+    ];
+
     const dict = {
       en: {
         heroTitle: "Shariah-Compliant Agri-Financing & Smart Farming Ecosystem",
-        heroSub: "Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing (including 2–3 co-investors per farmer), direct local-market crop sales, smart farm planning, AI leaf disease diagnostics, and a clear 10 BDT per 1,000 BDT platform fee.",
+        heroSub: "Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing (including 2–3 co-investors per farmer), direct local-market crop sales, smart farm planning, AI leaf disease diagnostics, Bogura BSCIC light engineering factory-direct sales to Chattogram buyers, and a clear 10 BDT per 1,000 BDT platform fee.",
         b1: "0% Fixed Interest (Mudarabah)",
         b2: "2–3 Co-Investors per Farmer",
         b3: "10 BDT Fee per 1,000 BDT",
         b4: "Both Seller & Buyer Use Website",
+        b5: "Bogura BSCIC → Chattogram Direct",
         qHead: "📖 Al-Quran on Riba (Interest) & Halal Trade",
         q1Ref: "Surah Al-Baqarah (2:275)",
         q1Text: "\"Allah has permitted trade and has forbidden riba (interest).\" Fair commerce and shared profit protect farmers from one-sided debt burdens.",
@@ -736,11 +815,13 @@
         s1: "<strong>Both seller and buyer must use this website:</strong> Both the farmer (seller) and the buyer should use Agri Master to complete crop sales and purchases transparently.",
         s2: "<strong>2–3 co-investors can back one farmer:</strong> Instead of relying on a single lender or high-interest debt, 2–3 investors can pool capital for one farmer and share actual net profit.",
         s3: "<strong>Sell at current local market price:</strong> Farmers can sell their harvest at current local market rates without middleman cuts.",
-        s4: "<strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).",
+        s4: "<strong>Bogura BSCIC light engineering to Chattogram:</strong> Factories list product prices and specs on the platform so Chattogram and distant district buyers can order directly from the industry.",
+        s5: "<strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).",
         tPool: "🤝 Agri-Halal Pool",
         tMkt: "🛒 Direct Marketplace",
         tPlan: "🌦️ Farm Planner",
         tDoc: "🔬 AI Crop Doctor",
+        tEng: "⚙️ Light Engineering (Bogura → Chattogram)",
         poolTitle: "Agri-Halal Pool: Multi-Investor Pool (2–3 Investors per Farmer) & Settlement",
         poolDesc: "Choose how many co-investors (2 or 3) back a single farmer's crop cycle, set their capital shares, and see each investor's profit share plus the 10 BDT per 1,000 BDT app fee.",
         lblCrop: "Crop",
@@ -784,15 +865,26 @@
         docDesc: "Upload a crop leaf photo or select observed symptoms for instant preliminary diagnosis and actionable treatment steps.",
         lblSymptom: "Select Crop & Leaf Symptom",
         lblPhoto: "Upload Leaf Photo (Optional)",
+        engTitle: "⚙️ Bogura BSCIC Light Engineering → Chattogram Direct Buyer Hub",
+        engDesc: "Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories use this app to post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.",
+        lblEngBuyerDist: "Buyer Destination (Chattogram & Far Districts)",
+        lblEngQty: "Order Quantity (Units)",
+        engAddHeading: "🏭 Industry Portal: Add Factory Product, Price & Details (Industry Must Use App)",
+        lblFacName: "Factory Name (Bogura BSCIC)",
+        lblProdName: "Product Name (Pump / Tractor Part)",
+        lblProdPrice: "Factory Price (BDT)",
+        lblProdSpec: "Details, Specs & Warranty",
+        btnAddEng: "+ Publish Factory Product on App",
         footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026"
       },
       bn: {
         heroTitle: "সুদমুক্ত হালাল কৃষি অর্থায়ন ও স্মার্ট কৃষি ব্যবস্থা",
-        heroSub: "বাংলাদেশের কৃষকদের জন্য মুদারাবা মুনাফাভিত্তিক বিনিয়োগ (একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারীর যৌথ বিনিয়োগসহ), স্থানীয় বাজারদরে সরাসরি ফসল বিক্রি, স্মার্ট ফসল পরিকল্পনা, AI রোগ নির্ণয় এবং প্রতি ১,০০০ টাকায় ১০ টাকা প্ল্যাটফর্ম ফি সুবিধা।",
+        heroSub: "বাংলাদেশের কৃষকদের জন্য মুদারাবা মুনাফাভিত্তিক বিনিয়োগ (একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারীর যৌথ বিনিয়োগসহ), স্থানীয় বাজারদরে সরাসরি ফসল বিক্রি, স্মার্ট ফসল পরিকল্পনা, AI রোগ নির্ণয়, বগুড়া বিসিক হালকা প্রকৌশল থেকে চট্টগ্রামে সরাসরি পণ্য সরবরাহ এবং প্রতি ১,০০০ টাকায় ১০ টাকা প্ল্যাটফর্ম ফি সুবিধা।",
         b1: "০% স্থির সুদ (মুদারাবা)",
         b2: "একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী",
         b3: "প্রতি ১,০০০ টাকায় ১০ টাকা ফি",
         b4: "বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে",
+        b5: "বগুড়া বিসিক → চট্টগ্রাম সরাসরি",
         qHead: "📖 আল-কুরআনে রিবা (সুদ) ও হালাল লেনদেন",
         q1Ref: "সূরা আল-বাকারাহ (২:২৭৫)",
         q1Text: "«আল্লাহ ব্যবসাকে হালাল করেছেন এবং রিবাকে (সুদকে) হারাম করেছেন।» ন্যায্য ব্যবসা ও মুনাফা বণ্টন কৃষককে একতরফা ঋণের বোঝা থেকে রক্ষা করে।",
@@ -802,11 +894,13 @@
         s1: "<strong>বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে:</strong> ফসল বিক্রি ও কেনার জন্য কৃষক (বিক্রেতা) এবং ক্রেতা—উভয়কেই এই Agri Master ওয়েবসাইট ব্যবহার করতে হবে।",
         s2: "<strong>একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী:</strong> একজনের ওপর চাপ না দিয়ে ২–৩ জন বিনিয়োগকারী মিলে একজন কৃষকের ফসলে পুঁজি দিতে পারবেন এবং লাভ হলে অনুপাত অনুযায়ী মুনাফা পাবেন।",
         s3: "<strong>বর্তমান স্থানীয় বাজারদরে বিক্রি:</strong> কৃষক মধ্যস্বত্বভোগী ছাড়াই চলমান স্থানীয় বাজারদরে ফসল বিক্রি করতে পারবেন।",
-        s4: "<strong>প্রতি ১,০০০ টাকায় ১০ টাকা অ্যাপ ফি:</strong> প্রতি ১,০০০ টাকা লেনদেনে অ্যাপ ১০ টাকা ফি পাবে (১%)।",
+        s4: "<strong>বগুড়া বিসিক হালকা প্রকৌশল থেকে চট্টগ্রামে সরবরাহ:</strong> কারখানাগুলো তাদের পণ্যের দাম ও বিস্তারিত তথ্য অ্যাপে দেবে, আর চট্টগ্রাম ও দূরবর্তী জেলার ক্রেতারা সরাসরি কারখানা থেকে কিনতে পারবেন।",
+        s5: "<strong>প্রতি ১,০০০ টাকায় ১০ টাকা অ্যাপ ফি:</strong> প্রতি ১,০০০ টাকা লেনদেনে অ্যাপ ১০ টাকা ফি পাবে (১%)।",
         tPool: "🤝 Agri-Halal Pool",
         tMkt: "🛒 সরাসরি বাজার",
         tPlan: "🌦️ ফসল পরিকল্পনা",
         tDoc: "🔬 AI ফসল ডাক্তার",
+        tEng: "⚙️ হালকা প্রকৌশল (বগুড়া → চট্টগ্রাম)",
         poolTitle: "Agri-Halal Pool: যৌথ বিনিয়োগ (এক কৃষকের ওপর ২–৩ জন বিনিয়োগকারী) ও হিসাব",
         poolDesc: "একজন কৃষকের ফসলে ২ বা ৩ জন বিনিয়োগকারীর পুঁজি অনুপাত সেট করুন—লাভ হলে প্রত্যেকে নিজ অনুপাতে মুনাফা পাবেন এবং প্রতি ১,০০০ টাকায় ১০ টাকা অ্যাপ ফি হিসাব হবে।",
         lblCrop: "ফসল",
@@ -850,6 +944,16 @@
         docDesc: "ফসলের পাতার ছবি আপলোড করুন অথবা লক্ষণ নির্বাচন করে তাৎক্ষণিক প্রাথমিক রোগ নির্ণয় ও করণীয় দেখুন।",
         lblSymptom: "ফসল ও পাতার লক্ষণ নির্বাচন করুন",
         lblPhoto: "পাতার ছবি আপলোড করুন (ঐচ্ছিক)",
+        engTitle: "⚙️ বগুড়া বিসিক হালকা প্রকৌশল → চট্টগ্রাম সরাসরি ক্রেতা হাব",
+        engDesc: "বগুড়া বিসিকের হালকা প্রকৌশল কারখানাগুলো মানসম্মত সেচ পাম্প, ট্রাক্টর/পাওয়ার টিলার যন্ত্রাংশ ও কৃষি যন্ত্র তৈরি করে। কারখানাগুলো এই অ্যাপে পণ্যের দাম ও বিস্তারিত তথ্য দেবে, আর চট্টগ্রাম ও দূরবর্তী জেলার ক্রেতারা সরাসরি কারখানা থেকে কিনতে পারবেন।",
+        lblEngBuyerDist: "ক্রেতার গন্তব্য (চট্টগ্রাম ও দূরবর্তী জেলা)",
+        lblEngQty: "অর্ডারের পরিমাণ (ইউনিট)",
+        engAddHeading: "🏭 কারখানা পোর্টাল: পণ্যের দাম ও বিস্তারিত যুক্ত করুন (কারখানাকে অ্যাপ ব্যবহার করতে হবে)",
+        lblFacName: "কারখানার নাম (বগুড়া বিসিক)",
+        lblProdName: "পণ্যের নাম (সেচ পাম্প / ট্রাক্টর পার্টস)",
+        lblProdPrice: "কারখানার দর (টাকা)",
+        lblProdSpec: "বিস্তারিত বিবরণ, স্পেসিফিকেশন ও ওয়ারেন্টি",
+        btnAddEng: "+ অ্যাপে কারখানার পণ্য প্রকাশ করুন",
         footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026"
       }
     };
@@ -875,6 +979,7 @@
       document.getElementById("b2").textContent = t.b2;
       document.getElementById("b3").textContent = t.b3;
       document.getElementById("b4").textContent = t.b4;
+      document.getElementById("b5").textContent = t.b5;
       document.getElementById("q-head").textContent = t.qHead;
       document.getElementById("q1-ref").textContent = t.q1Ref;
       document.getElementById("q1-text").textContent = t.q1Text;
@@ -885,10 +990,12 @@
       document.getElementById("s2").innerHTML = t.s2;
       document.getElementById("s3").innerHTML = t.s3;
       document.getElementById("s4").innerHTML = t.s4;
+      document.getElementById("s5").innerHTML = t.s5;
       document.getElementById("t-pool").textContent = t.tPool;
       document.getElementById("t-market").textContent = t.tMkt;
       document.getElementById("t-planner").textContent = t.tPlan;
       document.getElementById("t-doctor").textContent = t.tDoc;
+      document.getElementById("t-eng").textContent = t.tEng;
       document.getElementById("pool-title").textContent = t.poolTitle;
       document.getElementById("pool-desc").textContent = t.poolDesc;
       document.getElementById("lbl-crop").textContent = t.lblCrop;
@@ -932,9 +1039,19 @@
       document.getElementById("doc-desc").textContent = t.docDesc;
       document.getElementById("lbl-symptom").textContent = t.lblSymptom;
       document.getElementById("lbl-photo").textContent = t.lblPhoto;
+      document.getElementById("eng-title").textContent = t.engTitle;
+      document.getElementById("eng-desc").textContent = t.engDesc;
+      document.getElementById("lbl-eng-buyer-dist").textContent = t.lblEngBuyerDist;
+      document.getElementById("lbl-eng-qty").textContent = t.lblEngQty;
+      document.getElementById("eng-add-heading").textContent = t.engAddHeading;
+      document.getElementById("lbl-fac-name").textContent = t.lblFacName;
+      document.getElementById("lbl-prod-name").textContent = t.lblProdName;
+      document.getElementById("lbl-prod-price").textContent = t.lblProdPrice;
+      document.getElementById("lbl-prod-spec").textContent = t.lblProdSpec;
+      document.getElementById("btn-add-eng").textContent = t.btnAddEng;
       document.getElementById("footer-txt").textContent = t.footer;
 
-      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode", "cmp-month"].forEach(id => {
+      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode", "cmp-month", "eng-buyer-dist"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         Array.from(el.options).forEach(opt => {
@@ -951,10 +1068,11 @@
       renderCropComparison();
       renderInputPrices();
       diagnoseLeaf();
+      renderEngCatalog();
     }
 
     function openTab(tab) {
-      ["pool", "market", "planner", "doctor"].forEach(id => {
+      ["pool", "market", "planner", "doctor", "eng"].forEach(id => {
         document.getElementById("panel-" + id).classList.toggle("active", id === tab);
         document.getElementById("t-" + id).classList.toggle("active", id === tab);
       });
@@ -1068,7 +1186,6 @@
       const soilType = document.getElementById("soil-type").value;
       const weatherMode = document.getElementById("weather-mode").value;
 
-      // 1 Bigha ~ 0.33 Acre in Bangladesh standard reference
       const acres = landUnit === "acre" ? landAmt : landAmt * 0.33;
 
       const suitabilityMatrix = {
@@ -1092,7 +1209,6 @@
       const suitabilityPct = suitabilityMatrix[dist][crop][soilType];
       const suitabilityFactor = suitabilityPct / 100;
 
-      // Benchmark per-acre investment and gross revenue estimates in BDT
       const econBase = {
         potato: { invPerAcre: 115000, revPerAcre: 235000 },
         boro: { invPerAcre: 78000, revPerAcre: 122000 },
@@ -1359,6 +1475,77 @@
           : `<div><div class="metric-label">Detected Condition</div><div class="metric-val" style="font-size:1rem;">${info.nameEn}</div></div>
              <div><div class="metric-label">Severity</div><div class="metric-val" style="font-size:1rem;">${info.riskEn}</div></div>
              <div><div class="metric-label">Recommended Action</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.actEn}</div></div>`;
+    }
+
+    function addEngProduct() {
+      const fac = document.getElementById("fac-name").value.trim() || "Bogura BSCIC Light Engineering";
+      const prod = document.getElementById("prod-name").value.trim() || "Agri Pump / Tiller Part";
+      const price = Math.max(100, parseFloat(document.getElementById("prod-price").value) || 5000);
+      const spec = document.getElementById("prod-spec").value.trim() || "Factory-tested standard unit";
+
+      engProducts.unshift({
+        factoryEn: fac,
+        factoryBn: fac,
+        prodEn: prod,
+        prodBn: prod,
+        price,
+        specEn: spec,
+        specBn: spec
+      });
+      renderEngCatalog();
+    }
+
+    function renderEngCatalog() {
+      const grid = document.getElementById("eng-catalog-grid");
+      const qty = Math.max(1, parseInt(document.getElementById("eng-order-qty").value, 10) || 1);
+      const destKey = document.getElementById("eng-buyer-dist").value;
+
+      const freightPerUnit = {
+        ctg_city: 650,
+        sitakunda: 600,
+        coxs_bazar: 950,
+        bandarban: 1100
+      }[destKey] || 700;
+
+      const destSelect = document.getElementById("eng-buyer-dist");
+      const selectedOpt = destSelect.options[destSelect.selectedIndex];
+      const destLabel = selectedOpt
+        ? currentLang === "bn" ? selectedOpt.dataset.bn : selectedOpt.dataset.en
+        : destKey;
+
+      grid.innerHTML = engProducts
+        .map(item => {
+          const unitPrice = item.price;
+          const subtotal = unitPrice * qty;
+          const freightTotal = freightPerUnit * qty;
+          const appFee = subtotal * 0.01; // 10 BDT per 1,000 BDT
+          const grandTotal = subtotal + freightTotal + appFee;
+
+          const facTitle = currentLang === "bn" ? item.factoryBn : item.factoryEn;
+          const prodTitle = currentLang === "bn" ? item.prodBn : item.prodEn;
+          const specText = currentLang === "bn" ? item.specBn : item.specEn;
+
+          return currentLang === "bn"
+            ? `<div class="listing-card">
+                <span class="pill">বগুড়া বিসিক কারখানা → ${destLabel}</span>
+                <h3>${prodTitle}</h3>
+                <p><strong>কারখানা (অ্যাপ ব্যবহারকারী):</strong> ${facTitle}</p>
+                <p><strong>বিস্তারিত:</strong> ${specText}</p>
+                <p><strong>কারখানার দর:</strong> ${formatBDT(unitPrice)} × ${qty} = ${formatBDT(subtotal)}</p>
+                <p><strong>আনুমানিক পরিবহন (${destLabel}):</strong> ${formatBDT(freightTotal)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(appFee)}</p>
+                <p><strong>মোট আনুমানিক খরচ:</strong> <strong>${formatBDT(grandTotal)}</strong></p>
+              </div>`
+            : `<div class="listing-card">
+                <span class="pill">Bogura BSCIC → ${destLabel}</span>
+                <h3>${prodTitle}</h3>
+                <p><strong>Industry (App-Registered):</strong> ${facTitle}</p>
+                <p><strong>Details & Specs:</strong> ${specText}</p>
+                <p><strong>Factory Price:</strong> ${formatBDT(unitPrice)} × ${qty} = ${formatBDT(subtotal)}</p>
+                <p><strong>Est. Freight (${destLabel}):</strong> ${formatBDT(freightTotal)} | <strong>App Fee (10/1000):</strong> ${formatBDT(appFee)}</p>
+                <p><strong>Est. Total Payable:</strong> <strong>${formatBDT(grandTotal)}</strong></p>
+              </div>`;
+        })
+        .join("");
     }
 
     setLang("en");
