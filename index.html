@@ -16,6 +16,9 @@
       --accent-soft: #fdf4e3;
       --soft: #edf5ef;
       --border: #d5e2d8;
+      --danger-bg: #fdecec;
+      --danger-ink: #8f1d1d;
+      --danger-border: #f3b7b7;
     }
 
     * {
@@ -404,6 +407,29 @@
       font-size: 0.92rem;
     }
 
+    .transfer-status {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .transfer-status.ok {
+      display: block;
+      background: var(--soft);
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .transfer-status.err {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-ink);
+    }
+
     .preview-img {
       max-width: 240px;
       border-radius: 10px;
@@ -474,7 +500,7 @@
         <ol class="guide-list">
           <li id="s1"><strong>Both seller and buyer must use this website:</strong> Both the farmer (seller) and the buyer should use Agri Master to complete crop sales and purchases transparently.</li>
           <li id="s2"><strong>2–3 co-investors can back one farmer:</strong> Instead of relying on a single lender or high-interest debt, 2–3 investors can pool capital for one farmer and share actual net profit.</li>
-          <li id="s3"><strong>Sell at current local market price:</strong> Farmers can sell their harvest at current local market rates without middleman cuts.</li>
+          <li id="s3"><strong>Only Investors & Farmers exchange pool forms:</strong> Verified Investors and Farmers fill out Name, Address, and Voter ID (NID), and form transfers are allowed strictly between Investors and Farmers.</li>
           <li id="s4"><strong>Bogura BSCIC light engineering to Chattogram:</strong> Factories list product prices and specs on the platform so Chattogram and distant district buyers can order directly from the industry.</li>
           <li id="s5"><strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).</li>
         </ol>
@@ -584,8 +610,92 @@
       </div>
 
       <div class="investor-grid" id="investor-breakdown"></div>
-
       <p class="note" id="pool-note"></p>
+
+      <!-- INVESTOR & FARMER IDENTITY FORMS (NAME, ADDRESS, VOTER ID) -->
+      <div class="grid-2" style="margin-top:18px; margin-bottom:10px;">
+        <div class="compare-box" style="margin-top:0;">
+          <h3 id="inv-form-title" style="margin-top:0;">💼 Investor Form (Name, Address & Voter ID)</h3>
+          <div class="form-grid">
+            <div>
+              <label id="lbl-inv-name" for="inv-name">Investor Full Name</label>
+              <input type="text" id="inv-name" placeholder="e.g., Tanvir Ahmed" />
+            </div>
+            <div>
+              <label id="lbl-inv-nid" for="inv-nid">Voter ID (NID Number)</label>
+              <input type="text" id="inv-nid" placeholder="e.g., 1994567890123" />
+            </div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label id="lbl-inv-addr" for="inv-addr">Address</label>
+            <input type="text" id="inv-addr" placeholder="e.g., Panchlaish, Chattogram" />
+          </div>
+          <button class="btn-primary" id="btn-save-inv" onclick="savePoolForm('investor')">+ Submit Investor Form</button>
+        </div>
+
+        <div class="compare-box" style="margin-top:0;">
+          <h3 id="frm-form-title" style="margin-top:0;">🌾 Farmer Form (Name, Address & Voter ID)</h3>
+          <div class="form-grid">
+            <div>
+              <label id="lbl-frm-name" for="frm-name">Farmer Full Name</label>
+              <input type="text" id="frm-name" placeholder="e.g., Moynal Hossain" />
+            </div>
+            <div>
+              <label id="lbl-frm-nid" for="frm-nid">Voter ID (NID Number)</label>
+              <input type="text" id="frm-nid" placeholder="e.g., 1988123456789" />
+            </div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label id="lbl-frm-addr" for="frm-addr">Address</label>
+            <input type="text" id="frm-addr" placeholder="e.g., Shibganj, Bogura" />
+          </div>
+          <button class="btn-primary" id="btn-save-frm" onclick="savePoolForm('farmer')">+ Submit Farmer Form</button>
+        </div>
+      </div>
+
+      <!-- RESTRICTED INVESTOR <-> FARMER FORM TRANSFER -->
+      <div class="compare-box" style="margin-top:14px;">
+        <h3 id="xfer-title" style="margin-top:0;">🔄 Investor ↔ Farmer Form Transfer (Strictly Between Investors & Farmers)</h3>
+        <p class="note" id="xfer-desc" style="margin-top:0; margin-bottom:12px;">
+          Only registered Investors and Farmers can transfer pool forms between each other (Investor → Farmer or Farmer → Investor). Other roles cannot transfer forms.
+        </p>
+
+        <div class="form-grid">
+          <div>
+            <label id="lbl-xfer-sender-role" for="xfer-sender-role">Sender Role</label>
+            <select id="xfer-sender-role" onchange="populateSenderForms()">
+              <option value="investor" data-en="Investor" data-bn="বিনিয়োগকারী (Investor)">Investor</option>
+              <option value="farmer" data-en="Farmer" data-bn="কৃষক (Farmer)">Farmer</option>
+              <option value="middleman" data-en="Other / Middleman (Blocked)" data-bn="অন্যান্য / মধ্যস্বত্বভোগী (নিষিদ্ধ)">Other / Middleman (Blocked)</option>
+            </select>
+          </div>
+
+          <div>
+            <label id="lbl-xfer-form" for="xfer-form-select">Select Form to Transfer</label>
+            <select id="xfer-form-select"></select>
+          </div>
+
+          <div>
+            <label id="lbl-xfer-target-role" for="xfer-target-role">Recipient Role</label>
+            <select id="xfer-target-role" onchange="populateTargetRecipients()">
+              <option value="farmer" data-en="Farmer" data-bn="কৃষক (Farmer)">Farmer</option>
+              <option value="investor" data-en="Investor" data-bn="বিনিয়োগকারী (Investor)">Investor</option>
+              <option value="buyer" data-en="Buyer / Outsider (Blocked)" data-bn="ক্রেতা / বাইরের ব্যক্তি (নিষিদ্ধ)">Buyer / Outsider (Blocked)</option>
+            </select>
+          </div>
+
+          <div>
+            <label id="lbl-xfer-target" for="xfer-target-select">Recipient (Investor / Farmer)</label>
+            <select id="xfer-target-select"></select>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="btn-xfer-form" onclick="transferPoolForm()">⇄ Transfer Form</button>
+        <div class="transfer-status" id="xfer-status"></div>
+
+        <h3 id="submitted-forms-heading" style="margin-top:18px;">📄 Submitted Investor & Farmer Forms</h3>
+        <div class="listing-grid" id="pool-forms-grid" style="margin-top:8px;"></div>
+      </div>
     </section>
 
     <!-- 2. DIRECT MARKETPLACE -->
@@ -618,7 +728,6 @@
 
       <div class="listing-grid" id="listing-grid"></div>
 
-      <!-- BUYER ORDER FORM -->
       <div class="buyer-form-box" id="buyer-order-box">
         <h3 id="buyer-form-title" style="margin-top:0;">🛍️ Buyer Purchase Form (Direct from Farmer on Agri Master)</h3>
         <p class="note" id="buyer-selected-crop" style="margin-top:0; margin-bottom:12px; font-weight:700; color:var(--primary-dark);"></p>
@@ -657,7 +766,6 @@
         </div>
       </div>
 
-      <!-- RECENT BUYER ORDERS -->
       <div class="compare-box" style="margin-top:18px;">
         <h3 id="orders-log-title" style="margin-top:0;">📦 Recorded Buyer Purchases on Website</h3>
         <div class="listing-grid" id="buyer-orders-list" style="margin-top:8px;"></div>
@@ -862,6 +970,33 @@
     let currentLang = "en";
     let selectedListingIndex = 0;
 
+    const poolForms = [
+      {
+        id: "INV-101",
+        role: "investor",
+        name: "Tanvir Ahmed",
+        address: "Panchlaish, Chattogram",
+        voterId: "1994567890123",
+        sharedWith: "Moynal Hossain (Farmer)"
+      },
+      {
+        id: "INV-102",
+        role: "investor",
+        name: "Nusrat Jahan",
+        address: "Agrabad, Chattogram",
+        voterId: "1996789012345",
+        sharedWith: "Not transferred yet"
+      },
+      {
+        id: "FRM-201",
+        role: "farmer",
+        name: "Moynal Hossain",
+        address: "Shibganj, Bogura",
+        voterId: "1988123456789",
+        sharedWith: "Tanvir Ahmed (Investor)"
+      }
+    ];
+
     const listings = [
       {
         cropEn: "Cardinal Potato (Bogura)",
@@ -948,7 +1083,7 @@
         gHead: "📋 Easy Instructions (How It Works)",
         s1: "<strong>Both seller and buyer must use this website:</strong> Both the farmer (seller) and the buyer should use Agri Master to complete crop sales and purchases transparently.",
         s2: "<strong>2–3 co-investors can back one farmer:</strong> Instead of relying on a single lender or high-interest debt, 2–3 investors can pool capital for one farmer and share actual net profit.",
-        s3: "<strong>Sell at current local market price:</strong> Farmers can sell their harvest at current local market rates without middleman cuts.",
+        s3: "<strong>Only Investors & Farmers exchange pool forms:</strong> Verified Investors and Farmers fill out Name, Address, and Voter ID (NID), and form transfers are allowed strictly between Investors and Farmers.",
         s4: "<strong>Bogura BSCIC light engineering to Chattogram:</strong> Factories list product prices and specs on the platform so Chattogram and distant district buyers can order directly from the industry.",
         s5: "<strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).",
         tPool: "🤝 Agri-Halal Pool",
@@ -975,6 +1110,24 @@
         mFarmerP: "Farmer's Profit Share",
         mInv: "Combined Investors' Profit",
         mFee: "App Fee (10 BDT / 1,000 BDT)",
+        invFormTitle: "💼 Investor Form (Name, Address & Voter ID)",
+        lblInvName: "Investor Full Name",
+        lblInvNid: "Voter ID (NID Number)",
+        lblInvAddr: "Address",
+        btnSaveInv: "+ Submit Investor Form",
+        frmFormTitle: "🌾 Farmer Form (Name, Address & Voter ID)",
+        lblFrmName: "Farmer Full Name",
+        lblFrmNid: "Voter ID (NID Number)",
+        lblFrmAddr: "Address",
+        btnSaveFrm: "+ Submit Farmer Form",
+        xferTitle: "🔄 Investor ↔ Farmer Form Transfer (Strictly Between Investors & Farmers)",
+        xferDesc: "Only registered Investors and Farmers can transfer pool forms between each other (Investor → Farmer or Farmer → Investor). Other roles cannot transfer forms.",
+        lblXferSenderRole: "Sender Role",
+        lblXferForm: "Select Form to Transfer",
+        lblXferTargetRole: "Recipient Role",
+        lblXferTarget: "Recipient (Investor / Farmer)",
+        btnXferForm: "⇄ Transfer Form",
+        submittedFormsHeading: "📄 Submitted Investor & Farmer Forms",
         mktTitle: "Direct Farmer-to-Buyer Marketplace",
         mktDesc: "Both the crop seller (farmer) and buyer use Agri Master to trade directly at local market prices without middlemen, with a transparent 10 BDT per 1,000 BDT fee.",
         mktPostHeading: "🌾 Seller Portal: Post Crop for Direct Buyers",
@@ -1043,7 +1196,7 @@
         gHead: "📋 সহজ নির্দেশিকা (কীভাবে কাজ করবে)",
         s1: "<strong>বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে:</strong> ফসল বিক্রি ও কেনার জন্য কৃষক (বিক্রেতা) এবং ক্রেতা—উভয়কেই এই Agri Master ওয়েবসাইট ব্যবহার করতে হবে।",
         s2: "<strong>একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী:</strong> একজনের ওপর চাপ না দিয়ে ২–৩ জন বিনিয়োগকারী মিলে একজন কৃষকের ফসলে পুঁজি দিতে পারবেন এবং লাভ হলে অনুপাত অনুযায়ী মুনাফা পাবেন।",
-        s3: "<strong>বর্তমান স্থানীয় বাজারদরে বিক্রি:</strong> কৃষক মধ্যস্বত্বভোগী ছাড়াই চলমান স্থানীয় বাজারদরে ফসল বিক্রি করতে পারবেন।",
+        s3: "<strong>শুধু Investor ও Farmer-রাই নিজেদের মধ্যে ফর্ম ট্রান্সফার করবে:</strong> বিনিয়োগকারী ও কৃষক নাম, ঠিকানা ও ভোটার আইডি দিয়ে ফর্ম পূরণ করবেন এবং শুধু Investor ও Farmer-রাই নিজেদের মধ্যে ফর্ম আদান-প্রদান করতে পারবেন।",
         s4: "<strong>বগুড়া বিসিক হালকা প্রকৌশল থেকে চট্টগ্রামে সরবরাহ:</strong> কারখানাগুলো তাদের পণ্যের দাম ও বিস্তারিত তথ্য অ্যাপে দেবে, আর চট্টগ্রাম ও দূরবর্তী জেলার ক্রেতারা সরাসরি কারখানা থেকে কিনতে পারবেন।",
         s5: "<strong>প্রতি ১,০০০ টাকায় ১০ টাকা অ্যাপ ফি:</strong> প্রতি ১,০০০ টাকা লেনদেনে অ্যাপ ১০ টাকা ফি পাবে (১%)।",
         tPool: "🤝 Agri-Halal Pool",
@@ -1070,6 +1223,24 @@
         mFarmerP: "কৃষকের মুনাফার অংশ",
         mInv: "বিনিয়োগকারীদের মোট মুনাফা",
         mFee: "অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)",
+        invFormTitle: "💼 বিনিয়োগকারীর ফর্ম (নাম, ঠিকানা ও ভোটার আইডি)",
+        lblInvName: "বিনিয়োগকারীর পূর্ণ নাম",
+        lblInvNid: "ভোটার আইডি (NID নম্বর)",
+        lblInvAddr: "ঠিকানা",
+        btnSaveInv: "+ বিনিয়োগকারীর ফর্ম জমা দিন",
+        frmFormTitle: "🌾 কৃষকের ফর্ম (নাম, ঠিকানা ও ভোটার আইডি)",
+        lblFrmName: "কৃষকের পূর্ণ নাম",
+        lblFrmNid: "ভোটার আইডি (NID নম্বর)",
+        lblFrmAddr: "ঠিকানা",
+        btnSaveFrm: "+ কৃষকের ফর্ম জমা দিন",
+        xferTitle: "🔄 Investor ↔ Farmer ফর্ম ট্রান্সফার (শুধু Investor ও Farmer-রাই নিজেদের মধ্যে করতে পারবেন)",
+        xferDesc: "নিবন্ধিত Investor এবং Farmer-রাই শুধু নিজেদের মধ্যে ফর্ম ট্রান্সফার করতে পারবেন (Investor → Farmer অথবা Farmer → Investor)। অন্য কোনো রোল থেকে ট্রান্সফার অনুমোদিত নয়।",
+        lblXferSenderRole: "প্রেরকের রোল",
+        lblXferForm: "ট্রান্সফার করার ফর্ম নির্বাচন করুন",
+        lblXferTargetRole: "প্রাপকের রোল",
+        lblXferTarget: "প্রাপক (Investor / Farmer)",
+        btnXferForm: "⇄ ফর্ম ট্রান্সফার করুন",
+        submittedFormsHeading: "📄 জমা দেওয়া Investor ও Farmer ফর্মসমূহ",
         mktTitle: "ক্রেতা ও বিক্রেতার সরাসরি বাজার (Direct Marketplace)",
         mktDesc: "বিক্রেতা (কৃষক) এবং ক্রেতা উভয়কেই এই ওয়েবসাইট ব্যবহার করতে হবে, যাতে ফড়িয়া ছাড়াই স্থানীয় বাজারদরে লেনদেন হয় এবং প্রতি ১,০০০ টাকায় অ্যাপ ১০ টাকা ফি পায়।",
         mktPostHeading: "🌾 বিক্রেতা পোর্টাল: সরাসরি ক্রেতার জন্য ফসল পোস্ট করুন",
@@ -1171,6 +1342,169 @@
       }
     }
 
+    function savePoolForm(role) {
+      const isInv = role === "investor";
+      const name = (document.getElementById(isInv ? "inv-name" : "frm-name").value || "").trim();
+      const voterId = (document.getElementById(isInv ? "inv-nid" : "frm-nid").value || "").trim();
+      const address = (document.getElementById(isInv ? "inv-addr" : "frm-addr").value || "").trim();
+
+      if (!name || !voterId || !address) {
+        showTransferStatus(
+          currentLang === "bn"
+            ? "অনুগ্রহ করে নাম, ঠিকানা এবং ভোটার আইডি (NID) তিনটি তথ্যই পূরণ করুন।"
+            : "Please fill out Name, Address, and Voter ID (NID).",
+          false
+        );
+        return;
+      }
+
+      const prefix = isInv ? "INV" : "FRM";
+      const newId = `${prefix}-${Math.floor(100 + Math.random() * 900)}`;
+
+      poolForms.unshift({
+        id: newId,
+        role,
+        name,
+        address,
+        voterId,
+        sharedWith: currentLang === "bn" ? "এখনো ট্রান্সফার হয়নি" : "Not transferred yet"
+      });
+
+      document.getElementById(isInv ? "inv-name" : "frm-name").value = "";
+      document.getElementById(isInv ? "inv-nid" : "frm-nid").value = "";
+      document.getElementById(isInv ? "inv-addr" : "frm-addr").value = "";
+
+      populateSenderForms();
+      populateTargetRecipients();
+      renderPoolForms();
+
+      showTransferStatus(
+        currentLang === "bn"
+          ? `${isInv ? "বিনিয়োগকারী (Investor)" : "কৃষক (Farmer)"} "${name}"-এর ফর্ম (${newId}) সংরক্ষিত হয়েছে। এখন শুধু Investor ও Farmer-রাই নিজেদের মধ্যে এটি ট্রান্সফার করতে পারবেন।`
+          : `${isInv ? "Investor" : "Farmer"} form for "${name}" (${newId}) saved. Only Investors and Farmers can transfer forms between each other.`,
+        true
+      );
+    }
+
+    function populateSenderForms() {
+      const senderRole = document.getElementById("xfer-sender-role").value;
+      const select = document.getElementById("xfer-form-select");
+      const matching = poolForms.filter(f => f.role === senderRole);
+
+      if (matching.length === 0) {
+        select.innerHTML = `<option value="">${currentLang === "bn" ? "কোনো ফর্ম নেই" : "No form available"}</option>`;
+      } else {
+        select.innerHTML = matching
+          .map(f => `<option value="${f.id}">${f.id} — ${f.name} (NID: ${f.voterId})</option>`)
+          .join("");
+      }
+    }
+
+    function populateTargetRecipients() {
+      const targetRole = document.getElementById("xfer-target-role").value;
+      const select = document.getElementById("xfer-target-select");
+
+      if (targetRole === "buyer") {
+        select.innerHTML = `<option value="OUTSIDER">${currentLang === "bn" ? "বাইরের / ক্রেতা (ট্রান্সফার অনুমোদিত নয়)" : "Buyer / Outsider (Not Allowed)"}</option>`;
+        return;
+      }
+
+      const recipients = poolForms.filter(f => f.role === targetRole);
+      if (recipients.length === 0) {
+        select.innerHTML = `<option value="">${currentLang === "bn" ? "কোনো প্রাপক পাওয়া যায়নি" : "No recipient found"}</option>`;
+      } else {
+        select.innerHTML = recipients
+          .map(r => `<option value="${r.id}">${r.id} — ${r.name} (${r.address})</option>`)
+          .join("");
+      }
+    }
+
+    function transferPoolForm() {
+      const senderRole = document.getElementById("xfer-sender-role").value;
+      const targetRole = document.getElementById("xfer-target-role").value;
+      const formId = document.getElementById("xfer-form-select").value;
+      const targetId = document.getElementById("xfer-target-select").value;
+
+      const allowedRoles = ["investor", "farmer"];
+      if (!allowedRoles.includes(senderRole) || !allowedRoles.includes(targetRole)) {
+        showTransferStatus(
+          currentLang === "bn"
+            ? "ট্রান্সফার বাতিল করা হয়েছে: শুধু Investor এবং Farmer-রাই নিজেদের মধ্যে ফর্ম ট্রান্সফার করতে পারবেন।"
+            : "Transfer blocked: Only Investors and Farmers can transfer forms between each other.",
+          false
+        );
+        return;
+      }
+
+      if (senderRole === targetRole) {
+        showTransferStatus(
+          currentLang === "bn"
+            ? "শুধু একজন Investor থেকে Farmer অথবা একজন Farmer থেকে Investor-এর মধ্যে ফর্ম ট্রান্সফার করা যাবে (একই রোলে নয়)।"
+            : "Forms can only be exchanged between an Investor and a Farmer (not within the same role).",
+          false
+        );
+        return;
+      }
+
+      const formObj = poolForms.find(f => f.id === formId);
+      const targetObj = poolForms.find(f => f.id === targetId);
+
+      if (!formObj || !targetObj) {
+        showTransferStatus(
+          currentLang === "bn"
+            ? "অনুগ্রহ করে একটি বৈধ ফর্ম এবং প্রাপক নির্বাচন করুন।"
+            : "Please select a valid form and recipient.",
+          false
+        );
+        return;
+      }
+
+      const targetLabel = targetRole === "farmer" ? "Farmer" : "Investor";
+      formObj.sharedWith = `${targetObj.name} (${targetLabel}, ${targetObj.id})`;
+
+      renderPoolForms();
+      showTransferStatus(
+        currentLang === "bn"
+          ? `সফলভাবে ট্রান্সফার হয়েছে: ${formObj.name} (${formObj.id})-এর ফর্মটি ${targetObj.name} (${targetLabel})-এর সাথে বিনিময় হয়েছে।`
+          : `Transferred: ${formObj.name}'s form (${formObj.id}) exchanged with ${targetObj.name} (${targetLabel}).`,
+        true
+      );
+    }
+
+    function showTransferStatus(msg, isOk) {
+      const el = document.getElementById("xfer-status");
+      el.textContent = msg;
+      el.className = "transfer-status " + (isOk ? "ok" : "err");
+    }
+
+    function renderPoolForms() {
+      const grid = document.getElementById("pool-forms-grid");
+      grid.innerHTML = poolForms
+        .map(f => {
+          const isInv = f.role === "investor";
+          const roleBadge = currentLang === "bn"
+            ? (isInv ? "💼 Investor ফর্ম" : "🌾 Farmer ফর্ম")
+            : (isInv ? "💼 Investor Form" : "🌾 Farmer Form");
+
+          return currentLang === "bn"
+            ? `<div class="listing-card">
+                <span class="pill">${roleBadge} | ${f.id}</span>
+                <h3>${f.name}</h3>
+                <p><strong>ভোটার আইডি (NID):</strong> ${f.voterId}</p>
+                <p><strong>ঠিকানা:</strong> ${f.address}</p>
+                <p><strong>ফর্ম ট্রান্সফার স্ট্যাটাস:</strong> ${f.sharedWith}</p>
+              </div>`
+            : `<div class="listing-card">
+                <span class="pill">${roleBadge} | ${f.id}</span>
+                <h3>${f.name}</h3>
+                <p><strong>Voter ID (NID):</strong> ${f.voterId}</p>
+                <p><strong>Address:</strong> ${f.address}</p>
+                <p><strong>Form Transfer Status:</strong> ${f.sharedWith}</p>
+              </div>`;
+        })
+        .join("");
+    }
+
     function setLang(lang) {
       currentLang = lang;
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
@@ -1219,6 +1553,24 @@
       document.getElementById("m-farmer-p-lbl").textContent = t.mFarmerP;
       document.getElementById("m-inv-lbl").textContent = t.mInv;
       document.getElementById("m-fee-lbl").textContent = t.mFee;
+      document.getElementById("inv-form-title").textContent = t.invFormTitle;
+      document.getElementById("lbl-inv-name").textContent = t.lblInvName;
+      document.getElementById("lbl-inv-nid").textContent = t.lblInvNid;
+      document.getElementById("lbl-inv-addr").textContent = t.lblInvAddr;
+      document.getElementById("btn-save-inv").textContent = t.btnSaveInv;
+      document.getElementById("frm-form-title").textContent = t.frmFormTitle;
+      document.getElementById("lbl-frm-name").textContent = t.lblFrmName;
+      document.getElementById("lbl-frm-nid").textContent = t.lblFrmNid;
+      document.getElementById("lbl-frm-addr").textContent = t.lblFrmAddr;
+      document.getElementById("btn-save-frm").textContent = t.btnSaveFrm;
+      document.getElementById("xfer-title").textContent = t.xferTitle;
+      document.getElementById("xfer-desc").textContent = t.xferDesc;
+      document.getElementById("lbl-xfer-sender-role").textContent = t.lblXferSenderRole;
+      document.getElementById("lbl-xfer-form").textContent = t.lblXferForm;
+      document.getElementById("lbl-xfer-target-role").textContent = t.lblXferTargetRole;
+      document.getElementById("lbl-xfer-target").textContent = t.lblXferTarget;
+      document.getElementById("btn-xfer-form").textContent = t.btnXferForm;
+      document.getElementById("submitted-forms-heading").textContent = t.submittedFormsHeading;
       document.getElementById("mkt-title").textContent = t.mktTitle;
       document.getElementById("mkt-desc").textContent = t.mktDesc;
       document.getElementById("mkt-post-heading").textContent = t.mktPostHeading;
@@ -1271,7 +1623,7 @@
       document.getElementById("btn-add-eng").textContent = t.btnAddEng;
       document.getElementById("footer-txt").textContent = t.footer;
 
-      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode", "cmp-month", "eng-buyer-dist", "buyer-pay", "prod-cat"].forEach(id => {
+      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode", "cmp-month", "eng-buyer-dist", "buyer-pay", "prod-cat", "xfer-sender-role", "xfer-target-role"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         Array.from(el.options).forEach(opt => {
@@ -1283,6 +1635,9 @@
 
       toggleThirdInvestor();
       calculateSettlement();
+      populateSenderForms();
+      populateTargetRecipients();
+      renderPoolForms();
       renderListings();
       renderBuyerOrders();
       renderPlanner();
