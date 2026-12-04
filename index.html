@@ -467,13 +467,13 @@
     <section class="hero">
       <h1 id="hero-title">Shariah-Compliant Agri-Financing & Smart Farming Ecosystem</h1>
       <p id="hero-sub">
-        Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing (including 2–3 co-investors per farmer), direct local-market crop sales, smart farm planning, AI leaf disease diagnostics, Bogura BSCIC light engineering factory-direct sales to Chattogram buyers, and a clear 10 BDT per 1,000 BDT platform fee.
+        Supporting crops, cow farming, poultry, and pond fish farming with interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), direct crop and hotel/restaurant whole-animal buying, smart farm & cow planning, AI crop & animal disease diagnostics, Bogura BSCIC light engineering direct sales to Chattogram, and a clear 10 BDT per 1,000 BDT fee.
       </p>
       <div class="badge-row">
         <span class="badge" id="b1">0% Fixed Interest (Mudarabah)</span>
-        <span class="badge" id="b2">2–3 Co-Investors per Farmer</span>
+        <span class="badge" id="b2">Crops • Cow • Poultry • Fish</span>
         <span class="badge" id="b3">10 BDT Fee per 1,000 BDT</span>
-        <span class="badge" id="b4">Both Seller & Buyer Use Website</span>
+        <span class="badge" id="b4">Hotel & Restaurant Full Animal Buy</span>
         <span class="badge" id="b5">Bogura BSCIC → Chattogram Direct</span>
       </div>
     </section>
@@ -484,13 +484,13 @@
         <div class="quran-box">
           <div class="quran-ref" id="q1-ref">Surah Al-Baqarah (2:275)</div>
           <p id="q1-text">
-            "Allah has permitted trade and has forbidden riba (interest)." Fair commerce and shared profit protect farmers from one-sided debt burdens.
+            "Allah has permitted trade and has forbidden riba (interest)." Fair commerce and shared profit protect farmers and livestock/fishery producers from one-sided debt burdens.
           </p>
         </div>
         <div class="quran-box">
           <div class="quran-ref" id="q2-ref">Surah Al-Baqarah (2:278)</div>
           <p id="q2-text">
-            "O you who have believed, fear Allah and give up what remains [due to you] of riba..." Ethical financing avoids trapping farmers in compounded debt.
+            "O you who have believed, fear Allah and give up what remains [due to you] of riba..." Ethical financing avoids trapping producers in compounded debt.
           </p>
         </div>
       </section>
@@ -498,10 +498,10 @@
       <section class="card">
         <h2 id="g-head">📋 Easy Instructions (How It Works)</h2>
         <ol class="guide-list">
-          <li id="s1"><strong>Both seller and buyer must use this website:</strong> Both the farmer (seller) and the buyer should use Agri Master to complete crop sales and purchases transparently.</li>
-          <li id="s2"><strong>2–3 co-investors can back one farmer:</strong> Instead of relying on a single lender or high-interest debt, 2–3 investors can pool capital for one farmer and share actual net profit.</li>
-          <li id="s3"><strong>Only Investors & Farmers exchange pool forms:</strong> Verified Investors and Farmers fill out Name, Address, and Voter ID (NID), and form transfers are allowed strictly between Investors and Farmers.</li>
-          <li id="s4"><strong>Bogura BSCIC light engineering to Chattogram:</strong> Factories list product prices and specs on the platform so Chattogram and distant district buyers can order directly from the industry.</li>
+          <li id="s1"><strong>Both seller and buyer must use this website:</strong> Farmers, livestock/fish producers, hotels/restaurants, and crop buyers use Agri Master for transparent deals.</li>
+          <li id="s2"><strong>2–3 co-investors can back one farmer:</strong> Pool funds for crops, cow farming, or fish farming and share net profit fairly.</li>
+          <li id="s3"><strong>Only Investors & Farmers exchange pool forms:</strong> Registered Investors and Farmers enter Name, Address, and Voter ID (NID), and transfer forms strictly between Investors and Farmers.</li>
+          <li id="s4"><strong>Hotels & restaurants buy full cow, goat, or chicken:</strong> Direct farm-to-kitchen orders without extra middlemen.</li>
           <li id="s5"><strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).</li>
         </ol>
       </section>
@@ -510,30 +510,31 @@
     <div class="tabs">
       <button class="tab-btn active" id="t-pool" onclick="openTab('pool')">🤝 Agri-Halal Pool</button>
       <button class="tab-btn" id="t-market" onclick="openTab('market')">🛒 Direct Marketplace</button>
-      <button class="tab-btn" id="t-planner" onclick="openTab('planner')">🌦️ Farm Planner</button>
-      <button class="tab-btn" id="t-doctor" onclick="openTab('doctor')">🔬 AI Crop Doctor</button>
+      <button class="tab-btn" id="t-planner" onclick="openTab('planner')">🌦️ Farm & Cow Planner</button>
+      <button class="tab-btn" id="t-doctor" onclick="openTab('doctor')">🩺 AI Crop & Animal Doctor</button>
       <button class="tab-btn" id="t-eng" onclick="openTab('eng')">⚙️ Light Engineering (Bogura → Chattogram)</button>
     </div>
 
     <!-- 1. AGRI-HALAL POOL -->
     <section class="card tab-panel active" id="panel-pool">
-      <h2 id="pool-title">Agri-Halal Pool: Farmer Land (Bigha), Spending, Profit & 2–3 Co-Investors</h2>
+      <h2 id="pool-title">Agri-Halal Pool: Crops, Cow Farming & Fish Farming (2–3 Co-Investors)</h2>
       <p class="note" id="pool-desc" style="margin-top:0; margin-bottom:14px;">
-        Set the farmer's land size in Bigha, total farming spending (investment), expected crop output & market rate, and 2–3 co-investors to see net profit, farmer vs. investor profit share, and the 10 BDT per 1,000 BDT app fee.
+        Choose Crops, Cow Farming, or Fish Farming, set scale (Bigha/Pond or Head Count), total spending, expected output & local market price, and 2–3 co-investors to calculate net profit and profit sharing.
       </p>
 
       <div class="form-grid">
         <div>
-          <label id="lbl-crop" for="crop-name">Crop</label>
+          <label id="lbl-crop" for="crop-name">Farming Activity (Crop / Cow / Fish)</label>
           <select id="crop-name" onchange="applyCropPreset()">
             <option value="potato" data-en="Potato (Bogura)" data-bn="আলু (বগুড়া)">Potato (Bogura)</option>
             <option value="paddy" data-en="Paddy (Boro)" data-bn="ধান (বোরো)">Paddy (Boro)</option>
-            <option value="sugarcane" data-en="Sugarcane (Rajshahi)" data-bn="আখ (রাজশাহী)">Sugarcane (Rajshahi)</option>
+            <option value="cow_farming" data-en="Cow Farming (Fattening / Dairy)" data-bn="গরু পালন (মোটাতাজাকরণ / দুগ্ধ)">Cow Farming (Fattening / Dairy)</option>
+            <option value="fish_farming" data-en="Fish Farming (Pond Aquaculture)" data-bn="মাছ চাষ (পুকুর / জলজ চাষ)">Fish Farming (Pond Aquaculture)</option>
           </select>
         </div>
 
         <div>
-          <label id="lbl-pool-bigha" for="pool-bigha">Farmer's Land (Bigha)</label>
+          <label id="lbl-pool-bigha" for="pool-bigha">Scale (Bigha / Pond / Cow Units)</label>
           <input type="number" id="pool-bigha" value="3" min="0.1" step="0.1" oninput="syncFromBigha()" />
         </div>
 
@@ -551,7 +552,7 @@
         </div>
 
         <div>
-          <label id="lbl-qty" for="crop-qty">Expected Harvest Quantity (kg)</label>
+          <label id="lbl-qty" for="crop-qty">Expected Output (kg / Total Weight)</label>
           <input type="number" id="crop-qty" value="9000" min="0" oninput="calculateSettlement()" />
         </div>
 
@@ -584,11 +585,11 @@
 
       <div class="result-box">
         <div>
-          <div class="metric-label" id="m-land-lbl">Farmer Land & Spending</div>
-          <div class="metric-val" id="m-land" style="font-size:1rem;">3 Bigha | Spend: ৳115,500</div>
+          <div class="metric-label" id="m-land-lbl">Farmer Scale & Spending</div>
+          <div class="metric-val" id="m-land" style="font-size:1rem;">3 Units | Spend: ৳115,500</div>
         </div>
         <div>
-          <div class="metric-label" id="m-sale-lbl">Total Harvest Sale</div>
+          <div class="metric-label" id="m-sale-lbl">Total Harvest / Output Sale</div>
           <div class="metric-val" id="m-sale">৳198,000</div>
         </div>
         <div>
@@ -700,9 +701,9 @@
 
     <!-- 2. DIRECT MARKETPLACE -->
     <section class="card tab-panel" id="panel-market">
-      <h2 id="mkt-title">Direct Farmer-to-Buyer Marketplace</h2>
+      <h2 id="mkt-title">Direct Marketplace: Crops & Hotel/Restaurant Full Cow, Goat & Chicken</h2>
       <p class="note" id="mkt-desc" style="margin-top:0; margin-bottom:14px;">
-        Both the crop seller (farmer) and buyer use Agri Master to trade directly at local market prices without middlemen, with a transparent 10 BDT per 1,000 BDT fee.
+        Buy crops by kg or let any hotel or restaurant buy a full cow, goat, or chicken directly from farms on Agri Master with a 10 BDT per 1,000 BDT fee.
       </p>
 
       <h3 id="mkt-post-heading" style="margin-top:4px;">🌾 Seller Portal: Post Crop for Direct Buyers</h3>
@@ -766,17 +767,55 @@
         </div>
       </div>
 
+      <!-- HOTEL & RESTAURANT FULL ANIMAL PURCHASE (COW, GOAT, CHICKEN) -->
       <div class="compare-box" style="margin-top:18px;">
-        <h3 id="orders-log-title" style="margin-top:0;">📦 Recorded Buyer Purchases on Website</h3>
+        <h3 id="hotel-buy-title" style="margin-top:0;">🍽️ Hotel & Restaurant Bulk Buy: Full Cow, Goat or Chicken from Farm</h3>
+        <p class="note" id="hotel-buy-desc" style="margin-top:0; margin-bottom:12px;">
+          Any hotel or restaurant can order whole farm animals (full cow, full goat, or full chicken) directly from the farm.
+        </p>
+
+        <div class="form-grid">
+          <div>
+            <label id="lbl-hotel-name" for="hotel-name">Hotel / Restaurant Name</label>
+            <input type="text" id="hotel-name" value="Karnaphuli Grill & Restaurant" />
+          </div>
+          <div>
+            <label id="lbl-animal-type" for="animal-type">Whole Animal Option</label>
+            <select id="animal-type" onchange="updateHotelOrderPreview()">
+              <option value="cow" data-en="Full Cow (Farm Direct)" data-bn="সম্পূর্ণ গরু (খামার থেকে সরাসরি)">Full Cow (Farm Direct)</option>
+              <option value="goat" data-en="Full Goat (Farm Direct)" data-bn="সম্পূর্ণ ছাগল (খামার থেকে সরাসরি)">Full Goat (Farm Direct)</option>
+              <option value="chicken" data-en="Full Chicken (Farm Direct)" data-bn="সম্পূর্ণ মুরগি (খামার থেকে সরাসরি)">Full Chicken (Farm Direct)</option>
+            </select>
+          </div>
+          <div>
+            <label id="lbl-animal-count" for="animal-count">Number of Full Animals</label>
+            <input type="number" id="animal-count" value="1" min="1" oninput="updateHotelOrderPreview()" />
+          </div>
+          <div>
+            <label id="lbl-animal-rate" for="animal-unit-price">Price per Full Animal (BDT)</label>
+            <input type="number" id="animal-unit-price" value="85000" min="100" oninput="updateHotelOrderPreview()" />
+          </div>
+          <div>
+            <label id="lbl-hotel-loc" for="hotel-loc">Hotel / Restaurant Location</label>
+            <input type="text" id="hotel-loc" value="Pahartali / Agrabad, Chattogram" />
+          </div>
+        </div>
+
+        <div class="result-box" id="hotel-order-preview"></div>
+        <button class="btn-primary" id="btn-hotel-order" style="margin-top:12px;" onclick="placeHotelAnimalOrder()">+ Place Hotel / Restaurant Full-Animal Order</button>
+      </div>
+
+      <div class="compare-box" style="margin-top:18px;">
+        <h3 id="orders-log-title" style="margin-top:0;">📦 Recorded Buyer & Hotel/Restaurant Purchases on Website</h3>
         <div class="listing-grid" id="buyer-orders-list" style="margin-top:8px;"></div>
       </div>
     </section>
 
-    <!-- 3. FARM PLANNER -->
+    <!-- 3. FARM & COW PLANNER -->
     <section class="card tab-panel" id="panel-planner">
-      <h2 id="plan-title">Smart Farm Planner, Investment & Profit, Crop Comparison & Input Prices</h2>
+      <h2 id="plan-title">Smart Farm & Cow Planner, Investment & Profit, Crop Comparison & Input Prices</h2>
       <p class="note" id="plan-desc" style="margin-top:0; margin-bottom:14px;">
-        Enter land amount and soil type to see area suitability (%), risk level, estimated investment & profit, December/January Potato vs. Boro Rice comparison, weather-based advice, and fertilizer/insecticide prices.
+        Enter land amount, soil type, and how many cows you want to farm to see suitability/fit, risk level, estimated investment & profit, December/January Potato vs. Boro Rice comparison, weather advice, and input prices.
       </p>
 
       <div class="form-grid">
@@ -790,7 +829,7 @@
         </div>
 
         <div>
-          <label id="lbl-pcrop" for="plan-crop">Crop</label>
+          <label id="lbl-pcrop" for="plan-crop">Primary Focus (Crop / Cow)</label>
           <select id="plan-crop" onchange="renderPlanner()">
             <option value="potato" data-en="Potato (Rabi)" data-bn="আলু (রবি)">Potato (Rabi)</option>
             <option value="boro" data-en="Boro Paddy" data-bn="বোরো ধান">Boro Paddy</option>
@@ -809,6 +848,11 @@
             <option value="bigha" data-en="Bigha" data-bn="বিঘা">Bigha</option>
             <option value="acre" data-en="Acre" data-bn="একর">Acre</option>
           </select>
+        </div>
+
+        <div>
+          <label id="lbl-cow-count" for="plan-cow-count">How Many Cows Do You Want to Farm?</label>
+          <input type="number" id="plan-cow-count" value="2" min="0" step="1" oninput="renderPlanner()" />
         </div>
 
         <div>
@@ -870,29 +914,34 @@
       </div>
     </section>
 
-    <!-- 4. AI CROP DOCTOR -->
+    <!-- 4. AI CROP & ANIMAL DOCTOR -->
     <section class="card tab-panel" id="panel-doctor">
-      <h2 id="doc-title">AI Crop Doctor (Leaf Disease Diagnostic)</h2>
+      <h2 id="doc-title">AI Crop & Animal Doctor (Crop Leaf & Livestock/Fish Disease Diagnostic)</h2>
       <p class="note" id="doc-desc" style="margin-top:0; margin-bottom:14px;">
-        Upload a crop leaf photo or select observed symptoms for instant preliminary diagnosis and actionable treatment steps.
+        Select a crop leaf symptom or an animal/fish health issue (cow, goat, chicken, or pond fish) to view probable disease, severity, and practical solutions.
       </p>
 
       <div class="form-grid">
         <div>
-          <label id="lbl-symptom" for="doc-symptom">Select Crop & Leaf Symptom</label>
+          <label id="lbl-symptom" for="doc-symptom">Select Crop or Animal Symptom / Condition</label>
           <select id="doc-symptom" onchange="diagnoseLeaf()">
-            <option value="blight">Potato — Dark water-soaked leaf spots (Late Blight)</option>
-            <option value="blast">Paddy — Diamond-shaped gray-green lesions (Rice Blast)</option>
-            <option value="curl">Tomato — Upward curling & yellowing leaves (Leaf Curl Virus)</option>
+            <option value="blight">Crop — Potato Dark Leaf Spots (Late Blight)</option>
+            <option value="blast">Crop — Paddy Diamond Leaf Lesions (Rice Blast)</option>
+            <option value="curl">Crop — Tomato Curled Yellow Leaves (Leaf Curl Virus)</option>
+            <option value="cow_fmd">Cow — Fever, mouth/hoof blisters or drooling (FMD / Cattle Stress)</option>
+            <option value="cow_bloat">Cow — Left-side bloat & reduced rumination (Ruminal Tympany / Feed Issue)</option>
+            <option value="goat_ppr">Goat — Nasal discharge, fever & loose stool (PPR / Respiratory Risk)</option>
+            <option value="hen_newcastle">Chicken — Gasping, greenish diarrhea & droopiness (Newcastle / Coccidiosis)</option>
+            <option value="fish_gill">Fish — Gasping at water surface & pale/damaged gills (Gill Rot / Low DO)</option>
           </select>
         </div>
         <div>
-          <label id="lbl-photo" for="doc-photo">Upload Leaf Photo (Optional)</label>
+          <label id="lbl-photo" for="doc-photo">Upload Leaf or Animal Photo (Optional)</label>
           <input type="file" id="doc-photo" accept="image/*" onchange="previewLeaf(event)" />
         </div>
       </div>
 
-      <img id="leaf-preview" class="preview-img" alt="Leaf preview" />
+      <img id="leaf-preview" class="preview-img" alt="Diagnostic preview" />
       <div class="result-box" id="doctor-result"></div>
     </section>
 
@@ -1069,43 +1118,43 @@
     const dict = {
       en: {
         heroTitle: "Shariah-Compliant Agri-Financing & Smart Farming Ecosystem",
-        heroSub: "Empowering Bangladeshi farmers with interest-free Mudarabah profit-sharing (including 2–3 co-investors per farmer), direct local-market crop sales, smart farm planning, AI leaf disease diagnostics, Bogura BSCIC light engineering factory-direct sales to Chattogram buyers, and a clear 10 BDT per 1,000 BDT platform fee.",
+        heroSub: "Supporting crops, cow farming, poultry, and pond fish farming with interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), direct crop and hotel/restaurant whole-animal buying, smart farm & cow planning, AI crop & animal disease diagnostics, Bogura BSCIC light engineering direct sales to Chattogram, and a clear 10 BDT per 1,000 BDT fee.",
         b1: "0% Fixed Interest (Mudarabah)",
-        b2: "2–3 Co-Investors per Farmer",
+        b2: "Crops • Cow • Poultry • Fish",
         b3: "10 BDT Fee per 1,000 BDT",
-        b4: "Both Seller & Buyer Use Website",
+        b4: "Hotel & Restaurant Full Animal Buy",
         b5: "Bogura BSCIC → Chattogram Direct",
         qHead: "📖 Al-Quran on Riba (Interest) & Halal Trade",
         q1Ref: "Surah Al-Baqarah (2:275)",
-        q1Text: "\"Allah has permitted trade and has forbidden riba (interest).\" Fair commerce and shared profit protect farmers from one-sided debt burdens.",
+        q1Text: "\"Allah has permitted trade and has forbidden riba (interest).\" Fair commerce and shared profit protect farmers and livestock/fishery producers from one-sided debt burdens.",
         q2Ref: "Surah Al-Baqarah (2:278)",
-        q2Text: "\"O you who have believed, fear Allah and give up what remains [due to you] of riba...\" Ethical financing avoids trapping farmers in compounded debt.",
+        q2Text: "\"O you who have believed, fear Allah and give up what remains [due to you] of riba...\" Ethical financing avoids trapping producers in compounded debt.",
         gHead: "📋 Easy Instructions (How It Works)",
-        s1: "<strong>Both seller and buyer must use this website:</strong> Both the farmer (seller) and the buyer should use Agri Master to complete crop sales and purchases transparently.",
-        s2: "<strong>2–3 co-investors can back one farmer:</strong> Instead of relying on a single lender or high-interest debt, 2–3 investors can pool capital for one farmer and share actual net profit.",
-        s3: "<strong>Only Investors & Farmers exchange pool forms:</strong> Verified Investors and Farmers fill out Name, Address, and Voter ID (NID), and form transfers are allowed strictly between Investors and Farmers.",
-        s4: "<strong>Bogura BSCIC light engineering to Chattogram:</strong> Factories list product prices and specs on the platform so Chattogram and distant district buyers can order directly from the industry.",
+        s1: "<strong>Both seller and buyer must use this website:</strong> Farmers, livestock/fish producers, hotels/restaurants, and crop buyers use Agri Master for transparent deals.",
+        s2: "<strong>2–3 co-investors can back one farmer:</strong> Pool funds for crops, cow farming, or fish farming and share net profit fairly.",
+        s3: "<strong>Only Investors & Farmers exchange pool forms:</strong> Registered Investors and Farmers enter Name, Address, and Voter ID (NID), and transfer forms strictly between Investors and Farmers.",
+        s4: "<strong>Hotels & restaurants buy full cow, goat, or chicken:</strong> Direct farm-to-kitchen orders without extra middlemen.",
         s5: "<strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).",
         tPool: "🤝 Agri-Halal Pool",
         tMkt: "🛒 Direct Marketplace",
-        tPlan: "🌦️ Farm Planner",
-        tDoc: "🔬 AI Crop Doctor",
+        tPlan: "🌦️ Farm & Cow Planner",
+        tDoc: "🩺 AI Crop & Animal Doctor",
         tEng: "⚙️ Light Engineering (Bogura → Chattogram)",
-        poolTitle: "Agri-Halal Pool: Farmer Land (Bigha), Spending, Profit & 2–3 Co-Investors",
-        poolDesc: "Set the farmer's land size in Bigha, total farming spending (investment), expected crop output & market rate, and 2–3 co-investors to see net profit, farmer vs. investor profit share, and the 10 BDT per 1,000 BDT app fee.",
-        lblCrop: "Crop",
-        lblPoolBigha: "Farmer's Land (Bigha)",
+        poolTitle: "Agri-Halal Pool: Crops, Cow Farming & Fish Farming (2–3 Co-Investors)",
+        poolDesc: "Choose Crops, Cow Farming, or Fish Farming, set scale (Bigha/Pond or Cow Units), total spending, expected output & local market price, and 2–3 co-investors to calculate net profit and profit sharing.",
+        lblCrop: "Farming Activity (Crop / Cow / Fish)",
+        lblPoolBigha: "Scale (Bigha / Pond / Cow Units)",
         lblInvCount: "Co-Investors on This Farmer",
         lblCost: "Total Farming Spending (BDT)",
-        lblQty: "Expected Harvest Quantity (kg)",
+        lblQty: "Expected Output (kg / Total Weight)",
         lblRate: "Local Market Price (BDT/kg)",
         lblShare: "Combined Investors' Profit Share (%)",
         subInvWeights: "Investor Capital Contribution (2–3 Co-Investors Pooling Farmer Spending)",
         lblW1: "Investor 1 Spending / Capital (BDT)",
         lblW2: "Investor 2 Spending / Capital (BDT)",
         lblW3: "Investor 3 Spending / Capital (BDT)",
-        mLand: "Farmer Land & Spending",
-        mSale: "Total Harvest Sale",
+        mLand: "Farmer Scale & Spending",
+        mSale: "Total Harvest / Output Sale",
         mProfit: "Total Net Profit",
         mFarmerP: "Farmer's Profit Share",
         mInv: "Combined Investors' Profit",
@@ -1128,8 +1177,8 @@
         lblXferTarget: "Recipient (Investor / Farmer)",
         btnXferForm: "⇄ Transfer Form",
         submittedFormsHeading: "📄 Submitted Investor & Farmer Forms",
-        mktTitle: "Direct Farmer-to-Buyer Marketplace",
-        mktDesc: "Both the crop seller (farmer) and buyer use Agri Master to trade directly at local market prices without middlemen, with a transparent 10 BDT per 1,000 BDT fee.",
+        mktTitle: "Direct Marketplace: Crops & Hotel/Restaurant Full Cow, Goat & Chicken",
+        mktDesc: "Buy crops by kg or let any hotel or restaurant buy a full cow, goat, or chicken directly from farms on Agri Master with a 10 BDT per 1,000 BDT fee.",
         mktPostHeading: "🌾 Seller Portal: Post Crop for Direct Buyers",
         lblMCrop: "Crop Name",
         lblMQty: "Available Quantity (kg)",
@@ -1144,13 +1193,22 @@
         lblBuyerPay: "Settlement Method",
         btnConfirmBuy: "✓ Confirm Direct Purchase",
         btnCancelBuy: "Cancel",
-        ordersLogTitle: "📦 Recorded Buyer Purchases on Website",
-        planTitle: "Smart Farm Planner, Investment & Profit, Crop Comparison & Input Prices",
-        planDesc: "Enter land amount and soil type to see area suitability (%), risk level, estimated investment & profit, December/January Potato vs. Boro Rice comparison, weather-based advice, and fertilizer/insecticide prices.",
+        hotelBuyTitle: "🍽️ Hotel & Restaurant Bulk Buy: Full Cow, Goat or Chicken from Farm",
+        hotelBuyDesc: "Any hotel or restaurant can order whole farm animals (full cow, full goat, or full chicken) directly from the farm.",
+        lblHotelName: "Hotel / Restaurant Name",
+        lblAnimalType: "Whole Animal Option",
+        lblAnimalCount: "Number of Full Animals",
+        lblAnimalRate: "Price per Full Animal (BDT)",
+        lblHotelLoc: "Hotel / Restaurant Location",
+        btnHotelOrder: "+ Place Hotel / Restaurant Full-Animal Order",
+        ordersLogTitle: "📦 Recorded Buyer & Hotel/Restaurant Purchases on Website",
+        planTitle: "Smart Farm & Cow Planner, Investment & Profit, Crop Comparison & Input Prices",
+        planDesc: "Enter land amount, soil type, and how many cows you want to farm to see suitability/fit, risk level, estimated investment & profit, December/January Potato vs. Boro Rice comparison, weather advice, and input prices.",
         lblDist: "District",
-        lblPCrop: "Crop",
+        lblPCrop: "Primary Focus (Crop / Cow)",
         lblLandAmt: "Land Amount",
         lblLandUnit: "Land Unit",
+        lblCowCount: "How Many Cows Do You Want to Farm?",
         lblSoilType: "Soil Type (Kemon Jomi)",
         lblWeatherMode: "Weather Condition (Auto-Updates Advice)",
         cmpTitle: "⚖️ December / January Decision: Potato vs. Boro Rice Comparison",
@@ -1161,10 +1219,10 @@
         thUnit: "Unit",
         thPrice: "Approx. Price (BDT)",
         thUse: "Main Role",
-        docTitle: "AI Crop Doctor (Leaf Disease Diagnostic)",
-        docDesc: "Upload a crop leaf photo or select observed symptoms for instant preliminary diagnosis and actionable treatment steps.",
-        lblSymptom: "Select Crop & Leaf Symptom",
-        lblPhoto: "Upload Leaf Photo (Optional)",
+        docTitle: "AI Crop & Animal Doctor (Crop Leaf & Livestock/Fish Disease Diagnostic)",
+        docDesc: "Select a crop leaf symptom or an animal/fish health issue (cow, goat, chicken, or pond fish) to view probable disease, severity, and practical solutions.",
+        lblSymptom: "Select Crop or Animal Symptom / Condition",
+        lblPhoto: "Upload Leaf or Animal Photo (Optional)",
         engTitle: "⚙️ Bogura BSCIC Light Engineering → Chattogram Direct Buyer Hub",
         engDesc: "Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories use this app to post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.",
         lblEngBuyerDist: "Buyer Destination (Chattogram & Far Districts)",
@@ -1182,45 +1240,45 @@
       },
       bn: {
         heroTitle: "সুদমুক্ত হালাল কৃষি অর্থায়ন ও স্মার্ট কৃষি ব্যবস্থা",
-        heroSub: "বাংলাদেশের কৃষকদের জন্য মুদারাবা মুনাফাভিত্তিক বিনিয়োগ (একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারীর যৌথ বিনিয়োগসহ), স্থানীয় বাজারদরে সরাসরি ফসল বিক্রি, স্মার্ট ফসল পরিকল্পনা, AI রোগ নির্ণয়, বগুড়া বিসিক হালকা প্রকৌশল থেকে চট্টগ্রামে সরাসরি পণ্য সরবরাহ এবং প্রতি ১,০০০ টাকায় ১০ টাকা প্ল্যাটফর্ম ফি সুবিধা।",
+        heroSub: "ফসল, গরু পালন, হাঁস-মুরগি ও মাছ চাষে মুদারাবা মুনাফাভিত্তিক বিনিয়োগ (একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী), সরাসরি ফসল ও হোটেল/রেস্তোরাঁর জন্য সম্পূর্ণ গরু/ছাগল/মুরগি কেনা, স্মার্ট খামার ও গরু পালন পরিকল্পনা, AI ফসল ও পশু-মাছ রোগ নির্ণয়, বগুড়া বিসিক → চট্টগ্রাম সরাসরি সরবরাহ এবং প্রতি ১,০০০ টাকায় ১০ টাকা ফি সুবিধা।",
         b1: "০% স্থির সুদ (মুদারাবা)",
-        b2: "একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী",
+        b2: "ফসল • গরু • মুরগি • মাছ",
         b3: "প্রতি ১,০০০ টাকায় ১০ টাকা ফি",
-        b4: "বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে",
+        b4: "হোটেল ও রেস্তোরাঁয় আস্ত গরু/ছাগল/মুরগি ক্রয়",
         b5: "বগুড়া বিসিক → চট্টগ্রাম সরাসরি",
         qHead: "📖 আল-কুরআনে রিবা (সুদ) ও হালাল লেনদেন",
         q1Ref: "সূরা আল-বাকারাহ (২:২৭৫)",
-        q1Text: "«আল্লাহ ব্যবসাকে হালাল করেছেন এবং রিবাকে (সুদকে) হারাম করেছেন।» ন্যায্য ব্যবসা ও মুনাফা বণ্টন কৃষককে একতরফা ঋণের বোঝা থেকে রক্ষা করে।",
+        q1Text: "«আল্লাহ ব্যবসাকে হালাল করেছেন এবং রিবাকে (সুদকে) হারাম করেছেন।» ন্যায্য ব্যবসা ও মুনাফা বণ্টন কৃষক ও খামারিকে একতরফা ঋণের বোঝা থেকে রক্ষা করে।",
         q2Ref: "সূরা আল-বাকারাহ (২:২৭৮)",
-        q2Text: "«হে ঈমানদারগণ! তোমরা আল্লাহকে ভয় করো এবং রিবার (সুদের) যা অবশিষ্ট আছে তা ছেড়ে দাও...» হালাল লেনদেন কৃষককে চড়া সুদের ফাঁদে ফেলা থেকে বাঁচায়।",
+        q2Text: "«হে ঈমানদারগণ! তোমরা আল্লাহকে ভয় করো এবং রিবার (সুদের) যা অবশিষ্ট আছে তা ছেড়ে দাও...» হালাল লেনদেন খামারিকে চড়া সুদের ফাঁদে ফেলা থেকে বাঁচায়।",
         gHead: "📋 সহজ নির্দেশিকা (কীভাবে কাজ করবে)",
-        s1: "<strong>বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে:</strong> ফসল বিক্রি ও কেনার জন্য কৃষক (বিক্রেতা) এবং ক্রেতা—উভয়কেই এই Agri Master ওয়েবসাইট ব্যবহার করতে হবে।",
-        s2: "<strong>একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী:</strong> একজনের ওপর চাপ না দিয়ে ২–৩ জন বিনিয়োগকারী মিলে একজন কৃষকের ফসলে পুঁজি দিতে পারবেন এবং লাভ হলে অনুপাত অনুযায়ী মুনাফা পাবেন।",
+        s1: "<strong>বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে:</strong> কৃষক, খামারি, হোটেল/রেস্তোরাঁ এবং ক্রেতা—সবাইকে এই Agri Master ওয়েবসাইট ব্যবহার করতে হবে।",
+        s2: "<strong>একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী:</strong> ফসল, গরু পালন বা মাছ চাষে ২–৩ জন বিনিয়োগকারী মিলে পুঁজি দিতে পারবেন এবং লাভ হলে অনুপাত অনুযায়ী মুনাফা পাবেন।",
         s3: "<strong>শুধু Investor ও Farmer-রাই নিজেদের মধ্যে ফর্ম ট্রান্সফার করবে:</strong> বিনিয়োগকারী ও কৃষক নাম, ঠিকানা ও ভোটার আইডি দিয়ে ফর্ম পূরণ করবেন এবং শুধু Investor ও Farmer-রাই নিজেদের মধ্যে ফর্ম আদান-প্রদান করতে পারবেন।",
-        s4: "<strong>বগুড়া বিসিক হালকা প্রকৌশল থেকে চট্টগ্রামে সরবরাহ:</strong> কারখানাগুলো তাদের পণ্যের দাম ও বিস্তারিত তথ্য অ্যাপে দেবে, আর চট্টগ্রাম ও দূরবর্তী জেলার ক্রেতারা সরাসরি কারখানা থেকে কিনতে পারবেন।",
+        s4: "<strong>হোটেল ও রেস্তোরাঁয় সম্পূর্ণ গরু, ছাগল বা মুরগি ক্রয়:</strong> খামার থেকে সরাসরি হোটেল বা রেস্তোরাঁয় আস্ত প্রাণী কেনার সুবিধা।",
         s5: "<strong>প্রতি ১,০০০ টাকায় ১০ টাকা অ্যাপ ফি:</strong> প্রতি ১,০০০ টাকা লেনদেনে অ্যাপ ১০ টাকা ফি পাবে (১%)।",
         tPool: "🤝 Agri-Halal Pool",
         tMkt: "🛒 সরাসরি বাজার",
-        tPlan: "🌦️ ফসল পরিকল্পনা",
-        tDoc: "🔬 AI ফসল ডাক্তার",
+        tPlan: "🌦️ খামার ও গরু পরিকল্পনা",
+        tDoc: "🩺 AI ফসল ও পশু ডাক্তার",
         tEng: "⚙️ হালকা প্রকৌশল (বগুড়া → চট্টগ্রাম)",
-        poolTitle: "Agri-Halal Pool: কৃষকের জমি (বিঘা), খরচ (Spending), মুনাফা ও ২–৩ জন বিনিয়োগকারী",
-        poolDesc: "কৃষকের জমির পরিমাণ (বিঘা), মোট চাষাবাদ খরচ (Spending), সম্ভাব্য ফসল ও বাজারদর এবং ২–৩ জন বিনিয়োগকারীর পুঁজি দিয়ে নিট লাভ, কৃষক ও বিনিয়োগকারীর মুনাফার হিসাব দেখুন।",
-        lblCrop: "ফসল",
-        lblPoolBigha: "কৃষকের জমি (বিঘা)",
+        poolTitle: "Agri-Halal Pool: ফসল, গরু পালন ও মাছ চাষ (২–৩ জন বিনিয়োগকারী)",
+        poolDesc: "ফসল, গরু পালন বা মাছ চাষ নির্বাচন করে পরিমাণ (বিঘা/পুকুর/গরুর ইউনিট), মোট খরচ, সম্ভাব্য উৎপাদন ও বাজারদর এবং ২–৩ জন বিনিয়োগকারীর পুঁজি দিয়ে নিট লাভ ও মুনাফার হিসাব দেখুন।",
+        lblCrop: "খামারের ধরন (ফসল / গরু / মাছ)",
+        lblPoolBigha: "পরিমাণ (বিঘা / পুকুর / গরুর ইউনিট)",
         lblInvCount: "একজন কৃষকের ওপর বিনিয়োগকারী",
-        lblCost: "মোট চাষাবাদ খরচ / বিনিয়োগ (টাকা)",
-        lblQty: "সম্ভাব্য ফসলের পরিমাণ (কেজি)",
+        lblCost: "মোট চাষাবাদ/খামার খরচ (টাকা)",
+        lblQty: "সম্ভাব্য মোট উৎপাদন / ওজন (কেজি)",
         lblRate: "স্থানীয় বাজারদর (টাকা/কেজি)",
         lblShare: "বিনিয়োগকারীদের মোট মুনাফার হার (%)",
         subInvWeights: "বিনিয়োগকারীদের পুঁজি (২–৩ জন বিনিয়োগকারী মিলে খরচ ভাগ করবেন)",
         lblW1: "১ম বিনিয়োগকারীর পুঁজি (টাকা)",
         lblW2: "২য় বিনিয়োগকারীর পুঁজি (টাকা)",
         lblW3: "৩য় বিনিয়োগকারীর পুঁজি (টাকা)",
-        mLand: "কৃষকের জমি ও খরচ",
-        mSale: "মোট ফসল বিক্রি",
+        mLand: "খামারের পরিমাণ ও খরচ",
+        mSale: "মোট বিক্রি / আয়",
         mProfit: "মোট নিট লাভ",
-        mFarmerP: "কৃষকের মুনাফার অংশ",
+        mFarmerP: "কৃষক/খামারির মুনাফার অংশ",
         mInv: "বিনিয়োগকারীদের মোট মুনাফা",
         mFee: "অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)",
         invFormTitle: "💼 বিনিয়োগকারীর ফর্ম (নাম, ঠিকানা ও ভোটার আইডি)",
@@ -1241,8 +1299,8 @@
         lblXferTarget: "প্রাপক (Investor / Farmer)",
         btnXferForm: "⇄ ফর্ম ট্রান্সফার করুন",
         submittedFormsHeading: "📄 জমা দেওয়া Investor ও Farmer ফর্মসমূহ",
-        mktTitle: "ক্রেতা ও বিক্রেতার সরাসরি বাজার (Direct Marketplace)",
-        mktDesc: "বিক্রেতা (কৃষক) এবং ক্রেতা উভয়কেই এই ওয়েবসাইট ব্যবহার করতে হবে, যাতে ফড়িয়া ছাড়াই স্থানীয় বাজারদরে লেনদেন হয় এবং প্রতি ১,০০০ টাকায় অ্যাপ ১০ টাকা ফি পায়।",
+        mktTitle: "সরাসরি বাজার: ফসল এবং হোটেল/রেস্তোরাঁর জন্য সম্পূর্ণ গরু, ছাগল ও মুরগি",
+        mktDesc: "কেজি দরে ফসল কিনুন অথবা যেকোনো হোটেল বা রেস্তোরাঁ সরাসরি খামার থেকে সম্পূর্ণ গরু, ছাগল বা মুরগি কিনুন (প্রতি ১,০০০ টাকায় ১০ টাকা ফি)।",
         mktPostHeading: "🌾 বিক্রেতা পোর্টাল: সরাসরি ক্রেতার জন্য ফসল পোস্ট করুন",
         lblMCrop: "ফসলের নাম",
         lblMQty: "বিক্রয়যোগ্য পরিমাণ (কেজি)",
@@ -1257,13 +1315,22 @@
         lblBuyerPay: "লেনদেনের মাধ্যম",
         btnConfirmBuy: "✓ সরাসরি কেনা নিশ্চিত করুন",
         btnCancelBuy: "বাতিল",
-        ordersLogTitle: "📦 ওয়েবসাইটে সম্পন্ন ক্রেতার অর্ডারসমূহ",
-        planTitle: "স্মার্ট ফসল পরিকল্পনা, বিনিয়োগ ও লাভ, ফসল তুলনা ও সার/কীটনাশকের দর",
-        planDesc: "জমির পরিমাণ ও মাটির ধরন দিলে অনুকূলতার %, ঝুঁকি, আনুমানিক বিনিয়োগ ও লাভ, ডিসেম্বর/জানুয়ারি আলু বনাম বোরো ধান তুলনা, আবহাওয়া পরামর্শ এবং সার ও কীটনাশকের দর দেখা যাবে।",
+        hotelBuyTitle: "🍽️ হোটেল ও রেস্তোরাঁর জন্য সরাসরি ক্রয়: সম্পূর্ণ গরু, ছাগল বা মুরগি",
+        hotelBuyDesc: "যেকোনো হোটেল বা রেস্তোরাঁ খামার থেকে সরাসরি সম্পূর্ণ গরু, ছাগল বা মুরগি অর্ডার করতে পারবেন।",
+        lblHotelName: "হোটেল বা রেস্তোরাঁর নাম",
+        lblAnimalType: "কোন প্রাণী কিনবেন",
+        lblAnimalCount: "কয়টি পূর্ণ প্রাণী কিনবেন",
+        lblAnimalRate: "প্রতি পূর্ণ প্রাণীর দর (টাকা)",
+        lblHotelLoc: "হোটেল বা রেস্তোরাঁর অবস্থান",
+        btnHotelOrder: "+ হোটেল/রেস্তোরাঁর অর্ডার নিশ্চিত করুন",
+        ordersLogTitle: "📦 ওয়েবসাইটে সম্পন্ন ক্রেতা ও হোটেল/রেস্তোরাঁর অর্ডারসমূহ",
+        planTitle: "স্মার্ট খামার ও গরু পরিকল্পনা, বিনিয়োগ ও লাভ, ফসল তুলনা ও সার/কীটনাশকের দর",
+        planDesc: "জমির পরিমাণ, মাটির ধরন এবং কয়টি গরু পালন করতে চান তা দিলে অনুকূলতা, ঝুঁকি, আনুমানিক বিনিয়োগ ও লাভ, ডিসেম্বর/জানুয়ারি আলু বনাম বোরো ধান তুলনা, আবহাওয়া পরামর্শ ও দর দেখা যাবে।",
         lblDist: "জেলা",
-        lblPCrop: "ফসল",
+        lblPCrop: "প্রধান ফসল",
         lblLandAmt: "জমির পরিমাণ",
         lblLandUnit: "জমির একক",
+        lblCowCount: "কয়টি গরু পালন করতে চান?",
         lblSoilType: "কেমন জমি (মাটির ধরন)",
         lblWeatherMode: "আবহাওয়ার অবস্থা (পরামর্শ নিয়মিত বদলাবে)",
         cmpTitle: "⚖️ ডিসেম্বর / জানুয়ারি সিদ্ধান্ত: আলু বনাম বোরো ধান তুলনা",
@@ -1274,10 +1341,10 @@
         thUnit: "একক",
         thPrice: "আনুমানিক দর (টাকা)",
         thUse: "মূল কাজ",
-        docTitle: "AI ফসল ডাক্তার (পাতার রোগ নির্ণয়)",
-        docDesc: "ফসলের পাতার ছবি আপলোড করুন অথবা লক্ষণ নির্বাচন করে তাৎক্ষণিক প্রাথমিক রোগ নির্ণয় ও করণীয় দেখুন।",
-        lblSymptom: "ফসল ও পাতার লক্ষণ নির্বাচন করুন",
-        lblPhoto: "পাতার ছবি আপলোড করুন (ঐচ্ছিক)",
+        docTitle: "AI ফসল ও পশু ডাক্তার (ফসলের পাতা এবং গরু/ছাগল/মুরগি/মাছের রোগ নির্ণয়)",
+        docDesc: "ফসলের পাতার লক্ষণ অথবা গরু, ছাগল, মুরগি বা মাছের সমস্যা নির্বাচন করে সম্ভাব্য রোগ, ঝুঁকি ও সমাধান দেখুন।",
+        lblSymptom: "ফসল বা পশু-মাছের লক্ষণ নির্বাচন করুন",
+        lblPhoto: "পাতা বা পশুর ছবি আপলোড করুন (ঐচ্ছিক)",
         engTitle: "⚙️ বগুড়া বিসিক হালকা প্রকৌশল → চট্টগ্রাম সরাসরি ক্রেতা হাব",
         engDesc: "বগুড়া বিসিকের হালকা প্রকৌশল কারখানাগুলো মানসম্মত সেচ পাম্প, ট্রাক্টর/পাওয়ার টিলার যন্ত্রাংশ ও কৃষি যন্ত্র তৈরি করে। কারখানাগুলো এই অ্যাপে পণ্যের দাম ও বিস্তারিত তথ্য দেবে, আর চট্টগ্রাম ও দূরবর্তী জেলার ক্রেতারা সরাসরি কারখানা থেকে কিনতে পারবেন।",
         lblEngBuyerDist: "ক্রেতার গন্তব্য (চট্টগ্রাম ও দূরবর্তী জেলা)",
@@ -1305,17 +1372,18 @@
     }
 
     function applyCropPreset() {
-      const crop = document.getElementById("crop-name").value;
-      const bigha = Math.max(0.1, parseFloat(document.getElementById("pool-bigha").value) || 1);
+      const activity = document.getElementById("crop-name").value;
+      const units = Math.max(0.1, parseFloat(document.getElementById("pool-bigha").value) || 1);
       const presets = {
-        potato: { spendPerBigha: 38500, kgPerBigha: 3000, rate: 22 },
-        paddy: { spendPerBigha: 26000, kgPerBigha: 950, rate: 34 },
-        sugarcane: { spendPerBigha: 34000, kgPerBigha: 6500, rate: 9 }
+        potato: { spendPerUnit: 38500, kgPerUnit: 3000, rate: 22 },
+        paddy: { spendPerUnit: 26000, kgPerUnit: 950, rate: 34 },
+        cow_farming: { spendPerUnit: 68000, kgPerUnit: 165, rate: 560 },
+        fish_farming: { spendPerUnit: 42000, kgPerUnit: 650, rate: 210 }
       };
-      const p = presets[crop] || presets.potato;
-      const totalSpend = Math.round(p.spendPerBigha * bigha);
+      const p = presets[activity] || presets.potato;
+      const totalSpend = Math.round(p.spendPerUnit * units);
       document.getElementById("farm-cost").value = totalSpend;
-      document.getElementById("crop-qty").value = Math.round(p.kgPerBigha * bigha);
+      document.getElementById("crop-qty").value = Math.round(p.kgPerUnit * units);
       document.getElementById("market-rate").value = p.rate;
       distributeInvestorSpending(totalSpend);
       calculateSettlement();
@@ -1587,6 +1655,14 @@
       document.getElementById("lbl-buyer-pay").textContent = t.lblBuyerPay;
       document.getElementById("btn-confirm-buy").textContent = t.btnConfirmBuy;
       document.getElementById("btn-cancel-buy").textContent = t.btnCancelBuy;
+      document.getElementById("hotel-buy-title").textContent = t.hotelBuyTitle;
+      document.getElementById("hotel-buy-desc").textContent = t.hotelBuyDesc;
+      document.getElementById("lbl-hotel-name").textContent = t.lblHotelName;
+      document.getElementById("lbl-animal-type").textContent = t.lblAnimalType;
+      document.getElementById("lbl-animal-count").textContent = t.lblAnimalCount;
+      document.getElementById("lbl-animal-rate").textContent = t.lblAnimalRate;
+      document.getElementById("lbl-hotel-loc").textContent = t.lblHotelLoc;
+      document.getElementById("btn-hotel-order").textContent = t.btnHotelOrder;
       document.getElementById("orders-log-title").textContent = t.ordersLogTitle;
       document.getElementById("plan-title").textContent = t.planTitle;
       document.getElementById("plan-desc").textContent = t.planDesc;
@@ -1594,6 +1670,7 @@
       document.getElementById("lbl-pcrop").textContent = t.lblPCrop;
       document.getElementById("lbl-land-amt").textContent = t.lblLandAmt;
       document.getElementById("lbl-land-unit").textContent = t.lblLandUnit;
+      document.getElementById("lbl-cow-count").textContent = t.lblCowCount;
       document.getElementById("lbl-soil-type").textContent = t.lblSoilType;
       document.getElementById("lbl-weather-mode").textContent = t.lblWeatherMode;
       document.getElementById("cmp-title").textContent = t.cmpTitle;
@@ -1623,7 +1700,7 @@
       document.getElementById("btn-add-eng").textContent = t.btnAddEng;
       document.getElementById("footer-txt").textContent = t.footer;
 
-      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode", "cmp-month", "eng-buyer-dist", "buyer-pay", "prod-cat", "xfer-sender-role", "xfer-target-role"].forEach(id => {
+      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode", "cmp-month", "eng-buyer-dist", "buyer-pay", "prod-cat", "xfer-sender-role", "xfer-target-role", "animal-type"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         Array.from(el.options).forEach(opt => {
@@ -1639,6 +1716,7 @@
       populateTargetRecipients();
       renderPoolForms();
       renderListings();
+      updateHotelOrderPreview();
       renderBuyerOrders();
       renderPlanner();
       renderCropComparison();
@@ -1655,7 +1733,7 @@
     }
 
     function calculateSettlement() {
-      const bigha = Math.max(0.1, parseFloat(document.getElementById("pool-bigha").value) || 1);
+      const units = Math.max(0.1, parseFloat(document.getElementById("pool-bigha").value) || 1);
       const count = parseInt(document.getElementById("investor-count").value, 10) || 3;
       const qty = Math.max(0, parseFloat(document.getElementById("crop-qty").value) || 0);
       const rate = Math.max(0, parseFloat(document.getElementById("market-rate").value) || 0);
@@ -1675,8 +1753,8 @@
       const farmerProfit = netProfit > 0 ? netProfit - combinedInvestorProfit : netProfit;
       const appFee = totalSale * 0.01;
 
-      const bighaLabel = currentLang === "bn" ? "বিঘা" : "Bigha";
-      document.getElementById("m-land").textContent = `${bigha} ${bighaLabel} | ${formatBDT(cost)}`;
+      const unitLabel = currentLang === "bn" ? "ইউনিট" : "Units";
+      document.getElementById("m-land").textContent = `${units} ${unitLabel} | ${formatBDT(cost)}`;
       document.getElementById("m-sale").textContent = formatBDT(totalSale);
       document.getElementById("m-profit").textContent = formatBDT(netProfit);
       document.getElementById("m-farmer-p").textContent = formatBDT(farmerProfit);
@@ -1705,13 +1783,13 @@
       if (currentLang === "bn") {
         note.textContent =
           netProfit > 0
-            ? `${bigha} বিঘা জমিতে মোট খরচ ${formatBDT(cost)} ও মোট বিক্রি ${formatBDT(totalSale)} হলে মোট নিট লাভ ${formatBDT(netProfit)} (কৃষকের অংশ ${formatBDT(farmerProfit)} এবং ${count} জন বিনিয়োগকারীর মোট মুনাফা ${formatBDT(combinedInvestorProfit)})। প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}।`
-            : `${bigha} বিঘা জমিতে মোট খরচ ${formatBDT(cost)} ও মোট বিক্রি ${formatBDT(totalSale)}। প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}। নিট লাভ না থাকায় কোনো স্থির সুদ নেই।`;
+            ? `${units} ${unitLabel} স্কেলে মোট খরচ ${formatBDT(cost)} ও মোট বিক্রি ${formatBDT(totalSale)} হলে মোট নিট লাভ ${formatBDT(netProfit)} (কৃষক/খামারির অংশ ${formatBDT(farmerProfit)} এবং ${count} জন বিনিয়োগকারীর মোট মুনাফা ${formatBDT(combinedInvestorProfit)})। প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}।`
+            : `${units} ${unitLabel} স্কেলে মোট খরচ ${formatBDT(cost)} ও মোট বিক্রি ${formatBDT(totalSale)}। প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}। নিট লাভ না থাকায় কোনো স্থির সুদ নেই।`;
       } else {
         note.textContent =
           netProfit > 0
-            ? `For ${bigha} Bigha with ${formatBDT(cost)} total spending and ${formatBDT(totalSale)} harvest sale, net profit is ${formatBDT(netProfit)} (Farmer share: ${formatBDT(farmerProfit)}, ${count} Co-Investors combined profit: ${formatBDT(combinedInvestorProfit)}). App fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}.`
-            : `For ${bigha} Bigha with ${formatBDT(cost)} spending and ${formatBDT(totalSale)} sales, app fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}. With no net profit, no fixed interest applies.`;
+            ? `For ${units} ${unitLabel} with ${formatBDT(cost)} total spending and ${formatBDT(totalSale)} output sale, net profit is ${formatBDT(netProfit)} (Farmer share: ${formatBDT(farmerProfit)}, ${count} Co-Investors combined profit: ${formatBDT(combinedInvestorProfit)}). App fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}.`
+            : `For ${units} ${unitLabel} with ${formatBDT(cost)} spending and ${formatBDT(totalSale)} sales, app fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}. With no net profit, no fixed interest applies.`;
       }
     }
 
@@ -1842,13 +1920,59 @@
       updateBuyerOrderPreview();
     }
 
+    function updateHotelOrderPreview() {
+      const count = Math.max(1, parseInt(document.getElementById("animal-count").value, 10) || 1);
+      const unitPrice = Math.max(100, parseFloat(document.getElementById("animal-unit-price").value) || 1000);
+      const subtotal = count * unitPrice;
+      const appFee = subtotal * 0.01;
+      const grandTotal = subtotal + appFee;
+
+      document.getElementById("hotel-order-preview").innerHTML =
+        currentLang === "bn"
+          ? `<div><div class="metric-label">পূর্ণ প্রাণীর সংখ্যা</div><div class="metric-val" style="font-size:1rem;">${count} টি</div></div>
+             <div><div class="metric-label">খামারের মূল্য</div><div class="metric-val">${formatBDT(subtotal)}</div></div>
+             <div><div class="metric-label">অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)</div><div class="metric-val">${formatBDT(appFee)}</div></div>
+             <div><div class="metric-label">মোট আনুমানিক খরচ</div><div class="metric-val">${formatBDT(grandTotal)}</div></div>`
+          : `<div><div class="metric-label">Full Animals</div><div class="metric-val" style="font-size:1rem;">${count}</div></div>
+             <div><div class="metric-label">Farm Subtotal</div><div class="metric-val">${formatBDT(subtotal)}</div></div>
+             <div><div class="metric-label">App Fee (10 BDT / 1,000 BDT)</div><div class="metric-val">${formatBDT(appFee)}</div></div>
+             <div><div class="metric-label">Total Payable</div><div class="metric-val">${formatBDT(grandTotal)}</div></div>`;
+    }
+
+    function placeHotelAnimalOrder() {
+      const hotelName = (document.getElementById("hotel-name").value || "").trim() || (currentLang === "bn" ? "হোটেল / রেস্তোরাঁ" : "Hotel / Restaurant");
+      const hotelLoc = (document.getElementById("hotel-loc").value || "").trim() || "Chattogram";
+      const animalSelect = document.getElementById("animal-type");
+      const opt = animalSelect.options[animalSelect.selectedIndex];
+      const animalLabel = opt
+        ? (currentLang === "bn" ? opt.dataset.bn : opt.dataset.en)
+        : animalSelect.value;
+
+      const count = Math.max(1, parseInt(document.getElementById("animal-count").value, 10) || 1);
+      const unitPrice = Math.max(100, parseFloat(document.getElementById("animal-unit-price").value) || 1000);
+      const orderAmt = count * unitPrice;
+      const appFee = orderAmt * 0.01;
+
+      buyerOrders.unshift({
+        buyerName: `${hotelName} (${currentLang === "bn" ? "হোটেল/রেস্তোরাঁ" : "Hotel/Restaurant"})`,
+        buyerDest: hotelLoc,
+        cropTitle: `${animalLabel} × ${count}`,
+        seller: currentLang === "bn" ? "সরাসরি খামার (Agri Master)" : "Direct Farm (Agri Master)",
+        buyQty: count,
+        orderAmt,
+        appFee
+      });
+
+      renderBuyerOrders();
+    }
+
     function renderBuyerOrders() {
       const container = document.getElementById("buyer-orders-list");
       if (buyerOrders.length === 0) {
         container.innerHTML =
           currentLang === "bn"
-            ? `<p class="note" style="margin-top:0;">এখনো কোনো অর্ডার সম্পন্ন হয়নি। ওপরের যেকোনো ফসলের কার্ডে <strong>Buy / কিনুন</strong> বাটনে ক্লিক করে কেনার ফর্ম ব্যবহার করুন।</p>`
-            : `<p class="note" style="margin-top:0;">No buyer purchases recorded yet. Click <strong>Buy Crop</strong> on any listing above to place a direct purchase.</p>`;
+            ? `<p class="note" style="margin-top:0;">এখনো কোনো অর্ডার সম্পন্ন হয়নি। ফসলের কার্ড থেকে অথবা নিচের হোটেল/রেস্তোরাঁ ফর্ম থেকে অর্ডার করুন।</p>`
+            : `<p class="note" style="margin-top:0;">No buyer or hotel/restaurant orders recorded yet. Use the crop cards above or the hotel/restaurant whole-animal form.</p>`;
         return;
       }
 
@@ -1857,17 +1981,17 @@
           currentLang === "bn"
             ? `<div class="listing-card">
                 <span class="pill">সরাসরি ক্রয় সম্পন্ন</span>
-                <h3>${o.cropTitle} (${o.buyQty} কেজি)</h3>
+                <h3>${o.cropTitle}</h3>
                 <p><strong>ক্রেতা:</strong> ${o.buyerName} → ${o.buyerDest}</p>
                 <p><strong>বিক্রেতা:</strong> ${o.seller}</p>
-                <p><strong>ফসলের মূল্য:</strong> ${formatBDT(o.orderAmt)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(o.appFee)}</p>
+                <p><strong>মূল্য:</strong> ${formatBDT(o.orderAmt)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(o.appFee)}</p>
               </div>`
             : `<div class="listing-card">
                 <span class="pill">Direct Purchase Recorded</span>
-                <h3>${o.cropTitle} (${o.buyQty} kg)</h3>
+                <h3>${o.cropTitle}</h3>
                 <p><strong>Buyer:</strong> ${o.buyerName} → ${o.buyerDest}</p>
                 <p><strong>Seller:</strong> ${o.seller}</p>
-                <p><strong>Crop Amount:</strong> ${formatBDT(o.orderAmt)} | <strong>App Fee (10/1000):</strong> ${formatBDT(o.appFee)}</p>
+                <p><strong>Amount:</strong> ${formatBDT(o.orderAmt)} | <strong>App Fee (10/1000):</strong> ${formatBDT(o.appFee)}</p>
               </div>`
         )
         .join("");
@@ -1878,6 +2002,7 @@
       const crop = document.getElementById("plan-crop").value;
       const landAmt = Math.max(0.1, parseFloat(document.getElementById("land-amount").value) || 1);
       const landUnit = document.getElementById("land-unit").value;
+      const cowCount = Math.max(0, parseInt(document.getElementById("plan-cow-count").value, 10) || 0);
       const soilType = document.getElementById("soil-type").value;
       const weatherMode = document.getElementById("weather-mode").value;
 
@@ -1910,8 +2035,16 @@
         tomato: { invPerAcre: 95000, revPerAcre: 185000 }
       }[crop];
 
-      const estInvestment = econBase.invPerAcre * acres;
-      const estRevenue = econBase.revPerAcre * acres * (0.75 + 0.25 * suitabilityFactor);
+      const cropInvestment = econBase.invPerAcre * acres;
+      const cropRevenue = econBase.revPerAcre * acres * (0.75 + 0.25 * suitabilityFactor);
+
+      const cowInvPerHead = 68000;
+      const cowRevPerHead = 96000;
+      const cowInvestment = cowCount * cowInvPerHead;
+      const cowRevenue = cowCount * cowRevPerHead;
+
+      const estInvestment = cropInvestment + cowInvestment;
+      const estRevenue = cropRevenue + cowRevenue;
       const estProfit = estRevenue - estInvestment;
 
       const riskMap = {
@@ -1920,12 +2053,12 @@
           bn: "মাঝারি (ভোরের কুয়াশা ও শীতের চাপ)"
         },
         cold_dew: {
-          en: "High (Blight & Frost Stress)",
-          bn: "উচ্চ (নাবি ধসা ও শিশিরজনিত ঝুঁকি)"
+          en: "High (Blight, Cold & Dew Stress)",
+          bn: "উচ্চ (নাবি ধসা, শীত ও শিশিরজনিত ঝুঁকি)"
         },
         rain_humidity: {
-          en: "High (Fungal & Drainage Risk)",
-          bn: "উচ্চ (ছত্রাক ও জলাবদ্ধতার ঝুঁকি)"
+          en: "High (Fungal, Drainage & Shed Dampness)",
+          bn: "উচ্চ (ছত্রাক, জলাবদ্ধতা ও শেডের আর্দ্রতা ঝুঁকি)"
         }
       }[weatherMode];
 
@@ -1934,25 +2067,19 @@
           winEn: "Nov – Dec (Rabi)",
           winBn: "নভেম্বর – ডিসেম্বর (রবি)",
           fertEn: `${(acres * 90).toFixed(0)} kg Urea + ${(acres * 60).toFixed(0)} kg TSP + ${(acres * 80).toFixed(0)} kg MoP`,
-          fertBn: `${(acres * 90).toFixed(0)} কেজি ইউরিয়া + ${(acres * 60).toFixed(0)} কেজি টিএসপি + ${(acres * 80).toFixed(0)} কেজি এমওপি`,
-          irrEn: `${Math.max(2, Math.round(acres * 3))} light irrigations`,
-          irrBn: `${Math.max(2, Math.round(acres * 3))} বার হালকা সেচ`
+          fertBn: `${(acres * 90).toFixed(0)} কেজি ইউরিয়া + ${(acres * 60).toFixed(0)} কেজি টিএসপি + ${(acres * 80).toFixed(0)} কেজি এমওপি`
         },
         boro: {
           winEn: "Dec – Jan (Boro)",
           winBn: "ডিসেম্বর – জানুয়ারি (বোরো)",
-          fertEn: `${(acres * 110).toFixed(0)} kg Urea (3 splits) + ${(acres * 45).toFixed(0)} kg TSP`,
-          fertBn: `${(acres * 110).toFixed(0)} কেজি ইউরিয়া (৩ কিস্তি) + ${(acres * 45).toFixed(0)} কেজি টিএসপি`,
-          irrEn: "AWD controlled irrigation",
-          irrBn: "পরিমিত AWD সেচ ব্যবস্থাপনা"
+          fertEn: `${(acres * 110).toFixed(0)} kg Urea + ${(acres * 45).toFixed(0)} kg TSP`,
+          fertBn: `${(acres * 110).toFixed(0)} কেজি ইউরিয়া + ${(acres * 45).toFixed(0)} কেজি টিএসপি`
         },
         tomato: {
           winEn: "Oct – Dec (Winter)",
           winBn: "অক্টোবর – ডিসেম্বর (শীত)",
           fertEn: `${(acres * 75).toFixed(0)} kg Urea + compost & Boron`,
-          fertBn: `${(acres * 75).toFixed(0)} কেজি ইউরিয়া + জৈব সার ও বোরন`,
-          irrEn: "Drip / ridge furrow every 7–10 days",
-          irrBn: "৭–১০ দিন পরপর নালা/হালকা সেচ"
+          fertBn: `${(acres * 75).toFixed(0)} কেজি ইউরিয়া + জৈব সার ও বোরন`
         }
       }[crop];
 
@@ -1967,21 +2094,23 @@
           ? currentLang === "bn" ? "একর" : "Acre"
           : currentLang === "bn" ? "বিঘা" : "Bigha";
 
+      const cowLabel = currentLang === "bn" ? `${cowCount} টি গরু` : `${cowCount} Cows`;
+
       document.getElementById("planner-cards").innerHTML =
         currentLang === "bn"
-          ? `<div><div class="metric-label">জমির পরিমাণ ও ধরন</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} (${soilName.bn})</div></div>
+          ? `<div><div class="metric-label">জমি ও গরু পালন পরিকল্পনা</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} (${soilName.bn}) + ${cowLabel}</div></div>
              <div><div class="metric-label">ওই এলাকার মাটি কত শতাংশ অনুকূল</div><div class="metric-val" style="font-size:1.15rem;">${suitabilityPct}% অনুকূল</div></div>
              <div><div class="metric-label">ঝুঁকির মাত্রা</div><div class="metric-val" style="font-size:1rem;">${riskMap.bn}</div></div>`
-          : `<div><div class="metric-label">Land Amount & Soil Type</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} (${soilName.en})</div></div>
+          : `<div><div class="metric-label">Land & Cow Farming Plan</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} (${soilName.en}) + ${cowLabel}</div></div>
              <div><div class="metric-label">Area Soil Suitability</div><div class="metric-val" style="font-size:1.15rem;">${suitabilityPct}% Favourable</div></div>
              <div><div class="metric-label">Risk Level</div><div class="metric-val" style="font-size:1rem;">${riskMap.en}</div></div>`;
 
       document.getElementById("planner-finance-cards").innerHTML =
         currentLang === "bn"
-          ? `<div><div class="metric-label">আনুমানিক বিনিয়োগ (খরচ)</div><div class="metric-val">${formatBDT(estInvestment)}</div></div>
+          ? `<div><div class="metric-label">আনুমানিক বিনিয়োগ (ফসল + ${cowLabel})</div><div class="metric-val">${formatBDT(estInvestment)}</div></div>
              <div><div class="metric-label">সম্ভাব্য মোট আয়</div><div class="metric-val">${formatBDT(estRevenue)}</div></div>
              <div><div class="metric-label">সম্ভাব্য নিট লাভ</div><div class="metric-val">${formatBDT(estProfit)}</div></div>`
-          : `<div><div class="metric-label">Est. Money to Invest</div><div class="metric-val">${formatBDT(estInvestment)}</div></div>
+          : `<div><div class="metric-label">Est. Investment (Crop + ${cowLabel})</div><div class="metric-val">${formatBDT(estInvestment)}</div></div>
              <div><div class="metric-label">Expected Gross Return</div><div class="metric-val">${formatBDT(estRevenue)}</div></div>
              <div><div class="metric-label">Expected Net Profit</div><div class="metric-val">${formatBDT(estProfit)}</div></div>`;
 
@@ -1989,23 +2118,23 @@
         currentLang === "bn"
           ? `<div><div class="metric-label">মৌসুম ও সময়</div><div class="metric-val" style="font-size:1rem;">${planInfo.winBn}</div></div>
              <div><div class="metric-label">আনুমানিক সার (${landAmt} ${unitLabel})</div><div class="metric-val" style="font-size:0.95rem;">${planInfo.fertBn}</div></div>
-             <div><div class="metric-label">সেচ পরামর্শ</div><div class="metric-val" style="font-size:0.95rem;">${planInfo.irrBn}</div></div>`
+             <div><div class="metric-label">গরুর খাদ্য ও শেড পরামর্শ (${cowLabel})</div><div class="metric-val" style="font-size:0.95rem;">ঘাস, খড় ও ভুষি + শুষ্ক ও বাতাস চলাচলযুক্ত শেড</div></div>`
           : `<div><div class="metric-label">Season & Window</div><div class="metric-val" style="font-size:1rem;">${planInfo.winEn}</div></div>
              <div><div class="metric-label">Est. Fertilizer (${landAmt} ${unitLabel})</div><div class="metric-val" style="font-size:0.95rem;">${planInfo.fertEn}</div></div>
-             <div><div class="metric-label">Irrigation Plan</div><div class="metric-val" style="font-size:0.95rem;">${planInfo.irrEn}</div></div>`;
+             <div><div class="metric-label">Cow Feed & Shed Care (${cowLabel})</div><div class="metric-val" style="font-size:0.95rem;">Fodder, straw & bran + dry ventilated shed</div></div>`;
 
       const weatherAdvice = {
         dec_dry_fog: {
-          en: "🌤️ Regular Weather Advisory (Dec 2026): Dry spell with light morning fog and slight temperature drop ahead—irrigate lightly in the morning, avoid standing water at night, and check leaves regularly.",
-          bn: "🌤️ নিয়মিত আবহাওয়া পরামর্শ (ডিসেম্বর ২০২৬): শুষ্ক আবহাওয়ার সাথে ভোরে হালকা কুয়াশা ও তাপমাত্রা সামান্য কমার পূর্বাভাস রয়েছে—সকালে হালকা সেচ দিন, রাতে পানি জমতে দেবেন না এবং পাতা নিয়মিত পর্যবেক্ষণ করুন।"
+          en: "🌤️ Regular Weather Advisory (Dec 2026): Dry spell with light morning fog and slight cool—irrigate crops lightly in the morning, keep cattle sheds dry from cold draft, and maintain clean drinking water.",
+          bn: "🌤️ নিয়মিত আবহাওয়া পরামর্শ (ডিসেম্বর ২০২৬): শুষ্ক আবহাওয়ার সাথে ভোরে হালকা কুয়াশা ও সামান্য শীত—সকালে হালকা সেচ দিন, গরুর শেড ঠান্ডা বাতাসমুক্ত ও শুষ্ক রাখুন এবং বিশুদ্ধ পানি দিন।"
         },
         cold_dew: {
-          en: "❄️ Regular Weather Advisory (Cold & Dew Alert): Cool night air and heavy dew raise fungal risk—inspect foliage daily and consult local agri extension early if spots appear.",
-          bn: "❄️ নিয়মিত আবহাওয়া পরামর্শ (শীত ও শিশির সতর্কতা): ঠান্ডা রাত ও ভারী শিশিরে ছত্রাকজনিত রোগের ঝুঁকি বাড়ে—প্রতিদিন পাতা দেখুন এবং দাগ দেখা দিলে দ্রুত কৃষি পরামর্শ নিন।"
+          en: "❄️ Regular Weather Advisory (Cold & Dew Alert): Cool nights and heavy dew raise fungal risk in crops and cold stress in calves/cows—use dry bedding/straw in sheds and inspect leaves early.",
+          bn: "❄️ নিয়মিত আবহাওয়া পরামর্শ (শীত ও শিশির সতর্কতা): ঠান্ডা রাত ও ভারী শিশিরে ফসলে ছত্রাক এবং গরুতে ঠান্ডার ঝুঁকি বাড়ে—শেডে শুকনো খড়/বিছানা দিন ও পাতা নিয়মিত দেখুন।"
         },
         rain_humidity: {
-          en: "🌧️ Regular Weather Advisory (Rain & Humidity): Keep drainage channels open, pause top-dress fertilizer during wet spells, and prevent waterlogging around roots.",
-          bn: "🌧️ নিয়মিত আবহাওয়া পরামর্শ (বৃষ্টি ও আর্দ্রতা): জমির পানি নিষ্কাশনের নালা পরিষ্কার রাখুন, ভেজা আবহাওয়ায় সার প্রয়োগ সাময়িক বন্ধ রাখুন এবং শিকড়ের গোড়ায় জলাবদ্ধতা ঠেকান।"
+          en: "🌧️ Regular Weather Advisory (Rain & Humidity): Keep field drainage open, prevent dampness inside cattle sheds, and monitor pond water quality.",
+          bn: "🌧️ নিয়মিত আবহাওয়া পরামর্শ (বৃষ্টি ও আর্দ্রতা): জমির পানি নিষ্কাশন সচল রাখুন, গরুর শেড স্যাঁতসেঁতে হতে দেবেন না এবং পুকুরের পানি পর্যবেক্ষণ করুন।"
         }
       }[weatherMode];
 
@@ -2159,17 +2288,57 @@
           riskBn: "মাঝারি ঝুঁকি",
           actEn: "Uproot severely curled plants early and use yellow sticky traps or neem oil to control whitefly vectors.",
           actBn: "আক্রান্ত গাছ শুরুতেই তুলে ফেলুন এবং সাদা মাছি দমনে হলুদ আঠালো ফাঁদ বা নিম তেল ব্যবহার করুন।"
+        },
+        cow_fmd: {
+          nameEn: "Foot-and-Mouth Disease (FMD) / Viral Fever Risk in Cattle",
+          nameBn: "গরুর ক্ষুরা রোগ (FMD) বা জ্বরের ঝুঁকি",
+          riskEn: "High (Contagious among livestock)",
+          riskBn: "উচ্চ ঝুঁকি (খামারের অন্য পশুতে দ্রুত ছড়াতে পারে)",
+          actEn: "Isolate the sick cow immediately, provide soft feed and clean water, disinfect shed flooring, and call a registered Upazila Veterinary Surgeon for targeted treatment.",
+          actBn: "আক্রান্ত গরুটি দ্রুত আলাদা করুন, নরম খাবার ও বিশুদ্ধ পানি দিন, শেড জীবাণুমুক্ত করুন এবং উপজেলা প্রাণিসম্পদ চিকিৎসকের পরামর্শে চিকিৎসা দিন।"
+        },
+        cow_bloat: {
+          nameEn: "Ruminal Tympany (Bloat) / Sudden Feed Change",
+          nameBn: "গরুর পেট ফাঁপা (Bloat) বা হঠাৎ খাদ্য পরিবর্তনের সমস্যা",
+          riskEn: "High (Needs prompt attention)",
+          riskBn: "উচ্চ ঝুঁকি (দ্রুত ব্যবস্থা নেওয়া জরুরি)",
+          actEn: "Stop sudden rich/wet fodder, gently walk the animal if mild, avoid forcing heavy liquids without vet guidance, and contact a veterinarian urgently if distension worsens.",
+          actBn: "হঠাৎ কাঁচা/ভেজা খাবার বন্ধ রাখুন, সামান্য ফাঁপা থাকলে ধীরে হাঁটান, চিকিৎসকের পরামর্শ ছাড়া জোর করে তরল দেবেন না এবং পেট বেশি ফুললে দ্রুত ভেটেরিনারি ডাক্তার ডাকুন।"
+        },
+        goat_ppr: {
+          nameEn: "Peste des Petits Ruminants (PPR) / Pneumonia Risk in Goats",
+          nameBn: "ছাগলের পিপিআর (PPR) বা নিউমোনিয়ার ঝুঁকি",
+          riskEn: "High in young or unvaccinated goats",
+          riskBn: "ছোট বা টিকা না দেওয়া ছাগলে উচ্চ ঝুঁকি",
+          actEn: "Separate affected goats from the herd, keep them warm and draft-free, clean nasal/eye discharge gently, and seek veterinary care immediately.",
+          actBn: "আক্রান্ত ছাগলটি আলাদা রাখুন, ঠান্ডা বাতাস থেকে বাঁচিয়ে উষ্ণ রাখুন, নাক-চোখ পরিষ্কার রাখুন এবং দ্রুত প্রাণিসম্পদ চিকিৎসকের পরামর্শ নিন।"
+        },
+        hen_newcastle: {
+          nameEn: "Newcastle Disease (Ranikhet) / Coccidiosis Risk in Poultry",
+          nameBn: "মুরগির রানীক্ষেত (Newcastle) বা ককসিডিওসিসের ঝুঁকি",
+          riskEn: "High (Flock mortality risk)",
+          riskBn: "উচ্চ ঝুঁকি (খামারে মৃত্যুহার বাড়তে পারে)",
+          actEn: "Quarantine sick birds immediately, sanitize feeders/drinkers daily, keep litter dry, and consult a poultry veterinarian for vaccination/medication protocol.",
+          actBn: "অসুস্থ মুরগি দ্রুত আলাদা করুন, খাদ্য ও পানির পাত্র প্রতিদিন জীবাণুমুক্ত করুন, লিটার শুকনো রাখুন এবং পোল্ট্রি ভেটেরিনারি চিকিৎসকের পরামর্শ নিন।"
+        },
+        fish_gill: {
+          nameEn: "Gill Rot / Low Dissolved Oxygen (DO) in Pond Fish",
+          nameBn: "মাছের ফুলকা পচা রোগ বা পানিতে অক্সিজেন (DO) কমে যাওয়া",
+          riskEn: "Moderate–High",
+          riskBn: "মাঝারি থেকে উচ্চ ঝুঁকি",
+          actEn: "Reduce or pause fish feeding temporarily, agitate/aerate pond water or add lime/probiotic as advised by fisheries officer, and remove excess organic waste.",
+          actBn: "সাময়িকভাবে মাছের খাবার কমিয়ে বা বন্ধ রাখুন, পানিতে অক্সিজেন বাড়ানোর ব্যবস্থা করুন এবং মৎস্য কর্মকর্তার পরামর্শে চুন/প্রয়োজনীয় ব্যবস্থা নিন।"
         }
       }[sym];
 
       box.innerHTML =
         currentLang === "bn"
-          ? `<div><div class="metric-label">সম্ভাব্য রোগ</div><div class="metric-val" style="font-size:1rem;">${info.nameBn}</div></div>
+          ? `<div><div class="metric-label">সম্ভাব্য রোগ / সমস্যা</div><div class="metric-val" style="font-size:1rem;">${info.nameBn}</div></div>
              <div><div class="metric-label">ঝুঁকির মাত্রা</div><div class="metric-val" style="font-size:1rem;">${info.riskBn}</div></div>
-             <div><div class="metric-label">তাৎক্ষণিক করণীয়</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.actBn}</div></div>`
-          : `<div><div class="metric-label">Detected Condition</div><div class="metric-val" style="font-size:1rem;">${info.nameEn}</div></div>
+             <div><div class="metric-label">সমাধান ও করণীয়</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.actBn}</div></div>`
+          : `<div><div class="metric-label">Probable Condition</div><div class="metric-val" style="font-size:1rem;">${info.nameEn}</div></div>
              <div><div class="metric-label">Severity</div><div class="metric-val" style="font-size:1rem;">${info.riskEn}</div></div>
-             <div><div class="metric-label">Recommended Action</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.actEn}</div></div>`;
+             <div><div class="metric-label">Solution & Action</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.actEn}</div></div>`;
     }
 
     function addEngProduct() {
