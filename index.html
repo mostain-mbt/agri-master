@@ -455,19 +455,24 @@
 
     <!-- 1. AGRI-HALAL POOL -->
     <section class="card tab-panel active" id="panel-pool">
-      <h2 id="pool-title">Agri-Halal Pool: Multi-Investor Pool (2–3 Investors per Farmer) & Settlement</h2>
+      <h2 id="pool-title">Agri-Halal Pool: Farmer Land (Bigha), Spending, Profit & 2–3 Co-Investors</h2>
       <p class="note" id="pool-desc" style="margin-top:0; margin-bottom:14px;">
-        Choose how many co-investors (2 or 3) back a single farmer's crop cycle, set their capital shares, and see each investor's profit share plus the 10 BDT per 1,000 BDT app fee.
+        Set the farmer's land size in Bigha, total farming spending (investment), expected crop output & market rate, and 2–3 co-investors to see net profit, farmer vs. investor profit share, and the 10 BDT per 1,000 BDT app fee.
       </p>
 
       <div class="form-grid">
         <div>
           <label id="lbl-crop" for="crop-name">Crop</label>
-          <select id="crop-name" onchange="calculateSettlement()">
+          <select id="crop-name" onchange="applyCropPreset()">
             <option value="potato" data-en="Potato (Bogura)" data-bn="আলু (বগুড়া)">Potato (Bogura)</option>
             <option value="paddy" data-en="Paddy (Boro)" data-bn="ধান (বোরো)">Paddy (Boro)</option>
             <option value="sugarcane" data-en="Sugarcane (Rajshahi)" data-bn="আখ (রাজশাহী)">Sugarcane (Rajshahi)</option>
           </select>
+        </div>
+
+        <div>
+          <label id="lbl-pool-bigha" for="pool-bigha">Farmer's Land (Bigha)</label>
+          <input type="number" id="pool-bigha" value="3" min="0.1" step="0.1" oninput="syncFromBigha()" />
         </div>
 
         <div>
@@ -479,18 +484,18 @@
         </div>
 
         <div>
-          <label id="lbl-qty" for="crop-qty">Quantity Sold (kg)</label>
-          <input type="number" id="crop-qty" value="500" min="0" oninput="calculateSettlement()" />
+          <label id="lbl-cost" for="farm-cost">Total Farming Spending (BDT)</label>
+          <input type="number" id="farm-cost" value="115500" min="0" oninput="calculateSettlement()" />
+        </div>
+
+        <div>
+          <label id="lbl-qty" for="crop-qty">Expected Harvest Quantity (kg)</label>
+          <input type="number" id="crop-qty" value="9000" min="0" oninput="calculateSettlement()" />
         </div>
 
         <div>
           <label id="lbl-rate" for="market-rate">Local Market Price (BDT/kg)</label>
-          <input type="number" id="market-rate" value="40" min="0" oninput="calculateSettlement()" />
-        </div>
-
-        <div>
-          <label id="lbl-cost" for="farm-cost">Total Farming Cost (BDT)</label>
-          <input type="number" id="farm-cost" value="12000" min="0" oninput="calculateSettlement()" />
+          <input type="number" id="market-rate" value="22" min="0" oninput="calculateSettlement()" />
         </div>
 
         <div>
@@ -499,38 +504,46 @@
         </div>
       </div>
 
-      <h3 id="sub-inv-weights">Investor Capital Contribution (Auto-Proportional Profit Split)</h3>
+      <h3 id="sub-inv-weights">Investor Capital Contribution (2–3 Co-Investors Pooling Farmer Spending)</h3>
       <div class="form-grid">
         <div>
-          <label id="lbl-w1" for="w1">Investor 1 Capital (BDT)</label>
-          <input type="number" id="w1" value="5000" min="0" oninput="calculateSettlement()" />
+          <label id="lbl-w1" for="w1">Investor 1 Spending / Capital (BDT)</label>
+          <input type="number" id="w1" value="45500" min="0" oninput="calculateSettlement()" />
         </div>
         <div>
-          <label id="lbl-w2" for="w2">Investor 2 Capital (BDT)</label>
-          <input type="number" id="w2" value="4000" min="0" oninput="calculateSettlement()" />
+          <label id="lbl-w2" for="w2">Investor 2 Spending / Capital (BDT)</label>
+          <input type="number" id="w2" value="40000" min="0" oninput="calculateSettlement()" />
         </div>
         <div id="w3-wrap">
-          <label id="lbl-w3" for="w3">Investor 3 Capital (BDT)</label>
-          <input type="number" id="w3" value="3000" min="0" oninput="calculateSettlement()" />
+          <label id="lbl-w3" for="w3">Investor 3 Spending / Capital (BDT)</label>
+          <input type="number" id="w3" value="30000" min="0" oninput="calculateSettlement()" />
         </div>
       </div>
 
       <div class="result-box">
         <div>
-          <div class="metric-label" id="m-sale-lbl">Total Harvest Sale</div>
-          <div class="metric-val" id="m-sale">৳20,000</div>
+          <div class="metric-label" id="m-land-lbl">Farmer Land & Spending</div>
+          <div class="metric-val" id="m-land" style="font-size:1rem;">3 Bigha | Spend: ৳115,500</div>
         </div>
         <div>
-          <div class="metric-label" id="m-profit-lbl">Net Profit</div>
-          <div class="metric-val" id="m-profit">৳8,000</div>
+          <div class="metric-label" id="m-sale-lbl">Total Harvest Sale</div>
+          <div class="metric-val" id="m-sale">৳198,000</div>
+        </div>
+        <div>
+          <div class="metric-label" id="m-profit-lbl">Total Net Profit</div>
+          <div class="metric-val" id="m-profit">৳82,500</div>
+        </div>
+        <div>
+          <div class="metric-label" id="m-farmer-p-lbl">Farmer's Profit Share</div>
+          <div class="metric-val" id="m-farmer-p">৳57,750</div>
         </div>
         <div>
           <div class="metric-label" id="m-inv-lbl">Combined Investors' Profit</div>
-          <div class="metric-val" id="m-inv">৳2,400</div>
+          <div class="metric-val" id="m-inv">৳24,750</div>
         </div>
         <div>
           <div class="metric-label" id="m-fee-lbl">App Fee (10 BDT / 1,000 BDT)</div>
-          <div class="metric-val" id="m-fee">৳200</div>
+          <div class="metric-val" id="m-fee">৳1,980</div>
         </div>
       </div>
 
@@ -822,20 +835,23 @@
         tPlan: "🌦️ Farm Planner",
         tDoc: "🔬 AI Crop Doctor",
         tEng: "⚙️ Light Engineering (Bogura → Chattogram)",
-        poolTitle: "Agri-Halal Pool: Multi-Investor Pool (2–3 Investors per Farmer) & Settlement",
-        poolDesc: "Choose how many co-investors (2 or 3) back a single farmer's crop cycle, set their capital shares, and see each investor's profit share plus the 10 BDT per 1,000 BDT app fee.",
+        poolTitle: "Agri-Halal Pool: Farmer Land (Bigha), Spending, Profit & 2–3 Co-Investors",
+        poolDesc: "Set the farmer's land size in Bigha, total farming spending (investment), expected crop output & market rate, and 2–3 co-investors to see net profit, farmer vs. investor profit share, and the 10 BDT per 1,000 BDT app fee.",
         lblCrop: "Crop",
+        lblPoolBigha: "Farmer's Land (Bigha)",
         lblInvCount: "Co-Investors on This Farmer",
-        lblQty: "Quantity Sold (kg)",
+        lblCost: "Total Farming Spending (BDT)",
+        lblQty: "Expected Harvest Quantity (kg)",
         lblRate: "Local Market Price (BDT/kg)",
-        lblCost: "Total Farming Cost (BDT)",
         lblShare: "Combined Investors' Profit Share (%)",
-        subInvWeights: "Investor Capital Contribution (Auto-Proportional Profit Split)",
-        lblW1: "Investor 1 Capital (BDT)",
-        lblW2: "Investor 2 Capital (BDT)",
-        lblW3: "Investor 3 Capital (BDT)",
+        subInvWeights: "Investor Capital Contribution (2–3 Co-Investors Pooling Farmer Spending)",
+        lblW1: "Investor 1 Spending / Capital (BDT)",
+        lblW2: "Investor 2 Spending / Capital (BDT)",
+        lblW3: "Investor 3 Spending / Capital (BDT)",
+        mLand: "Farmer Land & Spending",
         mSale: "Total Harvest Sale",
-        mProfit: "Net Profit",
+        mProfit: "Total Net Profit",
+        mFarmerP: "Farmer's Profit Share",
         mInv: "Combined Investors' Profit",
         mFee: "App Fee (10 BDT / 1,000 BDT)",
         mktTitle: "Direct Farmer-to-Buyer Marketplace",
@@ -901,20 +917,23 @@
         tPlan: "🌦️ ফসল পরিকল্পনা",
         tDoc: "🔬 AI ফসল ডাক্তার",
         tEng: "⚙️ হালকা প্রকৌশল (বগুড়া → চট্টগ্রাম)",
-        poolTitle: "Agri-Halal Pool: যৌথ বিনিয়োগ (এক কৃষকের ওপর ২–৩ জন বিনিয়োগকারী) ও হিসাব",
-        poolDesc: "একজন কৃষকের ফসলে ২ বা ৩ জন বিনিয়োগকারীর পুঁজি অনুপাত সেট করুন—লাভ হলে প্রত্যেকে নিজ অনুপাতে মুনাফা পাবেন এবং প্রতি ১,০০০ টাকায় ১০ টাকা অ্যাপ ফি হিসাব হবে।",
+        poolTitle: "Agri-Halal Pool: কৃষকের জমি (বিঘা), খরচ (Spending), মুনাফা ও ২–৩ জন বিনিয়োগকারী",
+        poolDesc: "কৃষকের জমির পরিমাণ (বিঘা), মোট চাষাবাদ খরচ (Spending), সম্ভাব্য ফসল ও বাজারদর এবং ২–৩ জন বিনিয়োগকারীর পুঁজি দিয়ে নিট লাভ, কৃষক ও বিনিয়োগকারীর মুনাফার হিসাব দেখুন।",
         lblCrop: "ফসল",
+        lblPoolBigha: "কৃষকের জমি (বিঘা)",
         lblInvCount: "একজন কৃষকের ওপর বিনিয়োগকারী",
-        lblQty: "বিক্রিত পরিমাণ (কেজি)",
+        lblCost: "মোট চাষাবাদ খরচ / বিনিয়োগ (টাকা)",
+        lblQty: "সম্ভাব্য ফসলের পরিমাণ (কেজি)",
         lblRate: "স্থানীয় বাজারদর (টাকা/কেজি)",
-        lblCost: "মোট চাষাবাদ খরচ (টাকা)",
         lblShare: "বিনিয়োগকারীদের মোট মুনাফার হার (%)",
-        subInvWeights: "বিনিয়োগকারীদের পুঁজি (পুঁজির অনুপাতে মুনাফা বণ্টন হবে)",
+        subInvWeights: "বিনিয়োগকারীদের পুঁজি (২–৩ জন বিনিয়োগকারী মিলে খরচ ভাগ করবেন)",
         lblW1: "১ম বিনিয়োগকারীর পুঁজি (টাকা)",
         lblW2: "২য় বিনিয়োগকারীর পুঁজি (টাকা)",
         lblW3: "৩য় বিনিয়োগকারীর পুঁজি (টাকা)",
+        mLand: "কৃষকের জমি ও খরচ",
         mSale: "মোট ফসল বিক্রি",
-        mProfit: "নিট লাভ",
+        mProfit: "মোট নিট লাভ",
+        mFarmerP: "কৃষকের মুনাফার অংশ",
         mInv: "বিনিয়োগকারীদের মোট মুনাফা",
         mFee: "অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)",
         mktTitle: "ক্রেতা ও বিক্রেতার সরাসরি বাজার (Direct Marketplace)",
@@ -967,6 +986,44 @@
       document.getElementById("w3-wrap").style.display = count === 3 ? "block" : "none";
     }
 
+    function applyCropPreset() {
+      const crop = document.getElementById("crop-name").value;
+      const bigha = Math.max(0.1, parseFloat(document.getElementById("pool-bigha").value) || 1);
+      const presets = {
+        potato: { spendPerBigha: 38500, kgPerBigha: 3000, rate: 22 },
+        paddy: { spendPerBigha: 26000, kgPerBigha: 950, rate: 34 },
+        sugarcane: { spendPerBigha: 34000, kgPerBigha: 6500, rate: 9 }
+      };
+      const p = presets[crop] || presets.potato;
+      const totalSpend = Math.round(p.spendPerBigha * bigha);
+      document.getElementById("farm-cost").value = totalSpend;
+      document.getElementById("crop-qty").value = Math.round(p.kgPerBigha * bigha);
+      document.getElementById("market-rate").value = p.rate;
+      distributeInvestorSpending(totalSpend);
+      calculateSettlement();
+    }
+
+    function syncFromBigha() {
+      applyCropPreset();
+    }
+
+    function distributeInvestorSpending(totalSpend) {
+      const count = parseInt(document.getElementById("investor-count").value, 10) || 3;
+      if (count === 2) {
+        const s1 = Math.round(totalSpend * 0.55);
+        const s2 = Math.max(0, totalSpend - s1);
+        document.getElementById("w1").value = s1;
+        document.getElementById("w2").value = s2;
+      } else {
+        const s1 = Math.round(totalSpend * 0.4);
+        const s2 = Math.round(totalSpend * 0.35);
+        const s3 = Math.max(0, totalSpend - s1 - s2);
+        document.getElementById("w1").value = s1;
+        document.getElementById("w2").value = s2;
+        document.getElementById("w3").value = s3;
+      }
+    }
+
     function setLang(lang) {
       currentLang = lang;
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
@@ -999,17 +1056,20 @@
       document.getElementById("pool-title").textContent = t.poolTitle;
       document.getElementById("pool-desc").textContent = t.poolDesc;
       document.getElementById("lbl-crop").textContent = t.lblCrop;
+      document.getElementById("lbl-pool-bigha").textContent = t.lblPoolBigha;
       document.getElementById("lbl-inv-count").textContent = t.lblInvCount;
+      document.getElementById("lbl-cost").textContent = t.lblCost;
       document.getElementById("lbl-qty").textContent = t.lblQty;
       document.getElementById("lbl-rate").textContent = t.lblRate;
-      document.getElementById("lbl-cost").textContent = t.lblCost;
       document.getElementById("lbl-share").textContent = t.lblShare;
       document.getElementById("sub-inv-weights").textContent = t.subInvWeights;
       document.getElementById("lbl-w1").textContent = t.lblW1;
       document.getElementById("lbl-w2").textContent = t.lblW2;
       document.getElementById("lbl-w3").textContent = t.lblW3;
+      document.getElementById("m-land-lbl").textContent = t.mLand;
       document.getElementById("m-sale-lbl").textContent = t.mSale;
       document.getElementById("m-profit-lbl").textContent = t.mProfit;
+      document.getElementById("m-farmer-p-lbl").textContent = t.mFarmerP;
       document.getElementById("m-inv-lbl").textContent = t.mInv;
       document.getElementById("m-fee-lbl").textContent = t.mFee;
       document.getElementById("mkt-title").textContent = t.mktTitle;
@@ -1079,11 +1139,12 @@
     }
 
     function calculateSettlement() {
+      const bigha = Math.max(0.1, parseFloat(document.getElementById("pool-bigha").value) || 1);
       const count = parseInt(document.getElementById("investor-count").value, 10) || 3;
       const qty = Math.max(0, parseFloat(document.getElementById("crop-qty").value) || 0);
       const rate = Math.max(0, parseFloat(document.getElementById("market-rate").value) || 0);
       const cost = Math.max(0, parseFloat(document.getElementById("farm-cost").value) || 0);
-      const sharePct = Math.min(100, Math.max(0, parseFloat(document.getElementById("investor-share").value) || 0));
+      const sharePct = Math.min(80, Math.max(0, parseFloat(document.getElementById("investor-share").value) || 0));
 
       const w1 = Math.max(0, parseFloat(document.getElementById("w1").value) || 0);
       const w2 = Math.max(0, parseFloat(document.getElementById("w2").value) || 0);
@@ -1095,10 +1156,14 @@
       const totalSale = qty * rate;
       const netProfit = totalSale - cost;
       const combinedInvestorProfit = netProfit > 0 ? netProfit * (sharePct / 100) : 0;
+      const farmerProfit = netProfit > 0 ? netProfit - combinedInvestorProfit : netProfit;
       const appFee = totalSale * 0.01;
 
+      const bighaLabel = currentLang === "bn" ? "বিঘা" : "Bigha";
+      document.getElementById("m-land").textContent = `${bigha} ${bighaLabel} | ${formatBDT(cost)}`;
       document.getElementById("m-sale").textContent = formatBDT(totalSale);
       document.getElementById("m-profit").textContent = formatBDT(netProfit);
+      document.getElementById("m-farmer-p").textContent = formatBDT(farmerProfit);
       document.getElementById("m-inv").textContent = formatBDT(combinedInvestorProfit);
       document.getElementById("m-fee").textContent = formatBDT(appFee);
 
@@ -1110,11 +1175,11 @@
           const indivProfit = combinedInvestorProfit * prop;
           return currentLang === "bn"
             ? `<div class="inv-card">
-                <div class="metric-label">বিনিয়োগকারী ${idx + 1} (পুঁজি: ${formatBDT(cap)} | অংশ: ${pctLabel}%)</div>
+                <div class="metric-label">বিনিয়োগকারী ${idx + 1} (খরচ/পুঁজি: ${formatBDT(cap)} | অংশ: ${pctLabel}%)</div>
                 <div class="metric-val" style="font-size:1.05rem;">মুনাফা: ${formatBDT(indivProfit)}</div>
               </div>`
             : `<div class="inv-card">
-                <div class="metric-label">Investor ${idx + 1} (Capital: ${formatBDT(cap)} | Share: ${pctLabel}%)</div>
+                <div class="metric-label">Investor ${idx + 1} (Spending: ${formatBDT(cap)} | Share: ${pctLabel}%)</div>
                 <div class="metric-val" style="font-size:1.05rem;">Profit: ${formatBDT(indivProfit)}</div>
               </div>`;
         })
@@ -1124,13 +1189,13 @@
       if (currentLang === "bn") {
         note.textContent =
           netProfit > 0
-            ? `একজন কৃষকের ওপর ${count} জন বিনিয়োগকারীর পুঁজির অনুপাতে মোট বিনিয়োগকারী মুনাফা ${formatBDT(combinedInvestorProfit)} বণ্টন হবে এবং মোট বিক্রি ${formatBDT(totalSale)}-এ প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}।`
-            : `মোট বিক্রি ${formatBDT(totalSale)} হলে প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}। নিট লাভ না থাকায় কোনো স্থির সুদ নেই এবং বিনিয়োগকারীদের মুনাফা ${formatBDT(0)}।`;
+            ? `${bigha} বিঘা জমিতে মোট খরচ ${formatBDT(cost)} ও মোট বিক্রি ${formatBDT(totalSale)} হলে মোট নিট লাভ ${formatBDT(netProfit)} (কৃষকের অংশ ${formatBDT(farmerProfit)} এবং ${count} জন বিনিয়োগকারীর মোট মুনাফা ${formatBDT(combinedInvestorProfit)})। প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}।`
+            : `${bigha} বিঘা জমিতে মোট খরচ ${formatBDT(cost)} ও মোট বিক্রি ${formatBDT(totalSale)}। প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}। নিট লাভ না থাকায় কোনো স্থির সুদ নেই।`;
       } else {
         note.textContent =
           netProfit > 0
-            ? `Across ${count} co-investors backing this farmer, ${formatBDT(combinedInvestorProfit)} total investor profit is split proportionally by capital, and the app fee at 10 BDT per 1,000 BDT on ${formatBDT(totalSale)} is ${formatBDT(appFee)}.`
-            : `On ${formatBDT(totalSale)} in sales, the app fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}. With no net profit, there is no fixed interest and investor profit is ${formatBDT(0)}.`;
+            ? `For ${bigha} Bigha with ${formatBDT(cost)} total spending and ${formatBDT(totalSale)} harvest sale, net profit is ${formatBDT(netProfit)} (Farmer share: ${formatBDT(farmerProfit)}, ${count} Co-Investors combined profit: ${formatBDT(combinedInvestorProfit)}). App fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}.`
+            : `For ${bigha} Bigha with ${formatBDT(cost)} spending and ${formatBDT(totalSale)} sales, app fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}. With no net profit, no fixed interest applies.`;
       }
     }
 
@@ -1518,7 +1583,7 @@
           const unitPrice = item.price;
           const subtotal = unitPrice * qty;
           const freightTotal = freightPerUnit * qty;
-          const appFee = subtotal * 0.01; // 10 BDT per 1,000 BDT
+          const appFee = subtotal * 0.01;
           const grandTotal = subtotal + freightTotal + appFee;
 
           const facTitle = currentLang === "bn" ? item.factoryBn : item.factoryEn;
