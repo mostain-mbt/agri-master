@@ -216,7 +216,7 @@
       margin-bottom: 5px;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -224,6 +224,12 @@
       font-size: 0.95rem;
       background: #ffffff;
       color: var(--ink);
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
     }
 
     .btn-primary {
@@ -239,6 +245,23 @@
 
     .btn-primary:hover {
       background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: #ffffff;
     }
 
     .result-box {
@@ -356,6 +379,19 @@
       padding: 3px 9px;
       border-radius: 999px;
       margin-bottom: 6px;
+    }
+
+    .buyer-form-box {
+      background: #f4fbf6;
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .buyer-form-box.active {
+      display: block;
     }
 
     .alert-banner {
@@ -559,6 +595,7 @@
         Both the crop seller (farmer) and buyer use Agri Master to trade directly at local market prices without middlemen, with a transparent 10 BDT per 1,000 BDT fee.
       </p>
 
+      <h3 id="mkt-post-heading" style="margin-top:4px;">🌾 Seller Portal: Post Crop for Direct Buyers</h3>
       <div class="form-grid">
         <div>
           <label id="lbl-m-crop" for="m-crop">Crop Name</label>
@@ -580,6 +617,51 @@
       <button class="btn-primary" id="btn-add-listing" onclick="addListing()">+ Post Crop for Direct Buyers</button>
 
       <div class="listing-grid" id="listing-grid"></div>
+
+      <!-- BUYER ORDER FORM -->
+      <div class="buyer-form-box" id="buyer-order-box">
+        <h3 id="buyer-form-title" style="margin-top:0;">🛍️ Buyer Purchase Form (Direct from Farmer on Agri Master)</h3>
+        <p class="note" id="buyer-selected-crop" style="margin-top:0; margin-bottom:12px; font-weight:700; color:var(--primary-dark);"></p>
+
+        <div class="form-grid">
+          <div>
+            <label id="lbl-buyer-name" for="buyer-name">Buyer Name / Trading House</label>
+            <input type="text" id="buyer-name" value="Chattogram Agro Traders" />
+          </div>
+          <div>
+            <label id="lbl-buyer-phone" for="buyer-phone">Buyer Phone / App ID</label>
+            <input type="text" id="buyer-phone" value="017XXXXXXXX" />
+          </div>
+          <div>
+            <label id="lbl-buyer-dest" for="buyer-dest">Delivery District</label>
+            <input type="text" id="buyer-dest" value="Chattogram (Pahartali / Reazuddin Bazar)" />
+          </div>
+          <div>
+            <label id="lbl-buyer-qty" for="buyer-qty">Quantity to Buy (kg)</label>
+            <input type="number" id="buyer-qty" value="200" min="1" oninput="updateBuyerOrderPreview()" />
+          </div>
+          <div>
+            <label id="lbl-buyer-pay" for="buyer-pay">Settlement Method</label>
+            <select id="buyer-pay">
+              <option value="mobile" data-en="Mobile Banking / Escrow" data-bn="মোবাইল ব্যাংকিং / এসক্রো">Mobile Banking / Escrow</option>
+              <option value="bank" data-en="Direct Bank Transfer" data-bn="সরাসরি ব্যাংক ট্রান্সফার">Direct Bank Transfer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-box" id="buyer-order-preview"></div>
+
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" id="btn-confirm-buy" onclick="confirmBuyerOrder()">✓ Confirm Direct Purchase</button>
+          <button class="btn-secondary" id="btn-cancel-buy" style="margin-top:0;" onclick="closeBuyerForm()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- RECENT BUYER ORDERS -->
+      <div class="compare-box" style="margin-top:18px;">
+        <h3 id="orders-log-title" style="margin-top:0;">📦 Recorded Buyer Purchases on Website</h3>
+        <div class="listing-grid" id="buyer-orders-list" style="margin-top:8px;"></div>
+      </div>
     </section>
 
     <!-- 3. FARM PLANNER -->
@@ -729,26 +811,44 @@
         </div>
       </div>
 
-      <h3 id="eng-add-heading">🏭 Industry Portal: Add Factory Product, Price & Details (Industry Must Use App)</h3>
+      <h3 id="eng-add-heading">🏭 Industry Product Submission Form (Factory Must Use App & Give Full Details)</h3>
       <div class="form-grid">
         <div>
           <label id="lbl-fac-name" for="fac-name">Factory Name (Bogura BSCIC)</label>
-          <input type="text" id="fac-name" value="North Bengal Agro Foundry (BSCIC)" />
+          <input type="text" id="fac-name" value="North Bengal Agro Foundry" />
         </div>
         <div>
-          <label id="lbl-prod-name" for="prod-name">Product Name (Pump / Tractor Part)</label>
+          <label id="lbl-bscic-plot" for="bscic-plot">BSCIC Zone / Plot / Contact</label>
+          <input type="text" id="bscic-plot" value="BSCIC Industrial Estate, Bogura" />
+        </div>
+        <div>
+          <label id="lbl-prod-cat" for="prod-cat">Product Category</label>
+          <select id="prod-cat">
+            <option value="pump" data-en="Sech / Irrigation Pump" data-bn="সেচ পাম্প">Sech / Irrigation Pump</option>
+            <option value="tractor" data-en="Tractor / Power Tiller Part" data-bn="ট্রাক্টর / পাওয়ার টিলার পার্টস">Tractor / Power Tiller Part</option>
+            <option value="machinery" data-en="Thresher / Agro Machinery" data-bn="মাড়াই যন্ত্র / কৃষি যন্ত্র">Thresher / Agro Machinery</option>
+          </select>
+        </div>
+        <div>
+          <label id="lbl-prod-name" for="prod-name">Product Name & Model</label>
           <input type="text" id="prod-name" value="2-inch Centrifugal Irrigation Pump" />
         </div>
         <div>
-          <label id="lbl-prod-price" for="prod-price">Factory Price (BDT)</label>
+          <label id="lbl-prod-price" for="prod-price">Factory Price per Unit (BDT)</label>
           <input type="number" id="prod-price" value="14500" min="100" />
         </div>
         <div>
-          <label id="lbl-prod-spec" for="prod-spec">Details, Specs & Warranty</label>
-          <input type="text" id="prod-spec" value="Cast-iron impeller, high discharge, 1-yr factory support" />
+          <label id="lbl-prod-warranty" for="prod-warranty">Warranty & Dispatch Time</label>
+          <input type="text" id="prod-warranty" value="1-Year Service Warranty | Dispatch in 2 Days" />
         </div>
       </div>
-      <button class="btn-primary" id="btn-add-eng" onclick="addEngProduct()">+ Publish Factory Product on App</button>
+
+      <div style="margin-bottom:12px;">
+        <label id="lbl-prod-spec" for="prod-spec">Full Technical Specifications, Material & Usage Details</label>
+        <textarea id="prod-spec">Cast-iron impeller, high discharge for agricultural plots, tested for long continuous runs; direct factory pricing for Chattogram buyers.</textarea>
+      </div>
+
+      <button class="btn-primary" id="btn-add-eng" onclick="addEngProduct()">+ Submit & Publish Factory Product</button>
 
       <div class="listing-grid" id="eng-catalog-grid"></div>
     </section>
@@ -760,6 +860,7 @@
 
   <script>
     let currentLang = "en";
+    let selectedListingIndex = 0;
 
     const listings = [
       {
@@ -780,33 +881,53 @@
       }
     ];
 
+    const buyerOrders = [];
+
     const engProducts = [
       {
         factoryEn: "Bogura BSCIC Agro Engineering Works",
         factoryBn: "বগুড়া বিসিক এগ্রো ইঞ্জিনিয়ারিং ওয়ার্কস",
+        plotEn: "BSCIC Industrial Estate, Bogura",
+        plotBn: "বিসিক শিল্প নগরী, বগুড়া",
+        catEn: "Sech / Irrigation Pump",
+        catBn: "সেচ পাম্প",
         prodEn: "Shallow & Low-Lift Sech (Irrigation) Pump Set",
         prodBn: "সেচ পাম্প সেট (লো-লিফট / শ্যালো)",
         price: 16500,
-        specEn: "Heavy-duty cast body, high fuel efficiency, 1-year workshop service",
-        specBn: "মজবুত ঢালাই বডি, সাশ্রয়ী জ্বালানি ব্যবহার ও ১ বছরের ওয়ার্কশপ সেবা"
+        warrantyEn: "1-Year Workshop Service | Dispatch in 2 Days",
+        warrantyBn: "১ বছরের ওয়ার্কশপ সেবা | ২ দিনে ডিসপ্যাচ",
+        specEn: "Heavy-duty cast body, high fuel efficiency, suitable for field & tubewell irrigation.",
+        specBn: "মজবুত ঢালাই বডি, সাশ্রয়ী জ্বালানি ব্যবহার ও জমি/নলকূপ সেচে উপযোগী।"
       },
       {
         factoryEn: "Karatoa Light Engineering, BSCIC Bogura",
         factoryBn: "করতোয়া লাইট ইঞ্জিনিয়ারিং, বিসিক বগুড়া",
+        plotEn: "BSCIC Light Engineering Zone, Bogura",
+        plotBn: "বিসিক হালকা প্রকৌশল জোন, বগুড়া",
+        catEn: "Tractor / Power Tiller Part",
+        catBn: "ট্রাক্টর / পাওয়ার টিলার পার্টস",
         prodEn: "Tractor & Power Tiller Gear/Shaft Assembly",
         prodBn: "ট্রাক্টর ও পাওয়ার টিলার গিয়ার ও শ্যাফট পার্টস",
         price: 8200,
-        specEn: "Heat-treated alloy steel, precision CNC finish, tested for heavy tillage",
-        specBn: "হিট-ট্রিটেড অ্যালয় স্টিল, নিখুঁত ফিনিশিং ও ভারী চাষে টেকসই"
+        warrantyEn: "Quality Check Certified | Dispatch in 2–3 Days",
+        warrantyBn: "মান নিয়ন্ত্রণ সনদপ্রাপ্ত | ২–৩ দিনে ডিসপ্যাচ",
+        specEn: "Heat-treated alloy steel, precision CNC finish, tested for heavy tillage.",
+        specBn: "হিট-ট্রিটেড অ্যালয় স্টিল, নিখুঁত ফিনিশিং ও ভারী চাষে টেকসই।"
       },
       {
         factoryEn: "Pundra Precision Agro Parts, Bogura",
         factoryBn: "পুণ্ড্র প্রিসিশন এগ্রো পার্টস, বগুড়া",
+        plotEn: "Bogura BSCIC Sector-B",
+        plotBn: "বগুড়া বিসিক সেক্টর-বি",
+        catEn: "Thresher / Agro Machinery",
+        catBn: "মাড়াই যন্ত্র / কৃষি যন্ত্র",
         prodEn: "Thresher & Seed Drill Spare Kit",
         prodBn: "মাড়াই যন্ত্র ও বীজ বপন যন্ত্রের যন্ত্রাংশ কিট",
         price: 5400,
-        specEn: "Direct factory batch pricing, interchangeable standard fittings",
-        specBn: "সরাসরি কারখানার দর ও সহজে খাপ খাওয়ানো স্ট্যান্ডার্ড ফিটিংস"
+        warrantyEn: "6-Month Replacement Support | Dispatch in 1–2 Days",
+        warrantyBn: "৬ মাসের রিপ্লেসমেন্ট সাপোর্ট | ১–২ দিনে ডিসপ্যাচ",
+        specEn: "Direct factory batch pricing, interchangeable standard fittings for easy maintenance.",
+        specBn: "সরাসরি কারখানার ব্যাচ দর ও সহজে রক্ষণাবেক্ষণের স্ট্যান্ডার্ড ফিটিংস।"
       }
     ];
 
@@ -856,11 +977,21 @@
         mFee: "App Fee (10 BDT / 1,000 BDT)",
         mktTitle: "Direct Farmer-to-Buyer Marketplace",
         mktDesc: "Both the crop seller (farmer) and buyer use Agri Master to trade directly at local market prices without middlemen, with a transparent 10 BDT per 1,000 BDT fee.",
+        mktPostHeading: "🌾 Seller Portal: Post Crop for Direct Buyers",
         lblMCrop: "Crop Name",
         lblMQty: "Available Quantity (kg)",
         lblMPrice: "Direct Local Rate (BDT/kg)",
         lblMMid: "Middleman (Faria) Offer (BDT/kg)",
         btnAddListing: "+ Post Crop for Direct Buyers",
+        buyerFormTitle: "🛍️ Buyer Purchase Form (Direct from Farmer on Agri Master)",
+        lblBuyerName: "Buyer Name / Trading House",
+        lblBuyerPhone: "Buyer Phone / App ID",
+        lblBuyerDest: "Delivery District",
+        lblBuyerQty: "Quantity to Buy (kg)",
+        lblBuyerPay: "Settlement Method",
+        btnConfirmBuy: "✓ Confirm Direct Purchase",
+        btnCancelBuy: "Cancel",
+        ordersLogTitle: "📦 Recorded Buyer Purchases on Website",
         planTitle: "Smart Farm Planner, Investment & Profit, Crop Comparison & Input Prices",
         planDesc: "Enter land amount and soil type to see area suitability (%), risk level, estimated investment & profit, December/January Potato vs. Boro Rice comparison, weather-based advice, and fertilizer/insecticide prices.",
         lblDist: "District",
@@ -885,12 +1016,15 @@
         engDesc: "Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories use this app to post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.",
         lblEngBuyerDist: "Buyer Destination (Chattogram & Far Districts)",
         lblEngQty: "Order Quantity (Units)",
-        engAddHeading: "🏭 Industry Portal: Add Factory Product, Price & Details (Industry Must Use App)",
+        engAddHeading: "🏭 Industry Product Submission Form (Factory Must Use App & Give Full Details)",
         lblFacName: "Factory Name (Bogura BSCIC)",
-        lblProdName: "Product Name (Pump / Tractor Part)",
-        lblProdPrice: "Factory Price (BDT)",
-        lblProdSpec: "Details, Specs & Warranty",
-        btnAddEng: "+ Publish Factory Product on App",
+        lblBscicPlot: "BSCIC Zone / Plot / Contact",
+        lblProdCat: "Product Category",
+        lblProdName: "Product Name & Model",
+        lblProdPrice: "Factory Price per Unit (BDT)",
+        lblProdWarranty: "Warranty & Dispatch Time",
+        lblProdSpec: "Full Technical Specifications, Material & Usage Details",
+        btnAddEng: "+ Submit & Publish Factory Product",
         footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026"
       },
       bn: {
@@ -938,11 +1072,21 @@
         mFee: "অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)",
         mktTitle: "ক্রেতা ও বিক্রেতার সরাসরি বাজার (Direct Marketplace)",
         mktDesc: "বিক্রেতা (কৃষক) এবং ক্রেতা উভয়কেই এই ওয়েবসাইট ব্যবহার করতে হবে, যাতে ফড়িয়া ছাড়াই স্থানীয় বাজারদরে লেনদেন হয় এবং প্রতি ১,০০০ টাকায় অ্যাপ ১০ টাকা ফি পায়।",
+        mktPostHeading: "🌾 বিক্রেতা পোর্টাল: সরাসরি ক্রেতার জন্য ফসল পোস্ট করুন",
         lblMCrop: "ফসলের নাম",
         lblMQty: "বিক্রয়যোগ্য পরিমাণ (কেজি)",
         lblMPrice: "সরাসরি স্থানীয় বাজারদর (টাকা/কেজি)",
         lblMMid: "ফড়িয়ার প্রস্তাবিত দর (টাকা/কেজি)",
         btnAddListing: "+ ক্রেতাদের জন্য ফসল যুক্ত করুন",
+        buyerFormTitle: "🛍️ ক্রেতার কেনার ফর্ম (অ্যাপে কৃষকের কাছ থেকে সরাসরি ক্রয়)",
+        lblBuyerName: "ক্রেতার নাম / প্রতিষ্ঠানের নাম",
+        lblBuyerPhone: "ক্রেতার ফোন / অ্যাপ আইডি",
+        lblBuyerDest: "ডেলিভারি জেলা / এলাকা",
+        lblBuyerQty: "কেনার পরিমাণ (কেজি)",
+        lblBuyerPay: "লেনদেনের মাধ্যম",
+        btnConfirmBuy: "✓ সরাসরি কেনা নিশ্চিত করুন",
+        btnCancelBuy: "বাতিল",
+        ordersLogTitle: "📦 ওয়েবসাইটে সম্পন্ন ক্রেতার অর্ডারসমূহ",
         planTitle: "স্মার্ট ফসল পরিকল্পনা, বিনিয়োগ ও লাভ, ফসল তুলনা ও সার/কীটনাশকের দর",
         planDesc: "জমির পরিমাণ ও মাটির ধরন দিলে অনুকূলতার %, ঝুঁকি, আনুমানিক বিনিয়োগ ও লাভ, ডিসেম্বর/জানুয়ারি আলু বনাম বোরো ধান তুলনা, আবহাওয়া পরামর্শ এবং সার ও কীটনাশকের দর দেখা যাবে।",
         lblDist: "জেলা",
@@ -967,12 +1111,15 @@
         engDesc: "বগুড়া বিসিকের হালকা প্রকৌশল কারখানাগুলো মানসম্মত সেচ পাম্প, ট্রাক্টর/পাওয়ার টিলার যন্ত্রাংশ ও কৃষি যন্ত্র তৈরি করে। কারখানাগুলো এই অ্যাপে পণ্যের দাম ও বিস্তারিত তথ্য দেবে, আর চট্টগ্রাম ও দূরবর্তী জেলার ক্রেতারা সরাসরি কারখানা থেকে কিনতে পারবেন।",
         lblEngBuyerDist: "ক্রেতার গন্তব্য (চট্টগ্রাম ও দূরবর্তী জেলা)",
         lblEngQty: "অর্ডারের পরিমাণ (ইউনিট)",
-        engAddHeading: "🏭 কারখানা পোর্টাল: পণ্যের দাম ও বিস্তারিত যুক্ত করুন (কারখানাকে অ্যাপ ব্যবহার করতে হবে)",
+        engAddHeading: "🏭 কারখানা পণ্য সাবমিশন ফর্ম (কারখানাকে অ্যাপ ব্যবহার করে পূর্ণাঙ্গ তথ্য দিতে হবে)",
         lblFacName: "কারখানার নাম (বগুড়া বিসিক)",
-        lblProdName: "পণ্যের নাম (সেচ পাম্প / ট্রাক্টর পার্টস)",
-        lblProdPrice: "কারখানার দর (টাকা)",
-        lblProdSpec: "বিস্তারিত বিবরণ, স্পেসিফিকেশন ও ওয়ারেন্টি",
-        btnAddEng: "+ অ্যাপে কারখানার পণ্য প্রকাশ করুন",
+        lblBscicPlot: "বিসিক জোন / প্লট / যোগাযোগ",
+        lblProdCat: "পণ্যের ধরন",
+        lblProdName: "পণ্যের নাম ও মডেল",
+        lblProdPrice: "কারখানার প্রতি ইউনিটের দর (টাকা)",
+        lblProdWarranty: "ওয়ারেন্টি ও ডিসপ্যাচ সময়",
+        lblProdSpec: "বিস্তারিত কারিগরি বিবরণ, উপাদান ও ব্যবহার নির্দেশিকা",
+        btnAddEng: "+ কারখানার পণ্য সাবমিট ও প্রকাশ করুন",
         footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026"
       }
     };
@@ -1074,11 +1221,21 @@
       document.getElementById("m-fee-lbl").textContent = t.mFee;
       document.getElementById("mkt-title").textContent = t.mktTitle;
       document.getElementById("mkt-desc").textContent = t.mktDesc;
+      document.getElementById("mkt-post-heading").textContent = t.mktPostHeading;
       document.getElementById("lbl-m-crop").textContent = t.lblMCrop;
       document.getElementById("lbl-m-qty").textContent = t.lblMQty;
       document.getElementById("lbl-m-price").textContent = t.lblMPrice;
       document.getElementById("lbl-m-mid").textContent = t.lblMMid;
       document.getElementById("btn-add-listing").textContent = t.btnAddListing;
+      document.getElementById("buyer-form-title").textContent = t.buyerFormTitle;
+      document.getElementById("lbl-buyer-name").textContent = t.lblBuyerName;
+      document.getElementById("lbl-buyer-phone").textContent = t.lblBuyerPhone;
+      document.getElementById("lbl-buyer-dest").textContent = t.lblBuyerDest;
+      document.getElementById("lbl-buyer-qty").textContent = t.lblBuyerQty;
+      document.getElementById("lbl-buyer-pay").textContent = t.lblBuyerPay;
+      document.getElementById("btn-confirm-buy").textContent = t.btnConfirmBuy;
+      document.getElementById("btn-cancel-buy").textContent = t.btnCancelBuy;
+      document.getElementById("orders-log-title").textContent = t.ordersLogTitle;
       document.getElementById("plan-title").textContent = t.planTitle;
       document.getElementById("plan-desc").textContent = t.planDesc;
       document.getElementById("lbl-dist").textContent = t.lblDist;
@@ -1105,13 +1262,16 @@
       document.getElementById("lbl-eng-qty").textContent = t.lblEngQty;
       document.getElementById("eng-add-heading").textContent = t.engAddHeading;
       document.getElementById("lbl-fac-name").textContent = t.lblFacName;
+      document.getElementById("lbl-bscic-plot").textContent = t.lblBscicPlot;
+      document.getElementById("lbl-prod-cat").textContent = t.lblProdCat;
       document.getElementById("lbl-prod-name").textContent = t.lblProdName;
       document.getElementById("lbl-prod-price").textContent = t.lblProdPrice;
+      document.getElementById("lbl-prod-warranty").textContent = t.lblProdWarranty;
       document.getElementById("lbl-prod-spec").textContent = t.lblProdSpec;
       document.getElementById("btn-add-eng").textContent = t.btnAddEng;
       document.getElementById("footer-txt").textContent = t.footer;
 
-      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode", "cmp-month", "eng-buyer-dist"].forEach(id => {
+      ["crop-name", "investor-count", "plan-dist", "plan-crop", "land-unit", "soil-type", "weather-mode", "cmp-month", "eng-buyer-dist", "buyer-pay", "prod-cat"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         Array.from(el.options).forEach(opt => {
@@ -1124,6 +1284,7 @@
       toggleThirdInvestor();
       calculateSettlement();
       renderListings();
+      renderBuyerOrders();
       renderPlanner();
       renderCropComparison();
       renderInputPrices();
@@ -1213,13 +1374,14 @@
         middlemanRate,
         seller: currentLang === "bn" ? "নিবন্ধিত কৃষক (Agri Master)" : "Verified Farmer (Agri Master)"
       });
+      selectedListingIndex = 0;
       renderListings();
     }
 
     function renderListings() {
       const grid = document.getElementById("listing-grid");
       grid.innerHTML = listings
-        .map(item => {
+        .map((item, idx) => {
           const totalVal = item.qty * item.directRate;
           const appFee = totalVal * 0.01;
           const extraGain = Math.max(0, (item.directRate - item.middlemanRate) * item.qty);
@@ -1229,17 +1391,130 @@
                 <span class="pill">ফড়িয়া ছাড়া +${formatBDT(extraGain)} বেশি আয়</span>
                 <h3>${title}</h3>
                 <p><strong>বিক্রেতা:</strong> ${item.seller}</p>
-                <p><strong>পরিমাণ:</strong> ${item.qty} কেজি | <strong>সরাসরি দর:</strong> ৳${item.directRate}/কেজি (ফড়িয়া: ৳${item.middlemanRate}/কেজি)</p>
+                <p><strong>মজুদ:</strong> ${item.qty} কেজি | <strong>সরাসরি দর:</strong> ৳${item.directRate}/কেজি (ফড়িয়া: ৳${item.middlemanRate}/কেজি)</p>
                 <p><strong>মোট মূল্য:</strong> ${formatBDT(totalVal)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(appFee)}</p>
+                <button class="btn-secondary" onclick="openBuyerForm(${idx})">🛒 Buy / কিনুন</button>
               </div>`
             : `<div class="listing-card">
                 <span class="pill">+${formatBDT(extraGain)} Saved vs Middleman</span>
                 <h3>${title}</h3>
                 <p><strong>Seller:</strong> ${item.seller}</p>
-                <p><strong>Quantity:</strong> ${item.qty} kg | <strong>Direct Rate:</strong> ৳${item.directRate}/kg (Faria: ৳${item.middlemanRate}/kg)</p>
-                <p><strong>Total Value:</strong> ${formatBDT(totalVal)} | <strong>App Fee (10/1000):</strong> ${formatBDT(appFee)}</p>
+                <p><strong>Available:</strong> ${item.qty} kg | <strong>Direct Rate:</strong> ৳${item.directRate}/kg (Faria: ৳${item.middlemanRate}/kg)</p>
+                <p><strong>Total Stock Value:</strong> ${formatBDT(totalVal)} | <strong>App Fee (10/1000):</strong> ${formatBDT(appFee)}</p>
+                <button class="btn-secondary" onclick="openBuyerForm(${idx})">🛒 Buy Crop</button>
               </div>`;
         })
+        .join("");
+    }
+
+    function openBuyerForm(idx) {
+      selectedListingIndex = idx;
+      const item = listings[idx];
+      if (!item) return;
+
+      const box = document.getElementById("buyer-order-box");
+      box.classList.add("active");
+
+      const qtyInput = document.getElementById("buyer-qty");
+      qtyInput.max = Math.max(1, item.qty);
+      if (parseFloat(qtyInput.value) > item.qty) {
+        qtyInput.value = Math.max(1, Math.min(200, item.qty));
+      }
+
+      updateBuyerOrderPreview();
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeBuyerForm() {
+      document.getElementById("buyer-order-box").classList.remove("active");
+    }
+
+    function updateBuyerOrderPreview() {
+      const item = listings[selectedListingIndex];
+      if (!item) return;
+
+      const title = currentLang === "bn" ? item.cropBn : item.cropEn;
+      const requestedQty = Math.max(0, parseFloat(document.getElementById("buyer-qty").value) || 0);
+      const buyQty = Math.min(requestedQty, item.qty);
+      const orderAmt = buyQty * item.directRate;
+      const appFee = orderAmt * 0.01;
+      const buyerTotal = orderAmt + appFee;
+
+      document.getElementById("buyer-selected-crop").textContent =
+        currentLang === "bn"
+          ? `নির্বাচিত ফসল: ${title} | বিক্রেতা: ${item.seller} | বর্তমান মজুদ: ${item.qty} কেজি | দর: ৳${item.directRate}/কেজি`
+          : `Selected Crop: ${title} | Seller: ${item.seller} | Stock: ${item.qty} kg | Rate: ৳${item.directRate}/kg`;
+
+      document.getElementById("buyer-order-preview").innerHTML =
+        currentLang === "bn"
+          ? `<div><div class="metric-label">কেনার পরিমাণ</div><div class="metric-val" style="font-size:1rem;">${buyQty} কেজি</div></div>
+             <div><div class="metric-label">ফসলের মূল্য</div><div class="metric-val">${formatBDT(orderAmt)}</div></div>
+             <div><div class="metric-label">অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)</div><div class="metric-val">${formatBDT(appFee)}</div></div>
+             <div><div class="metric-label">মোট পরিশোধযোগ্য</div><div class="metric-val">${formatBDT(buyerTotal)}</div></div>`
+          : `<div><div class="metric-label">Buy Quantity</div><div class="metric-val" style="font-size:1rem;">${buyQty} kg</div></div>
+             <div><div class="metric-label">Crop Amount</div><div class="metric-val">${formatBDT(orderAmt)}</div></div>
+             <div><div class="metric-label">App Fee (10 BDT / 1,000 BDT)</div><div class="metric-val">${formatBDT(appFee)}</div></div>
+             <div><div class="metric-label">Total Payable</div><div class="metric-val">${formatBDT(buyerTotal)}</div></div>`;
+    }
+
+    function confirmBuyerOrder() {
+      const item = listings[selectedListingIndex];
+      if (!item || item.qty <= 0) return;
+
+      const buyerName = document.getElementById("buyer-name").value.trim() || "Verified Buyer";
+      const buyerDest = document.getElementById("buyer-dest").value.trim() || "Chattogram";
+      const requestedQty = Math.max(1, parseFloat(document.getElementById("buyer-qty").value) || 1);
+      const buyQty = Math.min(requestedQty, item.qty);
+
+      const orderAmt = buyQty * item.directRate;
+      const appFee = orderAmt * 0.01;
+      const title = currentLang === "bn" ? item.cropBn : item.cropEn;
+
+      item.qty = Math.max(0, item.qty - buyQty);
+
+      buyerOrders.unshift({
+        buyerName,
+        buyerDest,
+        cropTitle: title,
+        seller: item.seller,
+        buyQty,
+        orderAmt,
+        appFee
+      });
+
+      renderListings();
+      renderBuyerOrders();
+      updateBuyerOrderPreview();
+    }
+
+    function renderBuyerOrders() {
+      const container = document.getElementById("buyer-orders-list");
+      if (buyerOrders.length === 0) {
+        container.innerHTML =
+          currentLang === "bn"
+            ? `<p class="note" style="margin-top:0;">এখনো কোনো অর্ডার সম্পন্ন হয়নি। ওপরের যেকোনো ফসলের কার্ডে <strong>Buy / কিনুন</strong> বাটনে ক্লিক করে কেনার ফর্ম ব্যবহার করুন।</p>`
+            : `<p class="note" style="margin-top:0;">No buyer purchases recorded yet. Click <strong>Buy Crop</strong> on any listing above to place a direct purchase.</p>`;
+        return;
+      }
+
+      container.innerHTML = buyerOrders
+        .map(o =>
+          currentLang === "bn"
+            ? `<div class="listing-card">
+                <span class="pill">সরাসরি ক্রয় সম্পন্ন</span>
+                <h3>${o.cropTitle} (${o.buyQty} কেজি)</h3>
+                <p><strong>ক্রেতা:</strong> ${o.buyerName} → ${o.buyerDest}</p>
+                <p><strong>বিক্রেতা:</strong> ${o.seller}</p>
+                <p><strong>ফসলের মূল্য:</strong> ${formatBDT(o.orderAmt)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(o.appFee)}</p>
+              </div>`
+            : `<div class="listing-card">
+                <span class="pill">Direct Purchase Recorded</span>
+                <h3>${o.cropTitle} (${o.buyQty} kg)</h3>
+                <p><strong>Buyer:</strong> ${o.buyerName} → ${o.buyerDest}</p>
+                <p><strong>Seller:</strong> ${o.seller}</p>
+                <p><strong>Crop Amount:</strong> ${formatBDT(o.orderAmt)} | <strong>App Fee (10/1000):</strong> ${formatBDT(o.appFee)}</p>
+              </div>`
+        )
         .join("");
     }
 
@@ -1544,16 +1819,28 @@
 
     function addEngProduct() {
       const fac = document.getElementById("fac-name").value.trim() || "Bogura BSCIC Light Engineering";
+      const plot = document.getElementById("bscic-plot").value.trim() || "BSCIC Industrial Estate, Bogura";
+      const catSelect = document.getElementById("prod-cat");
+      const catOpt = catSelect.options[catSelect.selectedIndex];
+      const catEn = catOpt && catOpt.dataset.en ? catOpt.dataset.en : catSelect.value;
+      const catBn = catOpt && catOpt.dataset.bn ? catOpt.dataset.bn : catSelect.value;
       const prod = document.getElementById("prod-name").value.trim() || "Agri Pump / Tiller Part";
       const price = Math.max(100, parseFloat(document.getElementById("prod-price").value) || 5000);
-      const spec = document.getElementById("prod-spec").value.trim() || "Factory-tested standard unit";
+      const warranty = document.getElementById("prod-warranty").value.trim() || "Factory-tested standard unit";
+      const spec = document.getElementById("prod-spec").value.trim() || "Full factory specifications provided on app.";
 
       engProducts.unshift({
         factoryEn: fac,
         factoryBn: fac,
+        plotEn: plot,
+        plotBn: plot,
+        catEn,
+        catBn,
         prodEn: prod,
         prodBn: prod,
         price,
+        warrantyEn: warranty,
+        warrantyBn: warranty,
         specEn: spec,
         specBn: spec
       });
@@ -1587,24 +1874,29 @@
           const grandTotal = subtotal + freightTotal + appFee;
 
           const facTitle = currentLang === "bn" ? item.factoryBn : item.factoryEn;
+          const plotTitle = currentLang === "bn" ? item.plotBn : item.plotEn;
+          const catTitle = currentLang === "bn" ? item.catBn : item.catEn;
           const prodTitle = currentLang === "bn" ? item.prodBn : item.prodEn;
+          const warrantyText = currentLang === "bn" ? item.warrantyBn : item.warrantyEn;
           const specText = currentLang === "bn" ? item.specBn : item.specEn;
 
           return currentLang === "bn"
             ? `<div class="listing-card">
-                <span class="pill">বগুড়া বিসিক কারখানা → ${destLabel}</span>
+                <span class="pill">${catTitle} | বগুড়া বিসিক → ${destLabel}</span>
                 <h3>${prodTitle}</h3>
-                <p><strong>কারখানা (অ্যাপ ব্যবহারকারী):</strong> ${facTitle}</p>
-                <p><strong>বিস্তারিত:</strong> ${specText}</p>
+                <p><strong>কারখানা:</strong> ${facTitle} (${plotTitle})</p>
+                <p><strong>ওয়ারেন্টি ও ডেলিভারি:</strong> ${warrantyText}</p>
+                <p><strong>বিস্তারিত বিবরণ:</strong> ${specText}</p>
                 <p><strong>কারখানার দর:</strong> ${formatBDT(unitPrice)} × ${qty} = ${formatBDT(subtotal)}</p>
-                <p><strong>আনুমানিক পরিবহন (${destLabel}):</strong> ${formatBDT(freightTotal)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(appFee)}</p>
+                <p><strong>পরিবহন (${destLabel}):</strong> ${formatBDT(freightTotal)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(appFee)}</p>
                 <p><strong>মোট আনুমানিক খরচ:</strong> <strong>${formatBDT(grandTotal)}</strong></p>
               </div>`
             : `<div class="listing-card">
-                <span class="pill">Bogura BSCIC → ${destLabel}</span>
+                <span class="pill">${catTitle} | Bogura BSCIC → ${destLabel}</span>
                 <h3>${prodTitle}</h3>
-                <p><strong>Industry (App-Registered):</strong> ${facTitle}</p>
-                <p><strong>Details & Specs:</strong> ${specText}</p>
+                <p><strong>Factory:</strong> ${facTitle} (${plotTitle})</p>
+                <p><strong>Warranty & Dispatch:</strong> ${warrantyText}</p>
+                <p><strong>Full Details:</strong> ${specText}</p>
                 <p><strong>Factory Price:</strong> ${formatBDT(unitPrice)} × ${qty} = ${formatBDT(subtotal)}</p>
                 <p><strong>Est. Freight (${destLabel}):</strong> ${formatBDT(freightTotal)} | <strong>App Fee (10/1000):</strong> ${formatBDT(appFee)}</p>
                 <p><strong>Est. Total Payable:</strong> <strong>${formatBDT(grandTotal)}</strong></p>
