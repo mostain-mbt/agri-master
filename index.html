@@ -529,14 +529,14 @@
     <section class="hero">
       <h1 id="hero-title">Shariah-Compliant Agri-Financing & Smart Farming Mockup</h1>
       <p id="hero-sub">
-        Static Round 1 frontend prototype for Aethermind 2026: interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), regional crop surplus & shortage views (Bogura & Munshiganj potato surplus vs. Sylhet potato deficit), direct crop & hotel whole-animal buying, 3–4 month hazard & care roadmaps, diagnostic UI preview, and Bogura BSCIC → Chattogram light engineering.
+        Static Round 1 frontend mockup for Aethermind 2026: interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), regional crop surplus & shortage views (Bogura & Munshiganj potato surplus vs. Sylhet potato deficit), direct crop & hotel whole-animal buying, 3–4 month hazard & care roadmaps, health checklist UI, and Bogura BSCIC → Chattogram catalog.
       </p>
       <div class="badge-row">
         <span class="badge" id="b1">0% Fixed Interest (Mudarabah)</span>
         <span class="badge" id="b2">Crops • Cow • Poultry • Fish</span>
         <span class="badge" id="b3">10 BDT Fee per 1,000 BDT</span>
         <span class="badge" id="b4">3–4 Month Hazard & Step Roadmap</span>
-        <span class="badge" id="b5">Bogura BSCIC → Chattogram Direct</span>
+        <span class="badge" id="b5">Bogura BSCIC → Chattogram Catalog</span>
       </div>
     </section>
 
@@ -1047,16 +1047,16 @@
       <div class="result-box" id="doctor-result"></div>
     </section>
 
-    <!-- 5. LIGHT ENGINEERING (BOGURA BSCIC -> CHATTOGRAM) -->
+    <!-- 5. LIGHT ENGINEERING (BOGURA BSCIC -> CHATTOGRAM CATALOG ONLY) -->
     <section class="card tab-panel" id="panel-eng">
-      <h2 id="eng-title">⚙️ Bogura BSCIC Light Engineering → Chattogram Direct Buyer Hub</h2>
+      <h2 id="eng-title">⚙️ Bogura BSCIC Light Engineering → Chattogram Catalog</h2>
       <p class="note" id="eng-desc" style="margin-top:0; margin-bottom:14px;">
-        Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.
+        Reference directory of Bogura BSCIC light engineering products (irrigation pumps, tractor/tiller parts, and agro machinery) with factory pricing, warranty, and technical details for Chattogram and distant districts—no order placement in this static mockup.
       </p>
 
       <div class="form-grid">
         <div>
-          <label id="lbl-eng-buyer-dist" for="eng-buyer-dist">Buyer Destination (Chattogram & Far Districts)</label>
+          <label id="lbl-eng-buyer-dist" for="eng-buyer-dist">Reference Destination (Chattogram & Far Districts)</label>
           <select id="eng-buyer-dist" onchange="renderEngCatalog()">
             <option value="ctg_city" data-en="Chattogram City / Hathazari" data-bn="চট্টগ্রাম শহর / হাটহাজারী">Chattogram City / Hathazari</option>
             <option value="sitakunda" data-en="Sitakunda / Mirsharai" data-bn="সীতাকুণ্ড / মীরসরাই">Sitakunda / Mirsharai</option>
@@ -1065,12 +1065,12 @@
           </select>
         </div>
         <div>
-          <label id="lbl-eng-qty" for="eng-order-qty">Order Quantity (Units)</label>
+          <label id="lbl-eng-qty" for="eng-order-qty">Reference Unit Count (For Price Estimate Only)</label>
           <input type="number" id="eng-order-qty" value="1" min="1" oninput="renderEngCatalog()" />
         </div>
       </div>
 
-      <h3 id="eng-add-heading">🏭 Industry Product Submission Form (Mockup)</h3>
+      <h3 id="eng-add-heading">🏭 Industry Product Listing Preview (Static Mockup)</h3>
       <div class="form-grid">
         <div>
           <label id="lbl-fac-name" for="fac-name">Factory Name (Bogura BSCIC)</label>
@@ -1097,17 +1097,17 @@
           <input type="number" id="prod-price" value="14500" min="100" />
         </div>
         <div>
-          <label id="lbl-prod-warranty" for="prod-warranty">Warranty & Dispatch Time</label>
-          <input type="text" id="prod-warranty" value="1-Year Service Warranty | Dispatch in 2 Days" />
+          <label id="lbl-prod-warranty" for="prod-warranty">Warranty & Dispatch Info</label>
+          <input type="text" id="prod-warranty" value="1-Year Service Warranty | 2-Day Dispatch Info" />
         </div>
       </div>
 
       <div style="margin-bottom:12px;">
         <label id="lbl-prod-spec" for="prod-spec">Full Technical Specifications, Material & Usage Details</label>
-        <textarea id="prod-spec">Cast-iron impeller, high discharge for agricultural plots, tested for long continuous runs; direct factory pricing for Chattogram buyers.</textarea>
+        <textarea id="prod-spec">Cast-iron impeller, high discharge for agricultural plots, tested for long continuous runs; reference factory pricing for Chattogram.</textarea>
       </div>
 
-      <button class="btn-primary" id="btn-add-eng" onclick="addEngProduct()">+ Add Mockup Factory Product</button>
+      <button class="btn-primary" id="btn-add-eng" onclick="addEngProduct()">+ Add Mockup Catalog Card</button>
 
       <div class="listing-grid" id="eng-catalog-grid"></div>
     </section>
@@ -1138,7 +1138,7 @@
         plotEn: "BSCIC Industrial Estate, Bogura", plotBn: "বিসিক শিল্প নগরী, বগুড়া",
         catEn: "Sech / Irrigation Pump", catBn: "সেচ পাম্প",
         prodEn: "Shallow & Low-Lift Sech (Irrigation) Pump Set", prodBn: "সেচ পাম্প সেট (লো-লিফট / শ্যালো)",
-        price: 16500, warrantyEn: "1-Year Workshop Service | Dispatch in 2 Days", warrantyBn: "১ বছরের ওয়ার্কশপ সেবা | ২ দিনে ডিসপ্যাচ",
+        price: 16500, warrantyEn: "1-Year Workshop Service | 2-Day Dispatch Info", warrantyBn: "১ বছরের ওয়ার্কশপ সেবা | ২ দিনে ডিসপ্যাচ তথ্য",
         specEn: "Heavy-duty cast body, high fuel efficiency, suitable for field & tubewell irrigation.", specBn: "মজবুত ঢালাই বডি, সাশ্রয়ী জ্বালানি ব্যবহার ও জমি/নলকূপ সেচে উপযোগী।"
       },
       {
@@ -1146,7 +1146,7 @@
         plotEn: "BSCIC Light Engineering Zone, Bogura", plotBn: "বিসিক হালকা প্রকৌশল জোন, বগুড়া",
         catEn: "Tractor / Power Tiller Part", catBn: "ট্রাক্টর / পাওয়ার টিলার পার্টস",
         prodEn: "Tractor & Power Tiller Gear/Shaft Assembly", prodBn: "ট্রাক্টর ও পাওয়ার টিলার গিয়ার ও শ্যাফট পার্টস",
-        price: 8200, warrantyEn: "Quality Check Certified | Dispatch in 2–3 Days", warrantyBn: "মান নিয়ন্ত্রণ সনদপ্রাপ্ত | ২–৩ দিনে ডিসপ্যাচ",
+        price: 8200, warrantyEn: "Quality Check Certified | 2–3 Day Dispatch Info", warrantyBn: "মান নিয়ন্ত্রণ সনদপ্রাপ্ত | ২–৩ দিনে ডিসপ্যাচ তথ্য",
         specEn: "Heat-treated alloy steel, precision CNC finish, tested for heavy tillage.", specBn: "হিট-ট্রিটেড অ্যালয় স্টিল, নিখুঁত ফিনিশিং ও ভারী চাষে টেকসই।"
       }
     ];
@@ -1160,9 +1160,9 @@
       en: {
         resetBtn: "↺ Reset Mockup",
         heroTitle: "Shariah-Compliant Agri-Financing & Smart Farming Mockup",
-        heroSub: "Static Round 1 frontend prototype for Aethermind 2026: interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), regional crop surplus & shortage views (Bogura & Munshiganj potato surplus vs. Sylhet potato deficit), direct crop & hotel whole-animal buying, 3–4 month hazard & care roadmaps, health checklist UI, and Bogura BSCIC → Chattogram light engineering.",
+        heroSub: "Static Round 1 frontend mockup for Aethermind 2026: interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), regional crop surplus & shortage views (Bogura & Munshiganj potato surplus vs. Sylhet potato deficit), direct crop & hotel whole-animal buying, 3–4 month hazard & care roadmaps, health checklist UI, and Bogura BSCIC → Chattogram catalog.",
         b1: "0% Fixed Interest (Mudarabah)", b2: "Crops • Cow • Poultry • Fish", b3: "10 BDT Fee per 1,000 BDT",
-        b4: "3–4 Month Hazard & Step Roadmap", b5: "Bogura BSCIC → Chattogram Direct",
+        b4: "3–4 Month Hazard & Step Roadmap", b5: "Bogura BSCIC → Chattogram Catalog",
         qHead: "📖 Al-Quran on Riba (Interest) & Halal Trade",
         q1Ref: "Surah Al-Baqarah (2:275)",
         q1Text: "\"Allah has permitted trade and has forbidden riba (interest).\" Fair commerce and shared profit protect farmers and livestock/fishery producers from one-sided debt burdens.",
@@ -1222,21 +1222,21 @@
         docTitle: "Crop & Animal Health Reference UI (Symptom & Care Checklist)",
         docDesc: "Static Round 1 reference UI showing common crop leaf symptoms and livestock/fish health conditions with standard field care guidance.",
         lblSymptom: "Select Crop or Animal Symptom / Condition", lblPhoto: "Upload Leaf or Animal Photo (UI Preview Only)",
-        engTitle: "⚙️ Bogura BSCIC Light Engineering → Chattogram Direct Buyer Hub",
-        engDesc: "Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.",
-        lblEngBuyerDist: "Buyer Destination (Chattogram & Far Districts)", lblEngQty: "Order Quantity (Units)",
-        engAddHeading: "🏭 Industry Product Submission Form (Mockup)", lblFacName: "Factory Name (Bogura BSCIC)",
+        engTitle: "⚙️ Bogura BSCIC Light Engineering → Chattogram Catalog",
+        engDesc: "Reference directory of Bogura BSCIC light engineering products (irrigation pumps, tractor/tiller parts, and agro machinery) with factory pricing, warranty, and technical details for Chattogram and distant districts—no order placement in this static mockup.",
+        lblEngBuyerDist: "Reference Destination (Chattogram & Far Districts)", lblEngQty: "Reference Unit Count (For Price Estimate Only)",
+        engAddHeading: "🏭 Industry Product Listing Preview (Static Mockup)", lblFacName: "Factory Name (Bogura BSCIC)",
         lblBscicPlot: "BSCIC Zone / Plot / Contact", lblProdCat: "Product Category", lblProdName: "Product Name & Model",
-        lblProdPrice: "Factory Price per Unit (BDT)", lblProdWarranty: "Warranty & Dispatch Time",
-        lblProdSpec: "Full Technical Specifications, Material & Usage Details", btnAddEng: "+ Add Mockup Factory Product",
+        lblProdPrice: "Factory Price per Unit (BDT)", lblProdWarranty: "Warranty & Dispatch Info",
+        lblProdSpec: "Full Technical Specifications, Material & Usage Details", btnAddEng: "+ Add Mockup Catalog Card",
         footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026 (Static Frontend Mockup)"
       },
       bn: {
         resetBtn: "↺ মকআপ রিসেট করুন",
         heroTitle: "সুদমুক্ত হালাল কৃষি অর্থায়ন ও স্মার্ট কৃষি মকআপ",
-        heroSub: "Aethermind 2026 রাউন্ড ১-এর জন্য স্ট্যাটিক ফ্রন্টএন্ড মকআপ: মুদারাবা মুনাফাভিত্তিক বিনিয়োগ (২–৩ জন বিনিয়োগকারী), অঞ্চলভিত্তিক ফসল উৎপাদন ও ঘাটতি তথ্য (বগুড়া ও মুন্সীগঞ্জে আলু উদ্বৃত্ত বনাম সিলেটে আলুর ঘাটতি), সরাসরি ফসল ও হোটেল/রেস্তোরাঁয় আস্ত প্রাণী ক্রয়, ৩–৪ মাসের রোডম্যাপ ও বগুড়া বিসিক → চট্টগ্রাম সরবরাহ।",
+        heroSub: "Aethermind 2026 রাউন্ড ১-এর জন্য স্ট্যাটিক ফ্রন্টএন্ড মকআপ: মুদারাবা মুনাফাভিত্তিক বিনিয়োগ (২–৩ জন বিনিয়োগকারী), অঞ্চলভিত্তিক ফসল উৎপাদন ও ঘাটতি তথ্য (বগুড়া ও মুন্সীগঞ্জে আলু উদ্বৃত্ত বনাম সিলেটে আলুর ঘাটতি), সরাসরি ফসল ও হোটেল/রেস্তোরাঁয় আস্ত প্রাণী ক্রয়, ৩–৪ মাসের রোডম্যাপ ও বগুড়া বিসিক → চট্টগ্রাম ক্যাটালগ।",
         b1: "০% স্থির সুদ (মুদারাবা)", b2: "ফসল • গরু • মুরগি • মাছ", b3: "প্রতি ১,০০০ টাকায় ১০ টাকা ফি",
-        b4: "৩–৪ মাসের ঝুঁকি ও ধাপ রোডম্যাপ", b5: "বগুড়া বিসিক → চট্টগ্রাম সরাসরি",
+        b4: "৩–৪ মাসের ঝুঁকি ও ধাপ রোডম্যাপ", b5: "বগুড়া বিসিক → চট্টগ্রাম ক্যাটালগ",
         qHead: "📖 আল-কুরআনে রিবা (সুদ) ও হালাল লেনদেন",
         q1Ref: "সূরা আল-বাকারাহ (২:২৭৫)",
         q1Text: "«আল্লাহ ব্যবসাকে হালাল করেছেন এবং রিবাকে (সুদকে) হারাম করেছেন।» ন্যায্য ব্যবসা ও মুনাফা বণ্টন কৃষক ও খামারিকে একতরফা ঋণের বোঝা থেকে রক্ষা করে।",
@@ -1296,13 +1296,13 @@
         docTitle: "ফসল ও পশু স্বাস্থ্য রেফারেন্স UI (লক্ষণ ও পরিচর্যা চেকলিস্ট)",
         docDesc: "রাউন্ড ১ স্ট্যাটিক রেফারেন্স UI যেখানে ফসলের পাতা এবং গরু/ছাগল/মুরগি/মাছের সাধারণ লক্ষণ ও করণীয় দেখানো হয়েছে।",
         lblSymptom: "ফসল বা পশু-মাছের লক্ষণ নির্বাচন করুন", lblPhoto: "পাতা বা পশুর ছবি আপলোড করুন (শুধু UI প্রিভিউ)",
-        engTitle: "⚙️ বগুড়া বিসিক হালকা প্রকৌশল → চট্টগ্রাম সরাসরি ক্রেতা হাব",
-        engDesc: "বগুড়া বিসিকের হালকা প্রকৌশল কারখানাগুলো মানসম্মত সেচ পাম্প, ট্রাক্টর/পাওয়ার টিলার যন্ত্রাংশ ও কৃষি যন্ত্র তৈরি করে। কারখানাগুলো পণ্যের দাম ও বিস্তারিত তথ্য দেয় এবং চট্টগ্রাম ও দূরবর্তী জেলার ক্রেতারা সরাসরি কিনতে পারেন।",
-        lblEngBuyerDist: "ক্রেতার গন্তব্য (চট্টগ্রাম ও দূরবর্তী জেলা)", lblEngQty: "অর্ডারের পরিমাণ (ইউনিট)",
-        engAddHeading: "🏭 কারখানা পণ্য সাবমিশন ফর্ম (মকআপ)", lblFacName: "কারখানার নাম (বগুড়া বিসিক)",
+        engTitle: "⚙️ বগুড়া বিসিক হালকা প্রকৌশল → চট্টগ্রাম ক্যাটালগ",
+        engDesc: "বগুড়া বিসিকের হালকা প্রকৌশল পণ্যের (সেচ পাম্প, ট্রাক্টর/পাওয়ার টিলার যন্ত্রাংশ ও কৃষি যন্ত্র) রেফারেন্স ডিরেক্টরি—কারখানার দাম, ওয়ারেন্টি ও বিবরণসহ চট্টগ্রাম ও দূরবর্তী জেলার জন্য (এই স্ট্যাটিক মকআপে কোনো অর্ডার নেওয়া হয় না)।",
+        lblEngBuyerDist: "রেফারেন্স গন্তব্য (চট্টগ্রাম ও দূরবর্তী জেলা)", lblEngQty: "রেফারেন্স ইউনিট সংখ্যা (শুধু আনুমানিক হিসাব)",
+        engAddHeading: "🏭 কারখানা পণ্য তালিকা প্রিভিউ (স্ট্যাটিক মকআপ)", lblFacName: "কারখানার নাম (বগুড়া বিসিক)",
         lblBscicPlot: "বিসিক জোন / প্লট / যোগাযোগ", lblProdCat: "পণ্যের ধরন", lblProdName: "পণ্যের নাম ও মডেল",
-        lblProdPrice: "কারখানার প্রতি ইউনিটের দর (টাকা)", lblProdWarranty: "ওয়ারেন্টি ও ডিসপ্যাচ সময়",
-        lblProdSpec: "বিস্তারিত কারিগরি বিবরণ, উপাদান ও ব্যবহার নির্দেশিকা", btnAddEng: "+ মকআপ কারখানার পণ্য যুক্ত করুন",
+        lblProdPrice: "কারখানার প্রতি ইউনিটের দর (টাকা)", lblProdWarranty: "ওয়ারেন্টি ও ডিসপ্যাচ তথ্য",
+        lblProdSpec: "বিস্তারিত কারিগরি বিবরণ, উপাদান ও ব্যবহার নির্দেশিকা", btnAddEng: "+ মকআপ ক্যাটালগ কার্ড যুক্ত করুন",
         footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026 (Static Frontend Mockup)"
       }
     };
@@ -1911,7 +1911,15 @@
       const price = Math.max(100, parseFloat(document.getElementById("prod-price").value) || 5000);
       const warranty = document.getElementById("prod-warranty").value.trim() || "Standard warranty";
       const spec = document.getElementById("prod-spec").value.trim() || "Factory details listed.";
-      engProducts.unshift({ factoryEn: fac, factoryBn: fac, plotEn: plot, plotBn: plot, catEn, catBn, prodEn: prod, prodBn: prod, price, warrantyEn: warranty, warrantyBn: warranty, specEn: spec, specBn: spec });
+      engProducts.unshift({
+        factoryEn: fac, factoryBn: fac,
+        plotEn: plot, plotBn: plot,
+        catEn, catBn,
+        prodEn: prod, prodBn: prod,
+        price,
+        warrantyEn: warranty, warrantyBn: warranty,
+        specEn: spec, specBn: spec
+      });
       renderEngCatalog();
     }
 
@@ -1928,8 +1936,8 @@
         const appFee = subtotal * 0.01;
         const grandTotal = subtotal + freightTotal + appFee;
         return currentLang === "bn"
-          ? `<div class="listing-card"><span class="pill">${item.catBn} | বগুড়া বিসিক → ${destLabel}</span><h3>${item.prodBn}</h3><p><strong>কারখানা:</strong> ${item.factoryBn} (${item.plotBn})</p><p><strong>ওয়ারেন্টি:</strong> ${item.warrantyBn}</p><p><strong>বিবরণ:</strong> ${item.specBn}</p><p><strong>মোট আনুমানিক খরচ:</strong> <strong>${formatBDT(grandTotal)}</strong> (পণ্য ${formatBDT(subtotal)} + ভাড়া ${formatBDT(freightTotal)} + ফি ${formatBDT(appFee)})</p></div>`
-          : `<div class="listing-card"><span class="pill">${item.catEn} | Bogura BSCIC → ${destLabel}</span><h3>${item.prodEn}</h3><p><strong>Factory:</strong> ${item.factoryEn} (${item.plotEn})</p><p><strong>Warranty:</strong> ${item.warrantyEn}</p><p><strong>Details:</strong> ${item.specEn}</p><p><strong>Est. Total:</strong> <strong>${formatBDT(grandTotal)}</strong> (Item ${formatBDT(subtotal)} + Freight ${formatBDT(freightTotal)} + Fee ${formatBDT(appFee)})</p></div>`;
+          ? `<div class="listing-card"><span class="pill">${item.catBn} | বগুড়া বিসিক → ${destLabel}</span><h3>${item.prodBn}</h3><p><strong>কারখানা:</strong> ${item.factoryBn} (${item.plotBn})</p><p><strong>ওয়ারেন্টি:</strong> ${item.warrantyBn}</p><p><strong>বিবরণ:</strong> ${item.specBn}</p><p><strong>আনুমানিক মোট (${qty} ইউনিট):</strong> <strong>${formatBDT(grandTotal)}</strong> (পণ্য ${formatBDT(subtotal)} + ভাড়া ${formatBDT(freightTotal)} + ফি ${formatBDT(appFee)})</p></div>`
+          : `<div class="listing-card"><span class="pill">${item.catEn} | Bogura BSCIC → ${destLabel}</span><h3>${item.prodEn}</h3><p><strong>Factory:</strong> ${item.factoryEn} (${item.plotEn})</p><p><strong>Warranty:</strong> ${item.warrantyEn}</p><p><strong>Details:</strong> ${item.specEn}</p><p><strong>Est. Total (${qty} units):</strong> <strong>${formatBDT(grandTotal)}</strong> (Item ${formatBDT(subtotal)} + Freight ${formatBDT(freightTotal)} + Fee ${formatBDT(appFee)})</p></div>`;
       }).join("");
     }
 
