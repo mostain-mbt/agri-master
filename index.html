@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agri Master — Shariah-Compliant Agri-Finance & Smart Farming</title>
+  <title>Agri Master — Shariah-Compliant Agri-Finance & Smart Farming Mockup</title>
   <style>
     :root {
       --bg: #f3f7f4;
@@ -108,7 +108,7 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 18px 80px;
+      padding: 24px 18px 60px;
     }
 
     .hero {
@@ -338,6 +338,15 @@
       box-shadow: 0 0 0 1px var(--primary);
     }
 
+    .region-intel-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
     .roadmap-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -439,6 +448,11 @@
       color: #166534;
     }
 
+    .pill-deficit {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
     .buyer-form-box {
       background: #f4fbf6;
       border: 1px solid var(--primary);
@@ -450,16 +464,6 @@
 
     .buyer-form-box.active {
       display: block;
-    }
-
-    .alert-banner {
-      background: #fff6ed;
-      border: 1px solid #f7d5b2;
-      color: #7c3807;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 12px;
-      font-size: 0.92rem;
     }
 
     .transfer-status {
@@ -499,135 +503,6 @@
       color: var(--muted);
     }
 
-    /* FLOATING CHATBOT WIDGET */
-    .chat-fab {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 90;
-      background: var(--primary-dark);
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      border-radius: 999px;
-      padding: 12px 18px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-    }
-
-    .chat-fab:hover {
-      background: var(--primary);
-    }
-
-    .chat-drawer {
-      position: fixed;
-      right: 20px;
-      bottom: 76px;
-      width: 360px;
-      max-width: calc(100vw - 32px);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-      z-index: 95;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .chat-drawer.open {
-      display: flex;
-    }
-
-    .chat-head {
-      background: var(--primary-dark);
-      color: #ffffff;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-    }
-
-    .chat-close {
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      font-size: 1.15rem;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .chat-messages {
-      padding: 12px;
-      height: 270px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: #f7fbf8;
-    }
-
-    .msg {
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      max-width: 88%;
-      line-height: 1.45;
-    }
-
-    .msg.bot {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      align-self: flex-start;
-      color: var(--ink);
-    }
-
-    .msg.user {
-      background: var(--primary);
-      color: #ffffff;
-      align-self: flex-end;
-    }
-
-    .chat-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 12px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-    }
-
-    .chip-btn {
-      background: var(--soft);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .chip-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .chat-input-row {
-      display: flex;
-      gap: 6px;
-      padding: 10px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-    }
-
-    .chat-input-row input {
-      padding: 8px 10px;
-      font-size: 0.88rem;
-    }
-
     footer {
       text-align: center;
       padding: 20px;
@@ -641,7 +516,7 @@
     <div class="nav-wrap">
       <div class="brand">🌾 Agri Master</div>
       <div class="nav-actions">
-        <button class="reset-btn" id="btn-reset-app" onclick="resetWebsite()">↺ Reset Website</button>
+        <button class="reset-btn" id="btn-reset-app" onclick="resetWebsite()">↺ Reset Mockup</button>
         <div class="lang-switch">
           <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
           <button class="lang-btn" id="btn-bn" onclick="setLang('bn')">বাংলা</button>
@@ -652,9 +527,9 @@
 
   <div class="container">
     <section class="hero">
-      <h1 id="hero-title">Shariah-Compliant Agri-Financing & Smart Farming Ecosystem</h1>
+      <h1 id="hero-title">Shariah-Compliant Agri-Financing & Smart Farming Mockup</h1>
       <p id="hero-sub">
-        Supporting crops, cow farming, poultry, and pond fish farming with interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), direct crop and hotel/restaurant whole-animal buying, 3–4 month harvest safety & step-by-step fertilizer/care roadmaps, AI crop & animal disease diagnostics, Bogura BSCIC light engineering direct sales to Chattogram, and a clear 10 BDT per 1,000 BDT fee.
+        Static Round 1 frontend prototype for Aethermind 2026: interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), regional crop surplus & shortage views (Bogura & Munshiganj potato surplus vs. Sylhet potato deficit), direct crop & hotel whole-animal buying, 3–4 month hazard & care roadmaps, diagnostic UI preview, and Bogura BSCIC → Chattogram light engineering.
       </p>
       <div class="badge-row">
         <span class="badge" id="b1">0% Fixed Interest (Mudarabah)</span>
@@ -685,11 +560,11 @@
       <section class="card">
         <h2 id="g-head">📋 Easy Instructions (How It Works)</h2>
         <ol class="guide-list">
-          <li id="s1"><strong>Both seller and buyer must use this website:</strong> Farmers, livestock/fish producers, hotels/restaurants, and crop buyers use Agri Master for transparent deals.</li>
+          <li id="s1"><strong>Both seller and buyer use this platform:</strong> Farmers, livestock/fish producers, hotels/restaurants, and crop buyers use Agri Master for transparent deals.</li>
           <li id="s2"><strong>2–3 co-investors can back one farmer:</strong> Pool funds for crops, cow farming, or fish farming and share net profit fairly.</li>
           <li id="s3"><strong>Only Investors & Farmers exchange pool forms:</strong> Registered Investors and Farmers enter Name, Address, and Voter ID (NID), and transfer forms strictly between Investors and Farmers.</li>
-          <li id="s4"><strong>3–4 Month Safety & Step-by-Step Roadmap:</strong> Check upcoming cyclone, cold wave, fog, rain, or heat risks and follow exact day-by-day fertilizer and animal care schedules.</li>
-          <li id="s5"><strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).</li>
+          <li id="s4"><strong>3–4 Month Safety, Regional Fit & Roadmap:</strong> Check seasonal cyclone, heat, rain, or cold risks, regional crop surplus/shortage, and step-by-step fertilizer/care schedules.</li>
+          <li id="s5"><strong>10 BDT per 1,000 BDT platform fee:</strong> For every 1,000 BDT transferred, the platform receives 10 BDT (1%).</li>
         </ol>
       </section>
     </div>
@@ -698,7 +573,7 @@
       <button class="tab-btn active" id="t-pool" onclick="openTab('pool')">🤝 Agri-Halal Pool</button>
       <button class="tab-btn" id="t-market" onclick="openTab('market')">🛒 Direct Marketplace</button>
       <button class="tab-btn" id="t-planner" onclick="openTab('planner')">🌦️ 3–4 Month Planner & Roadmap</button>
-      <button class="tab-btn" id="t-doctor" onclick="openTab('doctor')">🩺 AI Crop & Animal Doctor</button>
+      <button class="tab-btn" id="t-doctor" onclick="openTab('doctor')">🩺 Crop & Animal Health UI</button>
       <button class="tab-btn" id="t-eng" onclick="openTab('eng')">⚙️ Light Engineering (Bogura → Chattogram)</button>
     </div>
 
@@ -706,17 +581,28 @@
     <section class="card tab-panel active" id="panel-pool">
       <h2 id="pool-title">Agri-Halal Pool: Crops, Cow Farming & Fish Farming (2–3 Co-Investors)</h2>
       <p class="note" id="pool-desc" style="margin-top:0; margin-bottom:14px;">
-        Choose Crops, Cow Farming, or Fish Farming, set scale (Bigha/Pond or Cow Units), total spending, expected output & local market price, and 2–3 co-investors to calculate net profit and profit sharing.
+        Choose Crops, Cow Farming, or Fish Farming, check regional suitability/shortage, set scale, total spending, expected output & local market price, and 2–3 co-investors to calculate net profit and profit sharing.
       </p>
 
       <div class="form-grid">
         <div>
           <label id="lbl-crop" for="crop-name">Farming Activity (Crop / Cow / Fish)</label>
           <select id="crop-name" onchange="applyCropPreset()">
-            <option value="potato" data-en="Potato (Bogura)" data-bn="আলু (বগুড়া)">Potato (Bogura)</option>
+            <option value="potato" data-en="Potato (Rabi)" data-bn="আলু (রবি)">Potato (Rabi)</option>
             <option value="paddy" data-en="Paddy (Boro)" data-bn="ধান (বোরো)">Paddy (Boro)</option>
             <option value="cow_farming" data-en="Cow Farming (Fattening / Dairy)" data-bn="গরু পালন (মোটাতাজাকরণ / দুগ্ধ)">Cow Farming (Fattening / Dairy)</option>
             <option value="fish_farming" data-en="Fish Farming (Pond Aquaculture)" data-bn="মাছ চাষ (পুকুর / জলজ চাষ)">Fish Farming (Pond Aquaculture)</option>
+          </select>
+        </div>
+
+        <div>
+          <label id="lbl-pool-dist" for="pool-dist">Farmer District (Regional Fit Check)</label>
+          <select id="pool-dist" onchange="renderPoolRegionalInsight()">
+            <option value="bogura" data-en="Bogura (Surplus Potato & Veg)" data-bn="বগুড়া (আলু ও সবজি উদ্বৃত্ত অঞ্চল)">Bogura (Surplus Potato & Veg)</option>
+            <option value="munshiganj" data-en="Munshiganj (Surplus Potato)" data-bn="মুন্সীগঞ্জ (আলু উদ্বৃত্ত অঞ্চল)">Munshiganj (Surplus Potato)</option>
+            <option value="sylhet" data-en="Sylhet (Potato Deficit / Haor Paddy)" data-bn="সিলেট (আলুর ঘাটতি / হাওর ধান)">Sylhet (Potato Deficit / Haor Paddy)</option>
+            <option value="chattogram" data-en="Chattogram (High Demand / Potato Deficit)" data-bn="চট্টগ্রাম (উচ্চ চাহিদা / আলুর ঘাটতি)">Chattogram (High Demand / Potato Deficit)</option>
+            <option value="rajshahi" data-en="Rajshahi (Surplus Potato, Tomato & Paddy)" data-bn="রাজশাহী (আলু, টমেটো ও ধান উদ্বৃত্ত)">Rajshahi (Surplus Potato, Tomato & Paddy)</option>
           </select>
         </div>
 
@@ -753,6 +639,8 @@
           <input type="number" id="investor-share" value="30" min="0" max="80" oninput="calculateSettlement()" />
         </div>
       </div>
+
+      <div class="region-intel-box" id="pool-region-intel"></div>
 
       <h3 id="sub-inv-weights">Investor Capital Contribution (2–3 Co-Investors Pooling Farmer Spending)</h3>
       <div class="form-grid">
@@ -792,7 +680,7 @@
           <div class="metric-val" id="m-inv">৳24,750</div>
         </div>
         <div>
-          <div class="metric-label" id="m-fee-lbl">App Fee (10 BDT / 1,000 BDT)</div>
+          <div class="metric-label" id="m-fee-lbl">Platform Fee (10 BDT / 1,000 BDT)</div>
           <div class="metric-val" id="m-fee">৳1,980</div>
         </div>
       </div>
@@ -800,7 +688,6 @@
       <div class="investor-grid" id="investor-breakdown"></div>
       <p class="note" id="pool-note"></p>
 
-      <!-- INVESTOR & FARMER IDENTITY FORMS (NAME, ADDRESS, VOTER ID) -->
       <div class="grid-2" style="margin-top:18px; margin-bottom:10px;">
         <div class="compare-box" style="margin-top:0;">
           <h3 id="inv-form-title" style="margin-top:0;">💼 Investor Form (Name, Address & Voter ID)</h3>
@@ -841,7 +728,6 @@
         </div>
       </div>
 
-      <!-- RESTRICTED INVESTOR <-> FARMER FORM TRANSFER -->
       <div class="compare-box" style="margin-top:14px;">
         <h3 id="xfer-title" style="margin-top:0;">🔄 Investor ↔ Farmer Form Transfer (Strictly Between Investors & Farmers)</h3>
         <p class="note" id="xfer-desc" style="margin-top:0; margin-bottom:12px;">
@@ -890,14 +776,14 @@
     <section class="card tab-panel" id="panel-market">
       <h2 id="mkt-title">Direct Marketplace: Crops & Hotel/Restaurant Full Cow, Goat & Chicken</h2>
       <p class="note" id="mkt-desc" style="margin-top:0; margin-bottom:14px;">
-        Buy crops by kg or let any hotel or restaurant buy a full cow, goat, or chicken directly from farms on Agri Master with a 10 BDT per 1,000 BDT fee.
+        Buy crops by kg or let any hotel or restaurant buy a full cow, goat, or chicken directly from farms with a 10 BDT per 1,000 BDT platform fee.
       </p>
 
       <h3 id="mkt-post-heading" style="margin-top:4px;">🌾 Seller Portal: Post Crop for Direct Buyers</h3>
       <div class="form-grid">
         <div>
           <label id="lbl-m-crop" for="m-crop">Crop Name</label>
-          <input type="text" id="m-crop" value="Cardinal Potato (Bogura)" />
+          <input type="text" id="m-crop" value="Cardinal Potato (Bogura & Munshiganj → Sylhet/Ctg)" />
         </div>
         <div>
           <label id="lbl-m-qty" for="m-qty">Available Quantity (kg)</label>
@@ -917,21 +803,21 @@
       <div class="listing-grid" id="listing-grid"></div>
 
       <div class="buyer-form-box" id="buyer-order-box">
-        <h3 id="buyer-form-title" style="margin-top:0;">🛍️ Buyer Purchase Form (Direct from Farmer on Agri Master)</h3>
+        <h3 id="buyer-form-title" style="margin-top:0;">🛍️ Buyer Purchase Form (Direct from Farmer)</h3>
         <p class="note" id="buyer-selected-crop" style="margin-top:0; margin-bottom:12px; font-weight:700; color:var(--primary-dark);"></p>
 
         <div class="form-grid">
           <div>
             <label id="lbl-buyer-name" for="buyer-name">Buyer Name / Trading House</label>
-            <input type="text" id="buyer-name" value="Chattogram Agro Traders" />
+            <input type="text" id="buyer-name" value="Sylhet & Chattogram Agro Traders" />
           </div>
           <div>
-            <label id="lbl-buyer-phone" for="buyer-phone">Buyer Phone / App ID</label>
+            <label id="lbl-buyer-phone" for="buyer-phone">Buyer Phone / ID</label>
             <input type="text" id="buyer-phone" value="017XXXXXXXX" />
           </div>
           <div>
             <label id="lbl-buyer-dest" for="buyer-dest">Delivery District</label>
-            <input type="text" id="buyer-dest" value="Chattogram (Pahartali / Reazuddin Bazar)" />
+            <input type="text" id="buyer-dest" value="Sylhet / Chattogram" />
           </div>
           <div>
             <label id="lbl-buyer-qty" for="buyer-qty">Quantity to Buy (kg)</label>
@@ -954,7 +840,6 @@
         </div>
       </div>
 
-      <!-- HOTEL & RESTAURANT FULL ANIMAL PURCHASE (COW, GOAT, CHICKEN) -->
       <div class="compare-box" style="margin-top:18px;">
         <h3 id="hotel-buy-title" style="margin-top:0;">🍽️ Hotel & Restaurant Bulk Buy: Full Cow, Goat or Chicken from Farm</h3>
         <p class="note" id="hotel-buy-desc" style="margin-top:0; margin-bottom:12px;">
@@ -993,25 +878,27 @@
       </div>
 
       <div class="compare-box" style="margin-top:18px;">
-        <h3 id="orders-log-title" style="margin-top:0;">📦 Recorded Buyer & Hotel/Restaurant Purchases on Website</h3>
+        <h3 id="orders-log-title" style="margin-top:0;">📦 Recorded Buyer & Hotel/Restaurant Purchases (Mockup State)</h3>
         <div class="listing-grid" id="buyer-orders-list" style="margin-top:8px;"></div>
       </div>
     </section>
 
     <!-- 3. FARM & COW PLANNER + 3-4 MONTH SAFETY & STEP ROADMAP -->
     <section class="card tab-panel" id="panel-planner">
-      <h2 id="plan-title">Smart 3–4 Month Farm & Cow Planner, Weather Hazard Safety & Step-by-Step Roadmap</h2>
+      <h2 id="plan-title">Smart 3–4 Month Farm & Cow Planner, Seasonal Hazard Outlook & Step-by-Step Roadmap</h2>
       <p class="note" id="plan-desc" style="margin-top:0; margin-bottom:14px;">
-        Check if harvesting in the next 3–4 months is safe from cyclones, excess heat, excess rain, or cold waves, and follow a complete day-by-day roadmap for when to sow/stock, apply fertilizer, irrigate, and harvest crops or raise cows/fish.
+        Check 3–4 month seasonal cyclone, heat, rain, and cold risks, see where crops grow best vs. where shortages exist, and follow a step-by-step schedule for fertilizer, water, and animal/fish care.
       </p>
 
       <div class="form-grid">
         <div>
           <label id="lbl-dist" for="plan-dist">District</label>
           <select id="plan-dist" onchange="renderPlanner()">
-            <option value="bogura" data-en="Bogura" data-bn="বগুড়া">Bogura</option>
-            <option value="chattogram" data-en="Chattogram" data-bn="চট্টগ্রাম">Chattogram</option>
-            <option value="rajshahi" data-en="Rajshahi" data-bn="রাজশাহী">Rajshahi</option>
+            <option value="bogura" data-en="Bogura (Surplus Potato & Veg)" data-bn="বগুড়া (আলু ও সবজি উদ্বৃত্ত অঞ্চল)">Bogura (Surplus Potato & Veg)</option>
+            <option value="munshiganj" data-en="Munshiganj (Surplus Potato)" data-bn="মুন্সীগঞ্জ (আলু উদ্বৃত্ত অঞ্চল)">Munshiganj (Surplus Potato)</option>
+            <option value="sylhet" data-en="Sylhet (Potato Deficit / Haor Paddy)" data-bn="সিলেট (আলুর ঘাটতি / হাওর ধান)">Sylhet (Potato Deficit / Haor Paddy)</option>
+            <option value="chattogram" data-en="Chattogram (Coastal / Potato Deficit)" data-bn="চট্টগ্রাম (উপকূলীয় / আলুর ঘাটতি)">Chattogram (Coastal / Potato Deficit)</option>
+            <option value="rajshahi" data-en="Rajshahi (Surplus Potato, Tomato & Paddy)" data-bn="রাজশাহী (আলু, টমেটো ও ধান উদ্বৃত্ত)">Rajshahi (Surplus Potato, Tomato & Paddy)</option>
           </select>
         </div>
 
@@ -1060,18 +947,34 @@
         </div>
       </div>
 
+      <div class="region-intel-box" id="planner-region-intel"></div>
       <div class="result-box" id="planner-cards"></div>
       <div class="result-box" id="planner-finance-cards"></div>
 
-      <!-- 3-4 MONTH CLIMATE & HAZARD SAFETY OUTLOOK -->
+      <div class="compare-box" style="margin-top:16px;">
+        <h3 id="reg-table-title" style="margin-top:0;">🗺️ Regional Food Harvest Map: Where Crops Grow Best vs. Where Shortages Exist</h3>
+        <div class="price-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-reg-crop">Food / Crop</th>
+                <th id="th-reg-best">Best Producing Areas (Surplus)</th>
+                <th id="th-reg-short">Shortage / Low-Production Areas</th>
+                <th id="th-reg-why">Soil & Climate Reason</th>
+              </tr>
+            </thead>
+            <tbody id="regional-map-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="compare-box" style="margin-top:16px;">
         <h3 id="hazard-title" style="margin-top:0;">🛡️ Is the Next 2–4 Months Safe? (Cyclone, Excess Heat, Excess Rain & Cold Outlook)</h3>
         <div class="compare-grid" id="hazard-outlook-grid"></div>
       </div>
 
-      <!-- COMPLETE 3-4 MONTH STEP-BY-STEP PRODUCTION & FERTILIZER/CARE ROADMAP -->
       <div class="compare-box" style="margin-top:16px;">
-        <h3 id="roadmap-title" style="margin-top:0;">📅 Complete 3–4 Month Step-by-Step Roadmap (When to Apply Fertilizer, Water, Care & Harvest)</h3>
+        <h3 id="roadmap-title" style="margin-top:0;">📅 Complete 3–4 Month Crop Production Roadmap (Exact Days for Fertilizer, Water & Harvest)</h3>
         <div class="roadmap-grid" id="crop-roadmap-grid"></div>
 
         <h3 id="animal-roadmap-title" style="margin-top:18px;">🐄🐟 3–4 Month Cow & Fish Farming Care Roadmap (Feed, Vaccination & Water Schedule)</h3>
@@ -1113,11 +1016,11 @@
       </div>
     </section>
 
-    <!-- 4. AI CROP & ANIMAL DOCTOR -->
+    <!-- 4. CROP & ANIMAL HEALTH CHECKLIST UI -->
     <section class="card tab-panel" id="panel-doctor">
-      <h2 id="doc-title">AI Crop & Animal Doctor (Crop Leaf & Livestock/Fish Disease Diagnostic)</h2>
+      <h2 id="doc-title">Crop & Animal Health Reference UI (Symptom & Care Checklist)</h2>
       <p class="note" id="doc-desc" style="margin-top:0; margin-bottom:14px;">
-        Select a crop leaf symptom or an animal/fish health issue (cow, goat, chicken, or pond fish) to view probable disease, severity, and practical solutions.
+        Static Round 1 reference UI showing common crop leaf symptoms and livestock/fish health conditions with standard field care guidance.
       </p>
 
       <div class="form-grid">
@@ -1135,12 +1038,12 @@
           </select>
         </div>
         <div>
-          <label id="lbl-photo" for="doc-photo">Upload Leaf or Animal Photo (Optional)</label>
+          <label id="lbl-photo" for="doc-photo">Upload Leaf or Animal Photo (UI Preview Only)</label>
           <input type="file" id="doc-photo" accept="image/*" onchange="previewLeaf(event)" />
         </div>
       </div>
 
-      <img id="leaf-preview" class="preview-img" alt="Diagnostic preview" />
+      <img id="leaf-preview" class="preview-img" alt="Reference preview" />
       <div class="result-box" id="doctor-result"></div>
     </section>
 
@@ -1148,7 +1051,7 @@
     <section class="card tab-panel" id="panel-eng">
       <h2 id="eng-title">⚙️ Bogura BSCIC Light Engineering → Chattogram Direct Buyer Hub</h2>
       <p class="note" id="eng-desc" style="margin-top:0; margin-bottom:14px;">
-        Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories use this app to post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.
+        Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.
       </p>
 
       <div class="form-grid">
@@ -1167,7 +1070,7 @@
         </div>
       </div>
 
-      <h3 id="eng-add-heading">🏭 Industry Product Submission Form (Factory Must Use App & Give Full Details)</h3>
+      <h3 id="eng-add-heading">🏭 Industry Product Submission Form (Mockup)</h3>
       <div class="form-grid">
         <div>
           <label id="lbl-fac-name" for="fac-name">Factory Name (Bogura BSCIC)</label>
@@ -1204,30 +1107,14 @@
         <textarea id="prod-spec">Cast-iron impeller, high discharge for agricultural plots, tested for long continuous runs; direct factory pricing for Chattogram buyers.</textarea>
       </div>
 
-      <button class="btn-primary" id="btn-add-eng" onclick="addEngProduct()">+ Submit & Publish Factory Product</button>
+      <button class="btn-primary" id="btn-add-eng" onclick="addEngProduct()">+ Add Mockup Factory Product</button>
 
       <div class="listing-grid" id="eng-catalog-grid"></div>
     </section>
   </div>
 
-  <!-- FLOATING AI CHATBOT -->
-  <button class="chat-fab" id="chat-fab-btn" onclick="toggleChat()">💬 Agri Master AI</button>
-
-  <div class="chat-drawer" id="chat-drawer">
-    <div class="chat-head">
-      <span id="chat-head-title">🤖 Agri Master AI Assistant</span>
-      <button class="chat-close" onclick="toggleChat()">✕</button>
-    </div>
-    <div class="chat-messages" id="chat-messages"></div>
-    <div class="chat-chips" id="chat-chips"></div>
-    <div class="chat-input-row">
-      <input type="text" id="chat-input" placeholder="Ask about fertilizer days, cyclones, cows, Mudarabah..." onkeydown="if(event.key==='Enter') sendChat()" />
-      <button class="btn-primary" style="padding:8px 12px;" id="chat-send-btn" onclick="sendChat()">Send</button>
-    </div>
-  </div>
-
   <footer id="footer-txt">
-    Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026
+    Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026 (Static Frontend Mockup)
   </footer>
 
   <script>
@@ -1235,96 +1122,32 @@
     let selectedListingIndex = 0;
 
     const initialPoolForms = () => [
-      {
-        id: "INV-101",
-        role: "investor",
-        name: "Tanvir Ahmed",
-        address: "Panchlaish, Chattogram",
-        voterId: "1994567890123",
-        sharedWith: "Moynal Hossain (Farmer)"
-      },
-      {
-        id: "INV-102",
-        role: "investor",
-        name: "Nusrat Jahan",
-        address: "Agrabad, Chattogram",
-        voterId: "1996789012345",
-        sharedWith: "Not transferred yet"
-      },
-      {
-        id: "FRM-201",
-        role: "farmer",
-        name: "Moynal Hossain",
-        address: "Shibganj, Bogura",
-        voterId: "1988123456789",
-        sharedWith: "Tanvir Ahmed (Investor)"
-      }
+      { id: "INV-101", role: "investor", name: "Tanvir Ahmed", address: "Panchlaish, Chattogram", voterId: "1994567890123", sharedWith: "Moynal Hossain (Farmer)" },
+      { id: "INV-102", role: "investor", name: "Nusrat Jahan", address: "Agrabad, Chattogram", voterId: "1996789012345", sharedWith: "Not transferred yet" },
+      { id: "FRM-201", role: "farmer", name: "Moynal Hossain", address: "Shibganj, Bogura", voterId: "1988123456789", sharedWith: "Tanvir Ahmed (Investor)" }
     ];
 
     const initialListings = () => [
-      {
-        cropEn: "Cardinal Potato (Bogura)",
-        cropBn: "কার্ডিনাল আলু (বগুড়া)",
-        qty: 1000,
-        directRate: 40,
-        middlemanRate: 28,
-        seller: "Abdul Karim (Shibganj)"
-      },
-      {
-        cropEn: "BRRI dhan29 Paddy (Naogaon)",
-        cropBn: "ব্রি ধান২৯ (নওগাঁ)",
-        qty: 2000,
-        directRate: 36,
-        middlemanRate: 27,
-        seller: "Rafiqul Islam (Manda)"
-      }
+      { cropEn: "Cardinal Potato (Bogura & Munshiganj → Sylhet/Ctg)", cropBn: "কার্ডিনাল আলু (বগুড়া ও মুন্সীগঞ্জ → সিলেট/চট্টগ্রাম)", qty: 1000, directRate: 40, middlemanRate: 28, seller: "Abdul Karim (Shibganj, Bogura)" },
+      { cropEn: "BRRI dhan29 Paddy (Sylhet Haor / Naogaon)", cropBn: "ব্রি ধান২৯ (সিলেট হাওর / নওগাঁ)", qty: 2000, directRate: 36, middlemanRate: 27, seller: "Rafiqul Islam (Sunamganj / Sylhet)" }
     ];
 
     const initialEngProducts = () => [
       {
-        factoryEn: "Bogura BSCIC Agro Engineering Works",
-        factoryBn: "বগুড়া বিসিক এগ্রো ইঞ্জিনিয়ারিং ওয়ার্কস",
-        plotEn: "BSCIC Industrial Estate, Bogura",
-        plotBn: "বিসিক শিল্প নগরী, বগুড়া",
-        catEn: "Sech / Irrigation Pump",
-        catBn: "সেচ পাম্প",
-        prodEn: "Shallow & Low-Lift Sech (Irrigation) Pump Set",
-        prodBn: "সেচ পাম্প সেট (লো-লিফট / শ্যালো)",
-        price: 16500,
-        warrantyEn: "1-Year Workshop Service | Dispatch in 2 Days",
-        warrantyBn: "১ বছরের ওয়ার্কশপ সেবা | ২ দিনে ডিসপ্যাচ",
-        specEn: "Heavy-duty cast body, high fuel efficiency, suitable for field & tubewell irrigation.",
-        specBn: "মজবুত ঢালাই বডি, সাশ্রয়ী জ্বালানি ব্যবহার ও জমি/নলকূপ সেচে উপযোগী।"
+        factoryEn: "Bogura BSCIC Agro Engineering Works", factoryBn: "বগুড়া বিসিক এগ্রো ইঞ্জিনিয়ারিং ওয়ার্কস",
+        plotEn: "BSCIC Industrial Estate, Bogura", plotBn: "বিসিক শিল্প নগরী, বগুড়া",
+        catEn: "Sech / Irrigation Pump", catBn: "সেচ পাম্প",
+        prodEn: "Shallow & Low-Lift Sech (Irrigation) Pump Set", prodBn: "সেচ পাম্প সেট (লো-লিফট / শ্যালো)",
+        price: 16500, warrantyEn: "1-Year Workshop Service | Dispatch in 2 Days", warrantyBn: "১ বছরের ওয়ার্কশপ সেবা | ২ দিনে ডিসপ্যাচ",
+        specEn: "Heavy-duty cast body, high fuel efficiency, suitable for field & tubewell irrigation.", specBn: "মজবুত ঢালাই বডি, সাশ্রয়ী জ্বালানি ব্যবহার ও জমি/নলকূপ সেচে উপযোগী।"
       },
       {
-        factoryEn: "Karatoa Light Engineering, BSCIC Bogura",
-        factoryBn: "করতোয়া লাইট ইঞ্জিনিয়ারিং, বিসিক বগুড়া",
-        plotEn: "BSCIC Light Engineering Zone, Bogura",
-        plotBn: "বিসিক হালকা প্রকৌশল জোন, বগুড়া",
-        catEn: "Tractor / Power Tiller Part",
-        catBn: "ট্রাক্টর / পাওয়ার টিলার পার্টস",
-        prodEn: "Tractor & Power Tiller Gear/Shaft Assembly",
-        prodBn: "ট্রাক্টর ও পাওয়ার টিলার গিয়ার ও শ্যাফট পার্টস",
-        price: 8200,
-        warrantyEn: "Quality Check Certified | Dispatch in 2–3 Days",
-        warrantyBn: "মান নিয়ন্ত্রণ সনদপ্রাপ্ত | ২–৩ দিনে ডিসপ্যাচ",
-        specEn: "Heat-treated alloy steel, precision CNC finish, tested for heavy tillage.",
-        specBn: "হিট-ট্রিটেড অ্যালয় স্টিল, নিখুঁত ফিনিশিং ও ভারী চাষে টেকসই।"
-      },
-      {
-        factoryEn: "Pundra Precision Agro Parts, Bogura",
-        factoryBn: "পুণ্ড্র প্রিসিশন এগ্রো পার্টস, বগুড়া",
-        plotEn: "Bogura BSCIC Sector-B",
-        plotBn: "বগুড়া বিসিক সেক্টর-বি",
-        catEn: "Thresher / Agro Machinery",
-        catBn: "মাড়াই যন্ত্র / কৃষি যন্ত্র",
-        prodEn: "Thresher & Seed Drill Spare Kit",
-        prodBn: "মাড়াই যন্ত্র ও বীজ বপন যন্ত্রের যন্ত্রাংশ কিট",
-        price: 5400,
-        warrantyEn: "6-Month Replacement Support | Dispatch in 1–2 Days",
-        warrantyBn: "৬ মাসের রিপ্লেসমেন্ট সাপোর্ট | ১–২ দিনে ডিসপ্যাচ",
-        specEn: "Direct factory batch pricing, interchangeable standard fittings for easy maintenance.",
-        specBn: "সরাসরি কারখানার ব্যাচ দর ও সহজে রক্ষণাবেক্ষণের স্ট্যান্ডার্ড ফিটিংস।"
+        factoryEn: "Karatoa Light Engineering, BSCIC Bogura", factoryBn: "করতোয়া লাইট ইঞ্জিনিয়ারিং, বিসিক বগুড়া",
+        plotEn: "BSCIC Light Engineering Zone, Bogura", plotBn: "বিসিক হালকা প্রকৌশল জোন, বগুড়া",
+        catEn: "Tractor / Power Tiller Part", catBn: "ট্রাক্টর / পাওয়ার টিলার পার্টস",
+        prodEn: "Tractor & Power Tiller Gear/Shaft Assembly", prodBn: "ট্রাক্টর ও পাওয়ার টিলার গিয়ার ও শ্যাফট পার্টস",
+        price: 8200, warrantyEn: "Quality Check Certified | Dispatch in 2–3 Days", warrantyBn: "মান নিয়ন্ত্রণ সনদপ্রাপ্ত | ২–৩ দিনে ডিসপ্যাচ",
+        specEn: "Heat-treated alloy steel, precision CNC finish, tested for heavy tillage.", specBn: "হিট-ট্রিটেড অ্যালয় স্টিল, নিখুঁত ফিনিশিং ও ভারী চাষে টেকসই।"
       }
     ];
 
@@ -1335,264 +1158,152 @@
 
     const dict = {
       en: {
-        resetBtn: "↺ Reset Website",
-        heroTitle: "Shariah-Compliant Agri-Financing & Smart Farming Ecosystem",
-        heroSub: "Supporting crops, cow farming, poultry, and pond fish farming with interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), direct crop and hotel/restaurant whole-animal buying, 3–4 month harvest safety & step-by-step fertilizer/care roadmaps, AI crop & animal disease diagnostics, Bogura BSCIC light engineering direct sales to Chattogram, and a clear 10 BDT per 1,000 BDT fee.",
-        b1: "0% Fixed Interest (Mudarabah)",
-        b2: "Crops • Cow • Poultry • Fish",
-        b3: "10 BDT Fee per 1,000 BDT",
-        b4: "3–4 Month Hazard & Step Roadmap",
-        b5: "Bogura BSCIC → Chattogram Direct",
+        resetBtn: "↺ Reset Mockup",
+        heroTitle: "Shariah-Compliant Agri-Financing & Smart Farming Mockup",
+        heroSub: "Static Round 1 frontend prototype for Aethermind 2026: interest-free Mudarabah profit-sharing (2–3 co-investors per farmer), regional crop surplus & shortage views (Bogura & Munshiganj potato surplus vs. Sylhet potato deficit), direct crop & hotel whole-animal buying, 3–4 month hazard & care roadmaps, health checklist UI, and Bogura BSCIC → Chattogram light engineering.",
+        b1: "0% Fixed Interest (Mudarabah)", b2: "Crops • Cow • Poultry • Fish", b3: "10 BDT Fee per 1,000 BDT",
+        b4: "3–4 Month Hazard & Step Roadmap", b5: "Bogura BSCIC → Chattogram Direct",
         qHead: "📖 Al-Quran on Riba (Interest) & Halal Trade",
         q1Ref: "Surah Al-Baqarah (2:275)",
         q1Text: "\"Allah has permitted trade and has forbidden riba (interest).\" Fair commerce and shared profit protect farmers and livestock/fishery producers from one-sided debt burdens.",
         q2Ref: "Surah Al-Baqarah (2:278)",
         q2Text: "\"O you who have believed, fear Allah and give up what remains [due to you] of riba...\" Ethical financing avoids trapping producers in compounded debt.",
         gHead: "📋 Easy Instructions (How It Works)",
-        s1: "<strong>Both seller and buyer must use this website:</strong> Farmers, livestock/fish producers, hotels/restaurants, and crop buyers use Agri Master for transparent deals.",
+        s1: "<strong>Both seller and buyer use this platform:</strong> Farmers, livestock/fish producers, hotels/restaurants, and crop buyers use Agri Master for transparent deals.",
         s2: "<strong>2–3 co-investors can back one farmer:</strong> Pool funds for crops, cow farming, or fish farming and share net profit fairly.",
         s3: "<strong>Only Investors & Farmers exchange pool forms:</strong> Registered Investors and Farmers enter Name, Address, and Voter ID (NID), and transfer forms strictly between Investors and Farmers.",
-        s4: "<strong>3–4 Month Safety & Step-by-Step Roadmap:</strong> Check upcoming cyclone, cold wave, fog, rain, or heat risks and follow exact day-by-day fertilizer and animal care schedules.",
-        s5: "<strong>10 BDT per 1,000 BDT app fee:</strong> For every 1,000 BDT transferred, the app receives 10 BDT (1%).",
-        tPool: "🤝 Agri-Halal Pool",
-        tMkt: "🛒 Direct Marketplace",
-        tPlan: "🌦️ 3–4 Month Planner & Roadmap",
-        tDoc: "🩺 AI Crop & Animal Doctor",
-        tEng: "⚙️ Light Engineering (Bogura → Chattogram)",
+        s4: "<strong>3–4 Month Safety, Regional Fit & Roadmap:</strong> Check seasonal cyclone, heat, rain, or cold risks, regional crop surplus/shortage, and step-by-step fertilizer/care schedules.",
+        s5: "<strong>10 BDT per 1,000 BDT platform fee:</strong> For every 1,000 BDT transferred, the platform receives 10 BDT (1%).",
+        tPool: "🤝 Agri-Halal Pool", tMkt: "🛒 Direct Marketplace", tPlan: "🌦️ 3–4 Month Planner & Roadmap",
+        tDoc: "🩺 Crop & Animal Health UI", tEng: "⚙️ Light Engineering (Bogura → Chattogram)",
         poolTitle: "Agri-Halal Pool: Crops, Cow Farming & Fish Farming (2–3 Co-Investors)",
-        poolDesc: "Choose Crops, Cow Farming, or Fish Farming, set scale (Bigha/Pond or Cow Units), total spending, expected output & local market price, and 2–3 co-investors to calculate net profit and profit sharing.",
-        lblCrop: "Farming Activity (Crop / Cow / Fish)",
-        lblPoolBigha: "Scale (Bigha / Pond / Cow Units)",
-        lblInvCount: "Co-Investors on This Farmer",
-        lblCost: "Total Farming Spending (BDT)",
-        lblQty: "Expected Output (kg / Total Weight)",
-        lblRate: "Local Market Price (BDT/kg)",
-        lblShare: "Combined Investors' Profit Share (%)",
+        poolDesc: "Choose Crops, Cow Farming, or Fish Farming, check regional suitability/shortage, set scale, total spending, expected output & local market price, and 2–3 co-investors to calculate net profit and profit sharing.",
+        lblCrop: "Farming Activity (Crop / Cow / Fish)", lblPoolDist: "Farmer District (Regional Fit Check)",
+        lblPoolBigha: "Scale (Bigha / Pond / Cow Units)", lblInvCount: "Co-Investors on This Farmer",
+        lblCost: "Total Farming Spending (BDT)", lblQty: "Expected Output (kg / Total Weight)",
+        lblRate: "Local Market Price (BDT/kg)", lblShare: "Combined Investors' Profit Share (%)",
         subInvWeights: "Investor Capital Contribution (2–3 Co-Investors Pooling Farmer Spending)",
-        lblW1: "Investor 1 Spending / Capital (BDT)",
-        lblW2: "Investor 2 Spending / Capital (BDT)",
-        lblW3: "Investor 3 Spending / Capital (BDT)",
-        mLand: "Farmer Scale & Spending",
-        mSale: "Total Harvest / Output Sale",
-        mProfit: "Total Net Profit",
-        mFarmerP: "Farmer's Profit Share",
-        mInv: "Combined Investors' Profit",
-        mFee: "App Fee (10 BDT / 1,000 BDT)",
-        invFormTitle: "💼 Investor Form (Name, Address & Voter ID)",
-        lblInvName: "Investor Full Name",
-        lblInvNid: "Voter ID (NID Number)",
-        lblInvAddr: "Address",
-        btnSaveInv: "+ Submit Investor Form",
-        frmFormTitle: "🌾 Farmer Form (Name, Address & Voter ID)",
-        lblFrmName: "Farmer Full Name",
-        lblFrmNid: "Voter ID (NID Number)",
-        lblFrmAddr: "Address",
-        btnSaveFrm: "+ Submit Farmer Form",
+        lblW1: "Investor 1 Spending / Capital (BDT)", lblW2: "Investor 2 Spending / Capital (BDT)", lblW3: "Investor 3 Spending / Capital (BDT)",
+        mLand: "Farmer Scale & Spending", mSale: "Total Harvest / Output Sale", mProfit: "Total Net Profit",
+        mFarmerP: "Farmer's Profit Share", mInv: "Combined Investors' Profit", mFee: "Platform Fee (10 BDT / 1,000 BDT)",
+        invFormTitle: "💼 Investor Form (Name, Address & Voter ID)", lblInvName: "Investor Full Name",
+        lblInvNid: "Voter ID (NID Number)", lblInvAddr: "Address", btnSaveInv: "+ Submit Investor Form",
+        frmFormTitle: "🌾 Farmer Form (Name, Address & Voter ID)", lblFrmName: "Farmer Full Name",
+        lblFrmNid: "Voter ID (NID Number)", lblFrmAddr: "Address", btnSaveFrm: "+ Submit Farmer Form",
         xferTitle: "🔄 Investor ↔ Farmer Form Transfer (Strictly Between Investors & Farmers)",
         xferDesc: "Only registered Investors and Farmers can transfer pool forms between each other (Investor → Farmer or Farmer → Investor). Other roles cannot transfer forms.",
-        lblXferSenderRole: "Sender Role",
-        lblXferForm: "Select Form to Transfer",
-        lblXferTargetRole: "Recipient Role",
-        lblXferTarget: "Recipient (Investor / Farmer)",
-        btnXferForm: "⇄ Transfer Form",
-        submittedFormsHeading: "📄 Submitted Investor & Farmer Forms",
+        lblXferSenderRole: "Sender Role", lblXferForm: "Select Form to Transfer", lblXferTargetRole: "Recipient Role",
+        lblXferTarget: "Recipient (Investor / Farmer)", btnXferForm: "⇄ Transfer Form", submittedFormsHeading: "📄 Submitted Investor & Farmer Forms",
         mktTitle: "Direct Marketplace: Crops & Hotel/Restaurant Full Cow, Goat & Chicken",
-        mktDesc: "Buy crops by kg or let any hotel or restaurant buy a full cow, goat, or chicken directly from farms on Agri Master with a 10 BDT per 1,000 BDT fee.",
-        mktPostHeading: "🌾 Seller Portal: Post Crop for Direct Buyers",
-        lblMCrop: "Crop Name",
-        lblMQty: "Available Quantity (kg)",
-        lblMPrice: "Direct Local Rate (BDT/kg)",
-        lblMMid: "Middleman (Faria) Offer (BDT/kg)",
-        btnAddListing: "+ Post Crop for Direct Buyers",
-        buyerFormTitle: "🛍️ Buyer Purchase Form (Direct from Farmer on Agri Master)",
-        lblBuyerName: "Buyer Name / Trading House",
-        lblBuyerPhone: "Buyer Phone / App ID",
-        lblBuyerDest: "Delivery District",
-        lblBuyerQty: "Quantity to Buy (kg)",
-        lblBuyerPay: "Settlement Method",
-        btnConfirmBuy: "✓ Confirm Direct Purchase",
-        btnCancelBuy: "Cancel",
+        mktDesc: "Buy crops by kg or let any hotel or restaurant buy a full cow, goat, or chicken directly from farms with a 10 BDT per 1,000 BDT platform fee.",
+        mktPostHeading: "🌾 Seller Portal: Post Crop for Direct Buyers", lblMCrop: "Crop Name", lblMQty: "Available Quantity (kg)",
+        lblMPrice: "Direct Local Rate (BDT/kg)", lblMMid: "Middleman (Faria) Offer (BDT/kg)", btnAddListing: "+ Post Crop for Direct Buyers",
+        buyerFormTitle: "🛍️ Buyer Purchase Form (Direct from Farmer)", lblBuyerName: "Buyer Name / Trading House",
+        lblBuyerPhone: "Buyer Phone / ID", lblBuyerDest: "Delivery District", lblBuyerQty: "Quantity to Buy (kg)",
+        lblBuyerPay: "Settlement Method", btnConfirmBuy: "✓ Confirm Direct Purchase", btnCancelBuy: "Cancel",
         hotelBuyTitle: "🍽️ Hotel & Restaurant Bulk Buy: Full Cow, Goat or Chicken from Farm",
         hotelBuyDesc: "Any hotel or restaurant can order whole farm animals (full cow, full goat, or full chicken) directly from the farm.",
-        lblHotelName: "Hotel / Restaurant Name",
-        lblAnimalType: "Whole Animal Option",
-        lblAnimalCount: "Number of Full Animals",
-        lblAnimalRate: "Price per Full Animal (BDT)",
-        lblHotelLoc: "Hotel / Restaurant Location",
-        btnHotelOrder: "+ Place Hotel / Restaurant Full-Animal Order",
-        ordersLogTitle: "📦 Recorded Buyer & Hotel/Restaurant Purchases on Website",
-        planTitle: "Smart 3–4 Month Farm & Cow Planner, Weather Hazard Safety & Step-by-Step Roadmap",
-        planDesc: "Check if harvesting in the next 3–4 months is safe from cyclones, excess heat, excess rain, or cold waves, and follow a complete day-by-day roadmap for when to sow/stock, apply fertilizer, irrigate, and harvest crops or raise cows/fish.",
-        lblDist: "District",
-        lblPCrop: "Crop / Farming Activity",
-        lblHarvestHorizon: "Target Harvest / Cycle Window",
-        lblLandAmt: "Land Amount",
-        lblLandUnit: "Land Unit",
-        lblCowCount: "How Many Cows Do You Want to Farm?",
-        lblSoilType: "Soil Type (Kemon Jomi)",
+        lblHotelName: "Hotel / Restaurant Name", lblAnimalType: "Whole Animal Option", lblAnimalCount: "Number of Full Animals",
+        lblAnimalRate: "Price per Full Animal (BDT)", lblHotelLoc: "Hotel / Restaurant Location",
+        btnHotelOrder: "+ Place Hotel / Restaurant Full-Animal Order", ordersLogTitle: "📦 Recorded Buyer & Hotel/Restaurant Purchases (Mockup State)",
+        planTitle: "Smart 3–4 Month Farm & Cow Planner, Seasonal Hazard Outlook & Step-by-Step Roadmap",
+        planDesc: "Check 3–4 month seasonal cyclone, heat, rain, and cold risks, see where crops grow best vs. where shortages exist, and follow a step-by-step schedule for fertilizer, water, and animal/fish care.",
+        lblDist: "District", lblPCrop: "Crop / Farming Activity", lblHarvestHorizon: "Target Harvest / Cycle Window",
+        lblLandAmt: "Land Amount", lblLandUnit: "Land Unit", lblCowCount: "How Many Cows Do You Want to Farm?", lblSoilType: "Soil Type (Kemon Jomi)",
+        regTableTitle: "🗺️ Regional Food Harvest Map: Where Crops Grow Best vs. Where Shortages Exist",
+        thRegCrop: "Food / Crop", thRegBest: "Best Producing Areas (Surplus)", thRegShort: "Shortage / Low-Production Areas", thRegWhy: "Soil & Climate Reason",
         hazardTitle: "🛡️ Is the Next 2–4 Months Safe? (Cyclone, Excess Heat, Excess Rain & Cold Outlook)",
         roadmapTitle: "📅 Complete 3–4 Month Crop Production Roadmap (Exact Days for Fertilizer, Water & Harvest)",
         animalRoadmapTitle: "🐄🐟 3–4 Month Cow & Fish Farming Care Roadmap (Feed, Vaccination & Water Schedule)",
-        cmpTitle: "⚖️ December / January Decision: Potato vs. Boro Rice Comparison",
-        lblCmpMonth: "Select Planting / Decision Window",
+        cmpTitle: "⚖️ December / January Decision: Potato vs. Boro Rice Comparison", lblCmpMonth: "Select Planting / Decision Window",
         priceTitle: "🧪 Fertilizer & Insecticide Price Reference (সার ও কীটনাশকের দর)",
         priceNote: "Indicative benchmark prices in Bangladesh (reference rates for major fertilizers and typical retail ranges for crop protection inputs; actual local shop prices may vary slightly by brand and area).",
-        thItem: "Input Item (সার / কীটনাশক)",
-        thUnit: "Unit",
-        thPrice: "Approx. Price (BDT)",
-        thUse: "Main Role",
-        docTitle: "AI Crop & Animal Doctor (Crop Leaf & Livestock/Fish Disease Diagnostic)",
-        docDesc: "Select a crop leaf symptom or an animal/fish health issue (cow, goat, chicken, or pond fish) to view probable disease, severity, and practical solutions.",
-        lblSymptom: "Select Crop or Animal Symptom / Condition",
-        lblPhoto: "Upload Leaf or Animal Photo (Optional)",
+        thItem: "Input Item (সার / কীটনাশক)", thUnit: "Unit", thPrice: "Approx. Price (BDT)", thUse: "Main Role",
+        docTitle: "Crop & Animal Health Reference UI (Symptom & Care Checklist)",
+        docDesc: "Static Round 1 reference UI showing common crop leaf symptoms and livestock/fish health conditions with standard field care guidance.",
+        lblSymptom: "Select Crop or Animal Symptom / Condition", lblPhoto: "Upload Leaf or Animal Photo (UI Preview Only)",
         engTitle: "⚙️ Bogura BSCIC Light Engineering → Chattogram Direct Buyer Hub",
-        engDesc: "Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories use this app to post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.",
-        lblEngBuyerDist: "Buyer Destination (Chattogram & Far Districts)",
-        lblEngQty: "Order Quantity (Units)",
-        engAddHeading: "🏭 Industry Product Submission Form (Factory Must Use App & Give Full Details)",
-        lblFacName: "Factory Name (Bogura BSCIC)",
-        lblBscicPlot: "BSCIC Zone / Plot / Contact",
-        lblProdCat: "Product Category",
-        lblProdName: "Product Name & Model",
-        lblProdPrice: "Factory Price per Unit (BDT)",
-        lblProdWarranty: "Warranty & Dispatch Time",
-        lblProdSpec: "Full Technical Specifications, Material & Usage Details",
-        btnAddEng: "+ Submit & Publish Factory Product",
-        chatFab: "💬 Agri Master AI",
-        chatHead: "🤖 Agri Master AI Assistant",
-        chatPlaceholder: "Ask about fertilizer days, cyclones, cows, Mudarabah...",
-        chatSend: "Send",
-        footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026"
+        engDesc: "Bogura BSCIC light engineering industries produce reliable irrigation pumps, tractor/tiller parts, and agri-machinery. Factories post product prices and technical details so buyers across Chattogram and distant districts can order directly from the manufacturer.",
+        lblEngBuyerDist: "Buyer Destination (Chattogram & Far Districts)", lblEngQty: "Order Quantity (Units)",
+        engAddHeading: "🏭 Industry Product Submission Form (Mockup)", lblFacName: "Factory Name (Bogura BSCIC)",
+        lblBscicPlot: "BSCIC Zone / Plot / Contact", lblProdCat: "Product Category", lblProdName: "Product Name & Model",
+        lblProdPrice: "Factory Price per Unit (BDT)", lblProdWarranty: "Warranty & Dispatch Time",
+        lblProdSpec: "Full Technical Specifications, Material & Usage Details", btnAddEng: "+ Add Mockup Factory Product",
+        footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026 (Static Frontend Mockup)"
       },
       bn: {
-        resetBtn: "↺ ওয়েবসাইট রিসেট করুন",
-        heroTitle: "সুদমুক্ত হালাল কৃষি অর্থায়ন ও স্মার্ট কৃষি ব্যবস্থা",
-        heroSub: "ফসল, গরু পালন, হাঁস-মুরগি ও মাছ চাষে মুদারাবা মুনাফাভিত্তিক বিনিয়োগ (একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী), সরাসরি ফসল ও হোটেল/রেস্তোরাঁর জন্য সম্পূর্ণ গরু/ছাগল/মুরগি কেনা, আগামী ৩–৪ মাসের আবহাওয়া নিরাপত্তা ও ধাপে ধাপে সার/পরিচর্যা রোডম্যাপ, AI ফসল ও পশু-মাছ রোগ নির্ণয়, বগুড়া বিসিক → চট্টগ্রাম সরাসরি সরবরাহ এবং প্রতি ১,০০০ টাকায় ১০ টাকা ফি সুবিধা।",
-        b1: "০% স্থির সুদ (মুদারাবা)",
-        b2: "ফসল • গরু • মুরগি • মাছ",
-        b3: "প্রতি ১,০০০ টাকায় ১০ টাকা ফি",
-        b4: "৩–৪ মাসের ঝুঁকি ও ধাপ রোডম্যাপ",
-        b5: "বগুড়া বিসিক → চট্টগ্রাম সরাসরি",
+        resetBtn: "↺ মকআপ রিসেট করুন",
+        heroTitle: "সুদমুক্ত হালাল কৃষি অর্থায়ন ও স্মার্ট কৃষি মকআপ",
+        heroSub: "Aethermind 2026 রাউন্ড ১-এর জন্য স্ট্যাটিক ফ্রন্টএন্ড মকআপ: মুদারাবা মুনাফাভিত্তিক বিনিয়োগ (২–৩ জন বিনিয়োগকারী), অঞ্চলভিত্তিক ফসল উৎপাদন ও ঘাটতি তথ্য (বগুড়া ও মুন্সীগঞ্জে আলু উদ্বৃত্ত বনাম সিলেটে আলুর ঘাটতি), সরাসরি ফসল ও হোটেল/রেস্তোরাঁয় আস্ত প্রাণী ক্রয়, ৩–৪ মাসের রোডম্যাপ ও বগুড়া বিসিক → চট্টগ্রাম সরবরাহ।",
+        b1: "০% স্থির সুদ (মুদারাবা)", b2: "ফসল • গরু • মুরগি • মাছ", b3: "প্রতি ১,০০০ টাকায় ১০ টাকা ফি",
+        b4: "৩–৪ মাসের ঝুঁকি ও ধাপ রোডম্যাপ", b5: "বগুড়া বিসিক → চট্টগ্রাম সরাসরি",
         qHead: "📖 আল-কুরআনে রিবা (সুদ) ও হালাল লেনদেন",
         q1Ref: "সূরা আল-বাকারাহ (২:২৭৫)",
         q1Text: "«আল্লাহ ব্যবসাকে হালাল করেছেন এবং রিবাকে (সুদকে) হারাম করেছেন।» ন্যায্য ব্যবসা ও মুনাফা বণ্টন কৃষক ও খামারিকে একতরফা ঋণের বোঝা থেকে রক্ষা করে।",
         q2Ref: "সূরা আল-বাকারাহ (২:২৭৮)",
         q2Text: "«হে ঈমানদারগণ! তোমরা আল্লাহকে ভয় করো এবং রিবার (সুদের) যা অবশিষ্ট আছে তা ছেড়ে দাও...» হালাল লেনদেন খামারিকে চড়া সুদের ফাঁদে ফেলা থেকে বাঁচায়।",
         gHead: "📋 সহজ নির্দেশিকা (কীভাবে কাজ করবে)",
-        s1: "<strong>বিক্রেতা ও ক্রেতা উভয়কেই ওয়েবসাইট ব্যবহার করতে হবে:</strong> কৃষক, খামারি, হোটেল/রেস্তোরাঁ এবং ক্রেতা—সবাইকে এই Agri Master ওয়েবসাইট ব্যবহার করতে হবে।",
+        s1: "<strong>বিক্রেতা ও ক্রেতা উভয়কেই এই প্ল্যাটফর্ম ব্যবহার করতে হবে:</strong> কৃষক, খামারি, হোটেল/রেস্তোরাঁ এবং ক্রেতা—সবাইকে Agri Master ব্যবহার করতে হবে।",
         s2: "<strong>একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী:</strong> ফসল, গরু পালন বা মাছ চাষে ২–৩ জন বিনিয়োগকারী মিলে পুঁজি দিতে পারবেন এবং লাভ হলে অনুপাত অনুযায়ী মুনাফা পাবেন।",
         s3: "<strong>শুধু Investor ও Farmer-রাই নিজেদের মধ্যে ফর্ম ট্রান্সফার করবে:</strong> বিনিয়োগকারী ও কৃষক নাম, ঠিকানা ও ভোটার আইডি দিয়ে ফর্ম পূরণ করবেন এবং শুধু Investor ও Farmer-রাই নিজেদের মধ্যে ফর্ম আদান-প্রদান করতে পারবেন।",
-        s4: "<strong>আগামী ৩–৪ মাসের আবহাওয়া নিরাপত্তা ও রোডম্যাপ:</strong> ঘূর্ণিঝড়, শৈত্যপ্রবাহ, কুয়াশা, অতিবৃষ্টি বা তাপদাহের ঝুঁকি জানুন এবং কত দিন পর কোন সার ও যত্ন দিতে হবে তা দেখুন।",
-        s5: "<strong>প্রতি ১,০০০ টাকায় ১০ টাকা অ্যাপ ফি:</strong> প্রতি ১,০০০ টাকা লেনদেনে অ্যাপ ১০ টাকা ফি পাবে (১%)।",
-        tPool: "🤝 Agri-Halal Pool",
-        tMkt: "🛒 সরাসরি বাজার",
-        tPlan: "🌦️ ৩–৪ মাসের প্ল্যানার ও রোডম্যাপ",
-        tDoc: "🩺 AI ফসল ও পশু ডাক্তার",
-        tEng: "⚙️ হালকা প্রকৌশল (বগুড়া → চট্টগ্রাম)",
+        s4: "<strong>আগামী ৩–৪ মাসের ঝুঁকি, অঞ্চলভিত্তিক ঘাটতি ও রোডম্যাপ:</strong> ঘূর্ণিঝড়, গরম, বৃষ্টি বা শীতের ঝুঁকি, কোন এলাকায় ফসল ভালো হয় বনাম ঘাটতি এবং সার ও যত্নের ধাপ দেখুন।",
+        s5: "<strong>প্রতি ১,০০০ টাকায় ১০ টাকা প্ল্যাটফর্ম ফি:</strong> প্রতি ১,০০০ টাকা লেনদেনে ১০ টাকা ফি (১%)।",
+        tPool: "🤝 Agri-Halal Pool", tMkt: "🛒 সরাসরি বাজার", tPlan: "🌦️ ৩–৪ মাসের প্ল্যানার ও রোডম্যাপ",
+        tDoc: "🩺 ফসল ও পশু স্বাস্থ্য UI", tEng: "⚙️ হালকা প্রকৌশল (বগুড়া → চট্টগ্রাম)",
         poolTitle: "Agri-Halal Pool: ফসল, গরু পালন ও মাছ চাষ (২–৩ জন বিনিয়োগকারী)",
-        poolDesc: "ফসল, গরু পালন বা মাছ চাষ নির্বাচন করে পরিমাণ (বিঘা/পুকুর/গরুর ইউনিট), মোট খরচ, সম্ভাব্য উৎপাদন ও বাজারদর এবং ২–৩ জন বিনিয়োগকারীর পুঁজি দিয়ে নিট লাভ ও মুনাফার হিসাব দেখুন।",
-        lblCrop: "খামারের ধরন (ফসল / গরু / মাছ)",
-        lblPoolBigha: "পরিমাণ (বিঘা / পুকুর / গরুর ইউনিট)",
-        lblInvCount: "একজন কৃষকের ওপর বিনিয়োগকারী",
-        lblCost: "মোট চাষাবাদ/খামার খরচ (টাকা)",
-        lblQty: "সম্ভাব্য মোট উৎপাদন / ওজন (কেজি)",
-        lblRate: "স্থানীয় বাজারদর (টাকা/কেজি)",
-        lblShare: "বিনিয়োগকারীদের মোট মুনাফার হার (%)",
+        poolDesc: "খামারের ধরন ও জেলা নির্বাচন করে অঞ্চলভিত্তিক উৎপাদন/ঘাটতি দেখুন এবং ২–৩ জন বিনিয়োগকারীর মুদারাবা মুনাফা হিসাব করুন।",
+        lblCrop: "খামারের ধরন (ফসল / গরু / মাছ)", lblPoolDist: "কৃষকের জেলা (অঞ্চলভিত্তিক যাচাই)",
+        lblPoolBigha: "পরিমাণ (বিঘা / পুকুর / গরুর ইউনিট)", lblInvCount: "একজন কৃষকের ওপর বিনিয়োগকারী",
+        lblCost: "মোট চাষাবাদ/খামার খরচ (টাকা)", lblQty: "সম্ভাব্য মোট উৎপাদন / ওজন (কেজি)",
+        lblRate: "স্থানীয় বাজারদর (টাকা/কেজি)", lblShare: "বিনিয়োগকারীদের মোট মুনাফার হার (%)",
         subInvWeights: "বিনিয়োগকারীদের পুঁজি (২–৩ জন বিনিয়োগকারী মিলে খরচ ভাগ করবেন)",
-        lblW1: "১ম বিনিয়োগকারীর পুঁজি (টাকা)",
-        lblW2: "২য় বিনিয়োগকারীর পুঁজি (টাকা)",
-        lblW3: "৩য় বিনিয়োগকারীর পুঁজি (টাকা)",
-        mLand: "খামারের পরিমাণ ও খরচ",
-        mSale: "মোট বিক্রি / আয়",
-        mProfit: "মোট নিট লাভ",
-        mFarmerP: "কৃষক/খামারির মুনাফার অংশ",
-        mInv: "বিনিয়োগকারীদের মোট মুনাফা",
-        mFee: "অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)",
-        invFormTitle: "💼 বিনিয়োগকারীর ফর্ম (নাম, ঠিকানা ও ভোটার আইডি)",
-        lblInvName: "বিনিয়োগকারীর পূর্ণ নাম",
-        lblInvNid: "ভোটার আইডি (NID নম্বর)",
-        lblInvAddr: "ঠিকানা",
-        btnSaveInv: "+ বিনিয়োগকারীর ফর্ম জমা দিন",
-        frmFormTitle: "🌾 কৃষকের ফর্ম (নাম, ঠিকানা ও ভোটার আইডি)",
-        lblFrmName: "কৃষকের পূর্ণ নাম",
-        lblFrmNid: "ভোটার আইডি (NID নম্বর)",
-        lblFrmAddr: "ঠিকানা",
-        btnSaveFrm: "+ কৃষকের ফর্ম জমা দিন",
+        lblW1: "১ম বিনিয়োগকারীর পুঁজি (টাকা)", lblW2: "২য় বিনিয়োগকারীর পুঁজি (টাকা)", lblW3: "৩য় বিনিয়োগকারীর পুঁজি (টাকা)",
+        mLand: "খামারের পরিমাণ ও খরচ", mSale: "মোট বিক্রি / আয়", mProfit: "মোট নিট লাভ",
+        mFarmerP: "কৃষক/খামারির মুনাফার অংশ", mInv: "বিনিয়োগকারীদের মোট মুনাফা", mFee: "প্ল্যাটফর্ম ফি (১,০০০ টাকায় ১০ টাকা)",
+        invFormTitle: "💼 বিনিয়োগকারীর ফর্ম (নাম, ঠিকানা ও ভোটার আইডি)", lblInvName: "বিনিয়োগকারীর পূর্ণ নাম",
+        lblInvNid: "ভোটার আইডি (NID নম্বর)", lblInvAddr: "ঠিকানা", btnSaveInv: "+ বিনিয়োগকারীর ফর্ম জমা দিন",
+        frmFormTitle: "🌾 কৃষকের ফর্ম (নাম, ঠিকানা ও ভোটার আইডি)", lblFrmName: "কৃষকের পূর্ণ নাম",
+        lblFrmNid: "ভোটার আইডি (NID নম্বর)", lblFrmAddr: "ঠিকানা", btnSaveFrm: "+ কৃষকের ফর্ম জমা দিন",
         xferTitle: "🔄 Investor ↔ Farmer ফর্ম ট্রান্সফার (শুধু Investor ও Farmer-রাই নিজেদের মধ্যে করতে পারবেন)",
         xferDesc: "নিবন্ধিত Investor এবং Farmer-রাই শুধু নিজেদের মধ্যে ফর্ম ট্রান্সফার করতে পারবেন (Investor → Farmer অথবা Farmer → Investor)। অন্য কোনো রোল থেকে ট্রান্সফার অনুমোদিত নয়।",
-        lblXferSenderRole: "প্রেরকের রোল",
-        lblXferForm: "ট্রান্সফার করার ফর্ম নির্বাচন করুন",
-        lblXferTargetRole: "প্রাপকের রোল",
-        lblXferTarget: "প্রাপক (Investor / Farmer)",
-        btnXferForm: "⇄ ফর্ম ট্রান্সফার করুন",
-        submittedFormsHeading: "📄 জমা দেওয়া Investor ও Farmer ফর্মসমূহ",
+        lblXferSenderRole: "প্রেরকের রোল", lblXferForm: "ট্রান্সফার করার ফর্ম নির্বাচন করুন", lblXferTargetRole: "প্রাপকের রোল",
+        lblXferTarget: "প্রাপক (Investor / Farmer)", btnXferForm: "⇄ ফর্ম ট্রান্সফার করুন", submittedFormsHeading: "📄 জমা দেওয়া Investor ও Farmer ফর্মসমূহ",
         mktTitle: "সরাসরি বাজার: ফসল এবং হোটেল/রেস্তোরাঁর জন্য সম্পূর্ণ গরু, ছাগল ও মুরগি",
         mktDesc: "কেজি দরে ফসল কিনুন অথবা যেকোনো হোটেল বা রেস্তোরাঁ সরাসরি খামার থেকে সম্পূর্ণ গরু, ছাগল বা মুরগি কিনুন (প্রতি ১,০০০ টাকায় ১০ টাকা ফি)।",
-        mktPostHeading: "🌾 বিক্রেতা পোর্টাল: সরাসরি ক্রেতার জন্য ফসল পোস্ট করুন",
-        lblMCrop: "ফসলের নাম",
-        lblMQty: "বিক্রয়যোগ্য পরিমাণ (কেজি)",
-        lblMPrice: "সরাসরি স্থানীয় বাজারদর (টাকা/কেজি)",
-        lblMMid: "ফড়িয়ার প্রস্তাবিত দর (টাকা/কেজি)",
-        btnAddListing: "+ ক্রেতাদের জন্য ফসল যুক্ত করুন",
-        buyerFormTitle: "🛍️ ক্রেতার কেনার ফর্ম (অ্যাপে কৃষকের কাছ থেকে সরাসরি ক্রয়)",
-        lblBuyerName: "ক্রেতার নাম / প্রতিষ্ঠানের নাম",
-        lblBuyerPhone: "ক্রেতার ফোন / অ্যাপ আইডি",
-        lblBuyerDest: "ডেলিভারি জেলা / এলাকা",
-        lblBuyerQty: "কেনার পরিমাণ (কেজি)",
-        lblBuyerPay: "লেনদেনের মাধ্যম",
-        btnConfirmBuy: "✓ সরাসরি কেনা নিশ্চিত করুন",
-        btnCancelBuy: "বাতিল",
+        mktPostHeading: "🌾 বিক্রেতা পোর্টাল: সরাসরি ক্রেতার জন্য ফসল পোস্ট করুন", lblMCrop: "ফসলের নাম", lblMQty: "বিক্রয়যোগ্য পরিমাণ (কেজি)",
+        lblMPrice: "সরাসরি স্থানীয় বাজারদর (টাকা/কেজি)", lblMMid: "ফড়িয়ার প্রস্তাবিত দর (টাকা/কেজি)", btnAddListing: "+ ক্রেতাদের জন্য ফসল যুক্ত করুন",
+        buyerFormTitle: "🛍️ ক্রেতার কেনার ফর্ম (কৃষকের কাছ থেকে সরাসরি ক্রয়)", lblBuyerName: "ক্রেতার নাম / প্রতিষ্ঠানের নাম",
+        lblBuyerPhone: "ক্রেতার ফোন / আইডি", lblBuyerDest: "ডেলিভারি জেলা / এলাকা", lblBuyerQty: "কেনার পরিমাণ (কেজি)",
+        lblBuyerPay: "লেনদেনের মাধ্যম", btnConfirmBuy: "✓ সরাসরি কেনা নিশ্চিত করুন", btnCancelBuy: "বাতিল",
         hotelBuyTitle: "🍽️ হোটেল ও রেস্তোরাঁর জন্য সরাসরি ক্রয়: সম্পূর্ণ গরু, ছাগল বা মুরগি",
         hotelBuyDesc: "যেকোনো হোটেল বা রেস্তোরাঁ খামার থেকে সরাসরি সম্পূর্ণ গরু, ছাগল বা মুরগি অর্ডার করতে পারবেন।",
-        lblHotelName: "হোটেল বা রেস্তোরাঁর নাম",
-        lblAnimalType: "কোন প্রাণী কিনবেন",
-        lblAnimalCount: "কয়টি পূর্ণ প্রাণী কিনবেন",
-        lblAnimalRate: "প্রতি পূর্ণ প্রাণীর দর (টাকা)",
-        lblHotelLoc: "হোটেল বা রেস্তোরাঁর অবস্থান",
-        btnHotelOrder: "+ হোটেল/রেস্তোরাঁর অর্ডার নিশ্চিত করুন",
-        ordersLogTitle: "📦 ওয়েবসাইটে সম্পন্ন ক্রেতা ও হোটেল/রেস্তোরাঁর অর্ডারসমূহ",
+        lblHotelName: "হোটেল বা রেস্তোরাঁর নাম", lblAnimalType: "কোন প্রাণী কিনবেন", lblAnimalCount: "কয়টি পূর্ণ প্রাণী কিনবেন",
+        lblAnimalRate: "প্রতি পূর্ণ প্রাণীর দর (টাকা)", lblHotelLoc: "হোটেল বা রেস্তোরাঁর অবস্থান",
+        btnHotelOrder: "+ হোটেল/রেস্তোরাঁর অর্ডার নিশ্চিত করুন", ordersLogTitle: "📦 ওয়েবসাইটে সম্পন্ন ক্রেতা ও হোটেল/রেস্তোরাঁর অর্ডারসমূহ (মকআপ)",
         planTitle: "স্মার্ট ৩–৪ মাসের খামার ও গরু প্ল্যানার, আবহাওয়া ঝুঁকি এবং ধাপে ধাপে রোডম্যাপ",
-        planDesc: "আগামী ৩–৪ মাসে ফসল তুলতে চাইলে ঘূর্ণিঝড়, অতিরিক্ত গরম, অতিবৃষ্টি বা শৈত্যপ্রবাহের ঝুঁকি আছে কি না জানুন এবং কত দিন পর কোন সার, সেচ ও পশুর যত্ন নিতে হবে তার সম্পূর্ণ রোডম্যাপ দেখুন।",
-        lblDist: "জেলা",
-        lblPCrop: "ফসল / খামার নির্বাচন",
-        lblHarvestHorizon: "ফসল তোলার সময়সীমা (৩–৪ মাস)",
-        lblLandAmt: "জমির পরিমাণ",
-        lblLandUnit: "জমির একক",
-        lblCowCount: "কয়টি গরু পালন করতে চান?",
-        lblSoilType: "কেমন জমি (মাটির ধরন)",
+        planDesc: "আগামী ৩–৪ মাসে ঘূর্ণিঝড়, গরম, বৃষ্টি বা শীতের ঝুঁকি, কোন এলাকায় ফসল ভালো হয় বনাম ঘাটতি এবং সার ও পশুর যত্নের ধাপ দেখুন।",
+        lblDist: "জেলা", lblPCrop: "ফসল / খামার নির্বাচন", lblHarvestHorizon: "ফসল তোলার সময়সীমা (৩–৪ মাস)",
+        lblLandAmt: "জমির পরিমাণ", lblLandUnit: "জমির একক", lblCowCount: "কয়টি গরু পালন করতে চান?", lblSoilType: "কেমন জমি (মাটির ধরন)",
+        regTableTitle: "🗺️ অঞ্চলভিত্তিক ফসল উৎপাদন মানচিত্র: কোথায় ভালো জন্মে বনাম কোথায় ঘাটতি রয়েছে",
+        thRegCrop: "খাদ্য / ফসল", thRegBest: "সবচেয়ে ভালো উৎপাদনশীল এলাকা (উদ্বৃত্ত)", thRegShort: "ঘাটতি / কম উৎপাদনশীল এলাকা", thRegWhy: "মাটি ও আবহাওয়ার কারণ",
         hazardTitle: "🛡️ আগামী ২–৪ মাস কি নিরাপদ? (ঘূর্ণিঝড়, অতিরিক্ত গরম, অতিবৃষ্টি ও শীতের ঝুঁকি)",
         roadmapTitle: "📅 ফসল উৎপাদনের সম্পূর্ণ ৩–৪ মাসের রোডম্যাপ (কত দিন পর সার, সেচ ও ফসল কাটা)",
         animalRoadmapTitle: "🐄🐟 ৩–৪ মাসের গরু ও মাছ পালনের রোডম্যাপ (খাদ্য, টিকা ও পরিচর্যা সূচি)",
-        cmpTitle: "⚖️ ডিসেম্বর / জানুয়ারি সিদ্ধান্ত: আলু বনাম বোরো ধান তুলনা",
-        lblCmpMonth: "মাস / রোপণের সময় নির্বাচন করুন",
+        cmpTitle: "⚖️ ডিসেম্বর / জানুয়ারি সিদ্ধান্ত: আলু বনাম বোরো ধান তুলনা", lblCmpMonth: "মাস / রোপণের সময় নির্বাচন করুন",
         priceTitle: "🧪 সার ও কীটনাশকের দর (Fertilizer & Insecticide Price Reference)",
         priceNote: "বাংলাদেশের প্রচলিত রেফারেন্স/আনুমানিক দর (প্রধান সার ও ফসল সুরক্ষার সাধারণ খুচরা রেঞ্জ; এলাকা ও ব্র্যান্ডভেদে স্থানীয় দোকানে কিছুটা কমবেশি হতে পারে)।",
-        thItem: "সার / কীটনাশক",
-        thUnit: "একক",
-        thPrice: "আনুমানিক দর (টাকা)",
-        thUse: "মূল কাজ",
-        docTitle: "AI ফসল ও পশু ডাক্তার (ফসলের পাতা এবং গরু/ছাগল/মুরগি/মাছের রোগ নির্ণয়)",
-        docDesc: "ফসলের পাতার লক্ষণ অথবা গরু, ছাগল, মুরগি বা মাছের সমস্যা নির্বাচন করে সম্ভাব্য রোগ, ঝুঁকি ও সমাধান দেখুন।",
-        lblSymptom: "ফসল বা পশু-মাছের লক্ষণ নির্বাচন করুন",
-        lblPhoto: "পাতা বা পশুর ছবি আপলোড করুন (ঐচ্ছিক)",
+        thItem: "সার / কীটনাশক", thUnit: "একক", thPrice: "আনুমানিক দর (টাকা)", thUse: "মূল কাজ",
+        docTitle: "ফসল ও পশু স্বাস্থ্য রেফারেন্স UI (লক্ষণ ও পরিচর্যা চেকলিস্ট)",
+        docDesc: "রাউন্ড ১ স্ট্যাটিক রেফারেন্স UI যেখানে ফসলের পাতা এবং গরু/ছাগল/মুরগি/মাছের সাধারণ লক্ষণ ও করণীয় দেখানো হয়েছে।",
+        lblSymptom: "ফসল বা পশু-মাছের লক্ষণ নির্বাচন করুন", lblPhoto: "পাতা বা পশুর ছবি আপলোড করুন (শুধু UI প্রিভিউ)",
         engTitle: "⚙️ বগুড়া বিসিক হালকা প্রকৌশল → চট্টগ্রাম সরাসরি ক্রেতা হাব",
-        engDesc: "বগুড়া বিসিকের হালকা প্রকৌশল কারখানাগুলো মানসম্মত সেচ পাম্প, ট্রাক্টর/পাওয়ার টিলার যন্ত্রাংশ ও কৃষি যন্ত্র তৈরি করে। কারখানাগুলো এই অ্যাপে পণ্যের দাম ও বিস্তারিত তথ্য দেবে, আর চট্টগ্রাম ও দূরবর্তী জেলার ক্রেতারা সরাসরি কারখানা থেকে কিনতে পারবেন।",
-        lblEngBuyerDist: "ক্রেতার গন্তব্য (চট্টগ্রাম ও দূরবর্তী জেলা)",
-        lblEngQty: "অর্ডারের পরিমাণ (ইউনিট)",
-        engAddHeading: "🏭 কারখানা পণ্য সাবমিশন ফর্ম (কারখানাকে অ্যাপ ব্যবহার করে পূর্ণাঙ্গ তথ্য দিতে হবে)",
-        lblFacName: "কারখানার নাম (বগুড়া বিসিক)",
-        lblBscicPlot: "বিসিক জোন / প্লট / যোগাযোগ",
-        lblProdCat: "পণ্যের ধরন",
-        lblProdName: "পণ্যের নাম ও মডেল",
-        lblProdPrice: "কারখানার প্রতি ইউনিটের দর (টাকা)",
-        lblProdWarranty: "ওয়ারেন্টি ও ডিসপ্যাচ সময়",
-        lblProdSpec: "বিস্তারিত কারিগরি বিবরণ, উপাদান ও ব্যবহার নির্দেশিকা",
-        btnAddEng: "+ কারখানার পণ্য সাবমিট ও প্রকাশ করুন",
-        chatFab: "💬 Agri Master AI",
-        chatHead: "🤖 Agri Master AI সহায়ক",
-        chatPlaceholder: "সার দেওয়ার দিন, ঘূর্ণিঝড়, গরু পালন বা মুদারাবা নিয়ে প্রশ্ন করুন...",
-        chatSend: "পাঠান",
-        footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026"
+        engDesc: "বগুড়া বিসিকের হালকা প্রকৌশল কারখানাগুলো মানসম্মত সেচ পাম্প, ট্রাক্টর/পাওয়ার টিলার যন্ত্রাংশ ও কৃষি যন্ত্র তৈরি করে। কারখানাগুলো পণ্যের দাম ও বিস্তারিত তথ্য দেয় এবং চট্টগ্রাম ও দূরবর্তী জেলার ক্রেতারা সরাসরি কিনতে পারেন।",
+        lblEngBuyerDist: "ক্রেতার গন্তব্য (চট্টগ্রাম ও দূরবর্তী জেলা)", lblEngQty: "অর্ডারের পরিমাণ (ইউনিট)",
+        engAddHeading: "🏭 কারখানা পণ্য সাবমিশন ফর্ম (মকআপ)", lblFacName: "কারখানার নাম (বগুড়া বিসিক)",
+        lblBscicPlot: "বিসিক জোন / প্লট / যোগাযোগ", lblProdCat: "পণ্যের ধরন", lblProdName: "পণ্যের নাম ও মডেল",
+        lblProdPrice: "কারখানার প্রতি ইউনিটের দর (টাকা)", lblProdWarranty: "ওয়ারেন্টি ও ডিসপ্যাচ সময়",
+        lblProdSpec: "বিস্তারিত কারিগরি বিবরণ, উপাদান ও ব্যবহার নির্দেশিকা", btnAddEng: "+ মকআপ কারখানার পণ্য যুক্ত করুন",
+        footer: "Agri Master — Team Agrimind | CUET (CSE) | Aethermind 2026 (Static Frontend Mockup)"
       }
     };
 
@@ -1604,6 +1315,7 @@
       selectedListingIndex = 0;
 
       document.getElementById("crop-name").value = "potato";
+      document.getElementById("pool-dist").value = "bogura";
       document.getElementById("pool-bigha").value = "3";
       document.getElementById("investor-count").value = "3";
       document.getElementById("farm-cost").value = "115500";
@@ -1625,7 +1337,7 @@
       document.getElementById("xfer-status").className = "transfer-status";
       document.getElementById("xfer-status").textContent = "";
 
-      document.getElementById("m-crop").value = "Cardinal Potato (Bogura)";
+      document.getElementById("m-crop").value = "Cardinal Potato (Bogura & Munshiganj → Sylhet/Ctg)";
       document.getElementById("m-qty").value = "1000";
       document.getElementById("m-price").value = "40";
       document.getElementById("m-mid").value = "28";
@@ -1655,7 +1367,6 @@
 
       openTab("pool");
       setLang(currentLang);
-      initChat();
     }
 
     function formatBDT(val) {
@@ -1682,6 +1393,7 @@
       document.getElementById("crop-qty").value = Math.round(p.kgPerUnit * units);
       document.getElementById("market-rate").value = p.rate;
       distributeInvestorSpending(totalSpend);
+      renderPoolRegionalInsight();
       calculateSettlement();
     }
 
@@ -1693,17 +1405,72 @@
       const count = parseInt(document.getElementById("investor-count").value, 10) || 3;
       if (count === 2) {
         const s1 = Math.round(totalSpend * 0.55);
-        const s2 = Math.max(0, totalSpend - s1);
         document.getElementById("w1").value = s1;
-        document.getElementById("w2").value = s2;
+        document.getElementById("w2").value = Math.max(0, totalSpend - s1);
       } else {
         const s1 = Math.round(totalSpend * 0.4);
         const s2 = Math.round(totalSpend * 0.35);
-        const s3 = Math.max(0, totalSpend - s1 - s2);
         document.getElementById("w1").value = s1;
         document.getElementById("w2").value = s2;
-        document.getElementById("w3").value = s3;
+        document.getElementById("w3").value = Math.max(0, totalSpend - s1 - s2);
       }
+    }
+
+    function getRegionalIntelligence(cropKey, distKey) {
+      const intelDb = {
+        potato: {
+          bogura: { status: "surplus", badgeEn: "🌟 PRIME SURPLUS ZONE — Best Harvest Area", badgeBn: "🌟 প্রধান উদ্বৃত্ত অঞ্চল — আলুর সেরা ফলন এলাকা", textEn: "Bogura has sandy-loam soil and cool winter nights ideal for Potato. High yield per bigha—well suited for Direct Marketplace supply to deficit zones like Sylhet & Chattogram.", textBn: "বগুড়ার বেলে-দোআঁশ মাটি ও শীতল আবহাওয়া আলুর জন্য আদর্শ। বিঘাপ্রতি ফলন বেশি—সিলেটের মতো ঘাটতি জেলায় সরবরাহের জন্য উপযোগী।" },
+          munshiganj: { status: "surplus", badgeEn: "🌟 PRIME SURPLUS ZONE — Top Potato Hub", badgeBn: "🌟 প্রধান উদ্বৃত্ত অঞ্চল — আলুর শীর্ষ উৎপাদন কেন্দ্র", textEn: "Munshiganj is a leading potato production and cold-storage hub, ideal for supplying potato-deficit Sylhet.", textBn: "মুন্সীগঞ্জ দেশের অন্যতম প্রধান আলু উৎপাদন ও হিমাগার কেন্দ্র—সিলেটের ঘাটতি পূরণে সরবরাহের জন্য উপযোগী।" },
+          sylhet: { status: "deficit", badgeEn: "⚠️ REGIONAL SHORTAGE ZONE — Potato Does Not Produce Well Here", badgeBn: "⚠️ ঘাটতি অঞ্চল — সিলেটে আলু ভালো জন্মে না", textEn: "Sylhet's acidic, wet haor and hilly soils do not favor commercial potato production, causing a local shortage. Prefer Boro Paddy or Fish in Sylhet and source Potato from Bogura/Munshiganj.", textBn: "সিলেটের অম্লীয় ও ভেজা হাওর/পাহাড়ি মাটিতে বাণিজ্যিক আলু ভালো জন্মে না, ফলে আলুর ঘাটতি থাকে। সিলেটে বোরো ধান বা মাছ চাষে জোর দিন এবং বগুড়া/মুন্সীগঞ্জ থেকে আলু আনুন।" },
+          chattogram: { status: "deficit", badgeEn: "⚠️ HIGH DEMAND / SHORTAGE ZONE — Supplied from North Bengal", badgeBn: "⚠️ উচ্চ চাহিদা ও ঘাটতি অঞ্চল — উত্তরবঙ্গ থেকে সরবরাহ হয়", textEn: "Chattogram has high demand for potato with limited local winter potato acreage.", textBn: "চট্টগ্রামে আলুর চাহিদা বেশি হলেও স্থানীয় উৎপাদন কম—উত্তরবঙ্গ থেকে সরবরাহ করা হয়।" },
+          rajshahi: { status: "surplus", badgeEn: "✅ STRONG PRODUCTION ZONE — High Potato & Tomato Output", badgeBn: "✅ সমৃদ্ধ উৎপাদন অঞ্চল — আলু ও টমেটোর ভালো ফলন", textEn: "Rajshahi's well-drained loam and Barind tracts produce strong potato and winter tomato harvests.", textBn: "রাজশাহীর দোআঁশ ও বরেন্দ্র অঞ্চলে আলু এবং শীতকালীন টমেটোর ভালো ফলন হয়।" }
+        },
+        paddy: {
+          sylhet: { status: "surplus", badgeEn: "🌟 HAOR PADDY SURPLUS ZONE — Major Boro Bowl", badgeBn: "🌟 হাওর ধান উদ্বৃত্ত অঞ্চল — বোরো ধানের প্রধান ভান্ডার", textEn: "Sylhet's haor basins excel at Boro Paddy (harvested ahead of early flash floods).", textBn: "সিলেটের হাওর অঞ্চলে বোরো ধানের ভালো ফলন হয় (আগাম ঢলের আগেই কাটতে হয়)।" },
+          bogura: { status: "surplus", badgeEn: "✅ STRONG PADDY & CROP BELT", badgeBn: "✅ ধান ও শস্যের সমৃদ্ধ অঞ্চল", textEn: "Bogura produces Boro paddy alongside potatoes and vegetables.", textBn: "বগুড়ায় আলু ও সবজির পাশাপাশি বোরো ধানের ভালো উৎপাদন হয়।" },
+          munshiganj: { status: "deficit", badgeEn: "⚠️ PADDY DEFICIT — Land Focused on Potato & Vegetables", badgeBn: "⚠️ ধানের ঘাটতি — জমি মূলত আলু ও সবজিতে ব্যবহৃত হয়", textEn: "Munshiganj prioritizes potatoes over Boro paddy.", textBn: "মুন্সীগঞ্জে বোরো ধানের চেয়ে আলু ও সবজি চাষ বেশি হয়।" },
+          chattogram: { status: "deficit", badgeEn: "⚠️ FOOD DEFICIT HUB — High Consumption", badgeBn: "⚠️ খাদ্য ঘাটতি অঞ্চল — চাহিদা বেশি", textEn: "Chattogram has higher food demand than local production.", textBn: "চট্টগ্রামে স্থানীয় উৎপাদনের চেয়ে খাদ্য চাহিদা বেশি।" },
+          rajshahi: { status: "surplus", badgeEn: "🌟 RICE & CROP SURPLUS BELT", badgeBn: "🌟 ধান ও ফসলের উদ্বৃত্ত অঞ্চল", textEn: "Rajshahi and nearby Naogaon are major rice-producing areas.", textBn: "রাজশাহী ও পার্শ্ববর্তী নওগাঁ প্রধান ধান উৎপাদনকারী এলাকা।" }
+        },
+        tomato: {
+          bogura: { status: "surplus", badgeEn: "🌟 WINTER VEGETABLE & TOMATO HUB", badgeBn: "🌟 শীতকালীন সবজি ও টমেটোর কেন্দ্র", textEn: "Bogura supplies winter tomatoes and vegetables across major cities.", textBn: "বগুড়া থেকে বিভিন্ন শহরে শীতকালীন টমেটো ও সবজি সরবরাহ হয়।" },
+          sylhet: { status: "deficit", badgeEn: "⚠️ VEGETABLE & TOMATO SHORTAGE IN WINTER", badgeBn: "⚠️ শীতকালীন সবজি ও টমেটোর ঘাটতি", textEn: "Sylhet relies on incoming winter vegetables from Bogura and other belts.", textBn: "শীতকালীন সবজি ও টমেটোর জন্য সিলেট বগুড়াসহ অন্যান্য অঞ্চলের সরবরাহের ওপর নির্ভর করে।" }
+        },
+        cow_farming: {
+          bogura: { status: "surplus", badgeEn: "🌟 STRONG CATTLE FATTENING & DAIRY HUB", badgeBn: "🌟 গরু মোটাতাজাকরণ ও দুগ্ধ খামারের অঞ্চল", textEn: "Available straw, fodder, and feed support cattle fattening for urban/hotel markets.", textBn: "খড় ও গো-খাদ্য সহজলভ্য হওয়ায় গরু পালন ও সরাসরি বিক্রি সুবিধাজনক।" },
+          chattogram: { status: "deficit", badgeEn: "🍽️ HIGH HOTEL & RESTAURANT MEAT DEMAND", badgeBn: "🍽️ হোটেল ও রেস্তোরাঁয় মাংসের উচ্চ চাহিদা", textEn: "Strong demand for full cows and goats from restaurants and event caterers.", textBn: "রেস্তোরাঁ ও অনুষ্ঠানে আস্ত গরু ও ছাগলের ব্যাপক চাহিদা রয়েছে।" }
+        },
+        fish_farming: {
+          bogura: { status: "surplus", badgeEn: "🌟 POND AQUACULTURE SURPLUS", badgeBn: "🌟 পুকুরে মাছ চাষের উদ্বৃত্ত অঞ্চল", textEn: "Pond farms produce Pangas, Tilapia, Rui, and Katla.", textBn: "পুকুরে পাঙাশ, তেলাপিয়া, রুই ও কাতলার চাষ হয়।" },
+          sylhet: { status: "surplus", badgeEn: "🌟 HAOR & FRESHWATER FISH RICH REGION", badgeBn: "🌟 হাওর ও মিঠাপানির মাছে সমৃদ্ধ অঞ্চল", textEn: "Haors and wetlands support freshwater fish production.", textBn: "হাওর ও জলাশয়ে মিঠাপানির মাছের উৎপাদন হয়।" }
+        }
+      };
+      const norm = cropKey === "boro" ? "paddy" : cropKey;
+      const map = intelDb[norm] || intelDb.potato;
+      return map[distKey] || map.bogura || Object.values(map)[0];
+    }
+
+    function renderPoolRegionalInsight() {
+      const crop = document.getElementById("crop-name").value;
+      const dist = document.getElementById("pool-dist").value;
+      const box = document.getElementById("pool-region-intel");
+      if (!box) return;
+      const info = getRegionalIntelligence(crop, dist);
+      const isDef = info.status === "deficit";
+      box.innerHTML = currentLang === "bn"
+        ? `<span class="pill ${isDef ? "pill-deficit" : "pill-safe"}">${info.badgeBn}</span><p style="margin-top:4px; font-weight:600;">${info.textBn}</p>`
+        : `<span class="pill ${isDef ? "pill-deficit" : "pill-safe"}">${info.badgeEn}</span><p style="margin-top:4px; font-weight:600;">${info.textEn}</p>`;
+    }
+
+    function renderRegionalMapTable() {
+      const tbody = document.getElementById("regional-map-tbody");
+      const rows = [
+        { cropEn: "🥔 Potato (আলু)", cropBn: "🥔 আলু (Potato)", bestEn: "Bogura, Munshiganj, Rangpur, Rajshahi", bestBn: "বগুড়া, মুন্সীগঞ্জ, রংপুর, রাজশাহী", shortEn: "Sylhet (poor yield), Chattogram, Barishal", shortBn: "সিলেট (ভালো হয় না), চট্টগ্রাম, বরিশাল", whyEn: "Needs cool dry winter & sandy loam; Sylhet's wet/acidic soil limits potato.", whyBn: "ঠান্ডা শুষ্ক শীত ও বেলে-দোআঁশ মাটি দরকার; সিলেটের ভেজা/অম্লীয় মাটিতে আলু ভালো হয় না।" },
+        { cropEn: "🌾 Boro Rice (বোরো ধান)", cropBn: "🌾 বোরো ধান (Boro Rice)", bestEn: "Sylhet Haor (Sunamganj), Naogaon, Bogura", bestBn: "সিলেট হাওর (সুনামগঞ্জ), নওগাঁ, বগুড়া", shortEn: "Chattogram, Munshiganj, Urban Belt", shortBn: "চট্টগ্রাম, মুন্সীগঞ্জ, শহরাঞ্চল", whyEn: "Haor basins hold water for Boro; Munshiganj focuses on potato.", whyBn: "হাওরে পানি থাকায় বোরো ধান ভালো হয়; মুন্সীগঞ্জে আলু চাষ বেশি।" },
+        { cropEn: "🍅 Winter Tomato & Veg", cropBn: "🍅 শীতকালীন টমেটো ও সবজি", bestEn: "Bogura, Rajshahi, Jashore, Cumilla", bestBn: "বগুড়া, রাজশাহী, যশোর, কুমিল্লা", shortEn: "Sylhet, Coastal Barishal & Hill Districts", shortBn: "সিলেট, উপকূলীয় বরিশাল ও পার্বত্য জেলা", whyEn: "Alluvial plains give strong yield; Sylhet draws winter supply from Bogura.", whyBn: "পলি মাটিতে ফলন ভালো; সিলেট শীতের সবজিতে বগুড়ার ওপর নির্ভরশীল।" },
+        { cropEn: "🐄 Cow & Goat Farming", cropBn: "🐄 গরু ও ছাগল পালন", bestEn: "Bogura, Pabna, Sirajganj, Rajshahi", bestBn: "বগুড়া, পাবনা, সিরাজগঞ্জ, রাজশাহী", shortEn: "Chattogram & Sylhet (High Hotel Demand)", shortBn: "চট্টগ্রাম ও সিলেট (হোটেল/রেস্তোরাঁয় চাহিদা)", whyEn: "Fodder is more accessible in North Bengal; Chattogram has strong hotel demand.", whyBn: "উত্তরবঙ্গে গো-খাদ্য সহজলভ্য; চট্টগ্রামে হোটেল/রেস্তোরাঁয় চাহিদা বেশি।" }
+      ];
+      tbody.innerHTML = rows.map(r => `<tr><td><strong>${currentLang === "bn" ? r.cropBn : r.cropEn}</strong></td><td>${currentLang === "bn" ? r.bestBn : r.bestEn}</td><td>${currentLang === "bn" ? r.shortBn : r.shortEn}</td><td>${currentLang === "bn" ? r.whyBn : r.whyEn}</td></tr>`).join("");
     }
 
     function savePoolForm(role) {
@@ -1711,76 +1478,41 @@
       const name = (document.getElementById(isInv ? "inv-name" : "frm-name").value || "").trim();
       const voterId = (document.getElementById(isInv ? "inv-nid" : "frm-nid").value || "").trim();
       const address = (document.getElementById(isInv ? "inv-addr" : "frm-addr").value || "").trim();
-
       if (!name || !voterId || !address) {
-        showTransferStatus(
-          currentLang === "bn"
-            ? "অনুগ্রহ করে নাম, ঠিকানা এবং ভোটার আইডি (NID) তিনটি তথ্যই পূরণ করুন।"
-            : "Please fill out Name, Address, and Voter ID (NID).",
-          false
-        );
+        showTransferStatus(currentLang === "bn" ? "অনুগ্রহ করে নাম, ঠিকানা এবং ভোটার আইডি (NID) তিনটি তথ্যই পূরণ করুন।" : "Please fill out Name, Address, and Voter ID (NID).", false);
         return;
       }
-
-      const prefix = isInv ? "INV" : "FRM";
-      const newId = `${prefix}-${Math.floor(100 + Math.random() * 900)}`;
-
-      poolForms.unshift({
-        id: newId,
-        role,
-        name,
-        address,
-        voterId,
-        sharedWith: currentLang === "bn" ? "এখনো ট্রান্সফার হয়নি" : "Not transferred yet"
-      });
-
+      const newId = `${isInv ? "INV" : "FRM"}-${Math.floor(100 + Math.random() * 900)}`;
+      poolForms.unshift({ id: newId, role, name, address, voterId, sharedWith: currentLang === "bn" ? "এখনো ট্রান্সফার হয়নি" : "Not transferred yet" });
       document.getElementById(isInv ? "inv-name" : "frm-name").value = "";
       document.getElementById(isInv ? "inv-nid" : "frm-nid").value = "";
       document.getElementById(isInv ? "inv-addr" : "frm-addr").value = "";
-
       populateSenderForms();
       populateTargetRecipients();
       renderPoolForms();
-
-      showTransferStatus(
-        currentLang === "bn"
-          ? `${isInv ? "বিনিয়োগকারী (Investor)" : "কৃষক (Farmer)"} "${name}"-এর ফর্ম (${newId}) সংরক্ষিত হয়েছে। এখন শুধু Investor ও Farmer-রাই নিজেদের মধ্যে এটি ট্রান্সফার করতে পারবেন।`
-          : `${isInv ? "Investor" : "Farmer"} form for "${name}" (${newId}) saved. Only Investors and Farmers can transfer forms between each other.`,
-        true
-      );
+      showTransferStatus(currentLang === "bn" ? `${isInv ? "বিনিয়োগকারী" : "কৃষক"} "${name}"-এর ফর্ম (${newId}) সংরক্ষিত হয়েছে।` : `${isInv ? "Investor" : "Farmer"} form for "${name}" (${newId}) saved.`, true);
     }
 
     function populateSenderForms() {
       const senderRole = document.getElementById("xfer-sender-role").value;
       const select = document.getElementById("xfer-form-select");
       const matching = poolForms.filter(f => f.role === senderRole);
-
-      if (matching.length === 0) {
-        select.innerHTML = `<option value="">${currentLang === "bn" ? "কোনো ফর্ম নেই" : "No form available"}</option>`;
-      } else {
-        select.innerHTML = matching
-          .map(f => `<option value="${f.id}">${f.id} — ${f.name} (NID: ${f.voterId})</option>`)
-          .join("");
-      }
+      select.innerHTML = matching.length === 0
+        ? `<option value="">${currentLang === "bn" ? "কোনো ফর্ম নেই" : "No form available"}</option>`
+        : matching.map(f => `<option value="${f.id}">${f.id} — ${f.name} (NID: ${f.voterId})</option>`).join("");
     }
 
     function populateTargetRecipients() {
       const targetRole = document.getElementById("xfer-target-role").value;
       const select = document.getElementById("xfer-target-select");
-
       if (targetRole === "buyer") {
         select.innerHTML = `<option value="OUTSIDER">${currentLang === "bn" ? "বাইরের / ক্রেতা (ট্রান্সফার অনুমোদিত নয়)" : "Buyer / Outsider (Not Allowed)"}</option>`;
         return;
       }
-
       const recipients = poolForms.filter(f => f.role === targetRole);
-      if (recipients.length === 0) {
-        select.innerHTML = `<option value="">${currentLang === "bn" ? "কোনো প্রাপক পাওয়া যায়নি" : "No recipient found"}</option>`;
-      } else {
-        select.innerHTML = recipients
-          .map(r => `<option value="${r.id}">${r.id} — ${r.name} (${r.address})</option>`)
-          .join("");
-      }
+      select.innerHTML = recipients.length === 0
+        ? `<option value="">${currentLang === "bn" ? "কোনো প্রাপক পাওয়া যায়নি" : "No recipient found"}</option>`
+        : recipients.map(r => `<option value="${r.id}">${r.id} — ${r.name} (${r.address})</option>`).join("");
     }
 
     function transferPoolForm() {
@@ -1788,51 +1520,23 @@
       const targetRole = document.getElementById("xfer-target-role").value;
       const formId = document.getElementById("xfer-form-select").value;
       const targetId = document.getElementById("xfer-target-select").value;
-
-      const allowedRoles = ["investor", "farmer"];
-      if (!allowedRoles.includes(senderRole) || !allowedRoles.includes(targetRole)) {
-        showTransferStatus(
-          currentLang === "bn"
-            ? "ট্রান্সফার বাতিল করা হয়েছে: শুধু Investor এবং Farmer-রাই নিজেদের মধ্যে ফর্ম ট্রান্সফার করতে পারবেন।"
-            : "Transfer blocked: Only Investors and Farmers can transfer forms between each other.",
-          false
-        );
+      if (!["investor", "farmer"].includes(senderRole) || !["investor", "farmer"].includes(targetRole)) {
+        showTransferStatus(currentLang === "bn" ? "শুধু Investor এবং Farmer-রাই নিজেদের মধ্যে ফর্ম ট্রান্সফার করতে পারবেন।" : "Only Investors and Farmers can transfer forms between each other.", false);
         return;
       }
-
       if (senderRole === targetRole) {
-        showTransferStatus(
-          currentLang === "bn"
-            ? "শুধু একজন Investor থেকে Farmer অথবা একজন Farmer থেকে Investor-এর মধ্যে ফর্ম ট্রান্সফার করা যাবে (একই রোলে নয়)।"
-            : "Forms can only be exchanged between an Investor and a Farmer (not within the same role).",
-          false
-        );
+        showTransferStatus(currentLang === "bn" ? "শুধু Investor থেকে Farmer অথবা Farmer থেকে Investor-এর মধ্যে ট্রান্সফার করা যাবে।" : "Forms can only be exchanged between an Investor and a Farmer.", false);
         return;
       }
-
       const formObj = poolForms.find(f => f.id === formId);
       const targetObj = poolForms.find(f => f.id === targetId);
-
       if (!formObj || !targetObj) {
-        showTransferStatus(
-          currentLang === "bn"
-            ? "অনুগ্রহ করে একটি বৈধ ফর্ম এবং প্রাপক নির্বাচন করুন।"
-            : "Please select a valid form and recipient.",
-          false
-        );
+        showTransferStatus(currentLang === "bn" ? "বৈধ ফর্ম ও প্রাপক নির্বাচন করুন।" : "Please select a valid form and recipient.", false);
         return;
       }
-
-      const targetLabel = targetRole === "farmer" ? "Farmer" : "Investor";
-      formObj.sharedWith = `${targetObj.name} (${targetLabel}, ${targetObj.id})`;
-
+      formObj.sharedWith = `${targetObj.name} (${targetRole === "farmer" ? "Farmer" : "Investor"}, ${targetObj.id})`;
       renderPoolForms();
-      showTransferStatus(
-        currentLang === "bn"
-          ? `সফলভাবে ট্রান্সফার হয়েছে: ${formObj.name} (${formObj.id})-এর ফর্মটি ${targetObj.name} (${targetLabel})-এর সাথে বিনিময় হয়েছে।`
-          : `Transferred: ${formObj.name}'s form (${formObj.id}) exchanged with ${targetObj.name} (${targetLabel}).`,
-        true
-      );
+      showTransferStatus(currentLang === "bn" ? `${formObj.name} (${formObj.id})-এর ফর্মটি ${targetObj.name}-এর সাথে বিনিময় হয়েছে।` : `Transferred ${formObj.name}'s form (${formObj.id}) to ${targetObj.name}.`, true);
     }
 
     function showTransferStatus(msg, isOk) {
@@ -1842,179 +1546,77 @@
     }
 
     function renderPoolForms() {
-      const grid = document.getElementById("pool-forms-grid");
-      grid.innerHTML = poolForms
-        .map(f => {
-          const isInv = f.role === "investor";
-          const roleBadge = currentLang === "bn"
-            ? (isInv ? "💼 Investor ফর্ম" : "🌾 Farmer ফর্ম")
-            : (isInv ? "💼 Investor Form" : "🌾 Farmer Form");
-
-          return currentLang === "bn"
-            ? `<div class="listing-card">
-                <span class="pill">${roleBadge} | ${f.id}</span>
-                <h3>${f.name}</h3>
-                <p><strong>ভোটার আইডি (NID):</strong> ${f.voterId}</p>
-                <p><strong>ঠিকানা:</strong> ${f.address}</p>
-                <p><strong>ফর্ম ট্রান্সফার স্ট্যাটাস:</strong> ${f.sharedWith}</p>
-              </div>`
-            : `<div class="listing-card">
-                <span class="pill">${roleBadge} | ${f.id}</span>
-                <h3>${f.name}</h3>
-                <p><strong>Voter ID (NID):</strong> ${f.voterId}</p>
-                <p><strong>Address:</strong> ${f.address}</p>
-                <p><strong>Form Transfer Status:</strong> ${f.sharedWith}</p>
-              </div>`;
-        })
-        .join("");
+      document.getElementById("pool-forms-grid").innerHTML = poolForms.map(f => {
+        const isInv = f.role === "investor";
+        const badge = currentLang === "bn" ? (isInv ? "💼 Investor ফর্ম" : "🌾 Farmer ফর্ম") : (isInv ? "💼 Investor Form" : "🌾 Farmer Form");
+        return currentLang === "bn"
+          ? `<div class="listing-card"><span class="pill">${badge} | ${f.id}</span><h3>${f.name}</h3><p><strong>ভোটার আইডি (NID):</strong> ${f.voterId}</p><p><strong>ঠিকানা:</strong> ${f.address}</p><p><strong>ট্রান্সফার স্ট্যাটাস:</strong> ${f.sharedWith}</p></div>`
+          : `<div class="listing-card"><span class="pill">${badge} | ${f.id}</span><h3>${f.name}</h3><p><strong>Voter ID (NID):</strong> ${f.voterId}</p><p><strong>Address:</strong> ${f.address}</p><p><strong>Transfer Status:</strong> ${f.sharedWith}</p></div>`;
+      }).join("");
     }
 
     function setLang(lang) {
       currentLang = lang;
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
       document.getElementById("btn-bn").classList.toggle("active", lang === "bn");
-
       const t = dict[lang];
-      document.getElementById("btn-reset-app").textContent = t.resetBtn;
-      document.getElementById("hero-title").textContent = t.heroTitle;
-      document.getElementById("hero-sub").textContent = t.heroSub;
-      document.getElementById("b1").textContent = t.b1;
-      document.getElementById("b2").textContent = t.b2;
-      document.getElementById("b3").textContent = t.b3;
-      document.getElementById("b4").textContent = t.b4;
-      document.getElementById("b5").textContent = t.b5;
-      document.getElementById("q-head").textContent = t.qHead;
-      document.getElementById("q1-ref").textContent = t.q1Ref;
-      document.getElementById("q1-text").textContent = t.q1Text;
-      document.getElementById("q2-ref").textContent = t.q2Ref;
-      document.getElementById("q2-text").textContent = t.q2Text;
-      document.getElementById("g-head").textContent = t.gHead;
-      document.getElementById("s1").innerHTML = t.s1;
-      document.getElementById("s2").innerHTML = t.s2;
-      document.getElementById("s3").innerHTML = t.s3;
-      document.getElementById("s4").innerHTML = t.s4;
-      document.getElementById("s5").innerHTML = t.s5;
-      document.getElementById("t-pool").textContent = t.tPool;
-      document.getElementById("t-market").textContent = t.tMkt;
-      document.getElementById("t-planner").textContent = t.tPlan;
-      document.getElementById("t-doctor").textContent = t.tDoc;
-      document.getElementById("t-eng").textContent = t.tEng;
-      document.getElementById("pool-title").textContent = t.poolTitle;
-      document.getElementById("pool-desc").textContent = t.poolDesc;
-      document.getElementById("lbl-crop").textContent = t.lblCrop;
-      document.getElementById("lbl-pool-bigha").textContent = t.lblPoolBigha;
-      document.getElementById("lbl-inv-count").textContent = t.lblInvCount;
-      document.getElementById("lbl-cost").textContent = t.lblCost;
-      document.getElementById("lbl-qty").textContent = t.lblQty;
-      document.getElementById("lbl-rate").textContent = t.lblRate;
-      document.getElementById("lbl-share").textContent = t.lblShare;
-      document.getElementById("sub-inv-weights").textContent = t.subInvWeights;
-      document.getElementById("lbl-w1").textContent = t.lblW1;
-      document.getElementById("lbl-w2").textContent = t.lblW2;
-      document.getElementById("lbl-w3").textContent = t.lblW3;
-      document.getElementById("m-land-lbl").textContent = t.mLand;
-      document.getElementById("m-sale-lbl").textContent = t.mSale;
-      document.getElementById("m-profit-lbl").textContent = t.mProfit;
-      document.getElementById("m-farmer-p-lbl").textContent = t.mFarmerP;
-      document.getElementById("m-inv-lbl").textContent = t.mInv;
-      document.getElementById("m-fee-lbl").textContent = t.mFee;
-      document.getElementById("inv-form-title").textContent = t.invFormTitle;
-      document.getElementById("lbl-inv-name").textContent = t.lblInvName;
-      document.getElementById("lbl-inv-nid").textContent = t.lblInvNid;
-      document.getElementById("lbl-inv-addr").textContent = t.lblInvAddr;
-      document.getElementById("btn-save-inv").textContent = t.btnSaveInv;
-      document.getElementById("frm-form-title").textContent = t.frmFormTitle;
-      document.getElementById("lbl-frm-name").textContent = t.lblFrmName;
-      document.getElementById("lbl-frm-nid").textContent = t.lblFrmNid;
-      document.getElementById("lbl-frm-addr").textContent = t.lblFrmAddr;
-      document.getElementById("btn-save-frm").textContent = t.btnSaveFrm;
-      document.getElementById("xfer-title").textContent = t.xferTitle;
-      document.getElementById("xfer-desc").textContent = t.xferDesc;
-      document.getElementById("lbl-xfer-sender-role").textContent = t.lblXferSenderRole;
-      document.getElementById("lbl-xfer-form").textContent = t.lblXferForm;
-      document.getElementById("lbl-xfer-target-role").textContent = t.lblXferTargetRole;
-      document.getElementById("lbl-xfer-target").textContent = t.lblXferTarget;
-      document.getElementById("btn-xfer-form").textContent = t.btnXferForm;
-      document.getElementById("submitted-forms-heading").textContent = t.submittedFormsHeading;
-      document.getElementById("mkt-title").textContent = t.mktTitle;
-      document.getElementById("mkt-desc").textContent = t.mktDesc;
-      document.getElementById("mkt-post-heading").textContent = t.mktPostHeading;
-      document.getElementById("lbl-m-crop").textContent = t.lblMCrop;
-      document.getElementById("lbl-m-qty").textContent = t.lblMQty;
-      document.getElementById("lbl-m-price").textContent = t.lblMPrice;
-      document.getElementById("lbl-m-mid").textContent = t.lblMMid;
-      document.getElementById("btn-add-listing").textContent = t.btnAddListing;
-      document.getElementById("buyer-form-title").textContent = t.buyerFormTitle;
-      document.getElementById("lbl-buyer-name").textContent = t.lblBuyerName;
-      document.getElementById("lbl-buyer-phone").textContent = t.lblBuyerPhone;
-      document.getElementById("lbl-buyer-dest").textContent = t.lblBuyerDest;
-      document.getElementById("lbl-buyer-qty").textContent = t.lblBuyerQty;
-      document.getElementById("lbl-buyer-pay").textContent = t.lblBuyerPay;
-      document.getElementById("btn-confirm-buy").textContent = t.btnConfirmBuy;
-      document.getElementById("btn-cancel-buy").textContent = t.btnCancelBuy;
-      document.getElementById("hotel-buy-title").textContent = t.hotelBuyTitle;
-      document.getElementById("hotel-buy-desc").textContent = t.hotelBuyDesc;
-      document.getElementById("lbl-hotel-name").textContent = t.lblHotelName;
-      document.getElementById("lbl-animal-type").textContent = t.lblAnimalType;
-      document.getElementById("lbl-animal-count").textContent = t.lblAnimalCount;
-      document.getElementById("lbl-animal-rate").textContent = t.lblAnimalRate;
-      document.getElementById("lbl-hotel-loc").textContent = t.lblHotelLoc;
-      document.getElementById("btn-hotel-order").textContent = t.btnHotelOrder;
-      document.getElementById("orders-log-title").textContent = t.ordersLogTitle;
-      document.getElementById("plan-title").textContent = t.planTitle;
-      document.getElementById("plan-desc").textContent = t.planDesc;
-      document.getElementById("lbl-dist").textContent = t.lblDist;
-      document.getElementById("lbl-pcrop").textContent = t.lblPCrop;
-      document.getElementById("lbl-harvest-horizon").textContent = t.lblHarvestHorizon;
-      document.getElementById("lbl-land-amt").textContent = t.lblLandAmt;
-      document.getElementById("lbl-land-unit").textContent = t.lblLandUnit;
-      document.getElementById("lbl-cow-count").textContent = t.lblCowCount;
-      document.getElementById("lbl-soil-type").textContent = t.lblSoilType;
-      document.getElementById("hazard-title").textContent = t.hazardTitle;
-      document.getElementById("roadmap-title").textContent = t.roadmapTitle;
-      document.getElementById("animal-roadmap-title").textContent = t.animalRoadmapTitle;
-      document.getElementById("cmp-title").textContent = t.cmpTitle;
-      document.getElementById("lbl-cmp-month").textContent = t.lblCmpMonth;
-      document.getElementById("price-title").textContent = t.priceTitle;
-      document.getElementById("price-note").textContent = t.priceNote;
-      document.getElementById("th-item").textContent = t.thItem;
-      document.getElementById("th-unit").textContent = t.thUnit;
-      document.getElementById("th-price").textContent = t.thPrice;
-      document.getElementById("th-use").textContent = t.thUse;
-      document.getElementById("doc-title").textContent = t.docTitle;
-      document.getElementById("doc-desc").textContent = t.docDesc;
-      document.getElementById("lbl-symptom").textContent = t.lblSymptom;
-      document.getElementById("lbl-photo").textContent = t.lblPhoto;
-      document.getElementById("eng-title").textContent = t.engTitle;
-      document.getElementById("eng-desc").textContent = t.engDesc;
-      document.getElementById("lbl-eng-buyer-dist").textContent = t.lblEngBuyerDist;
-      document.getElementById("lbl-eng-qty").textContent = t.lblEngQty;
-      document.getElementById("eng-add-heading").textContent = t.engAddHeading;
-      document.getElementById("lbl-fac-name").textContent = t.lblFacName;
-      document.getElementById("lbl-bscic-plot").textContent = t.lblBscicPlot;
-      document.getElementById("lbl-prod-cat").textContent = t.lblProdCat;
-      document.getElementById("lbl-prod-name").textContent = t.lblProdName;
-      document.getElementById("lbl-prod-price").textContent = t.lblProdPrice;
-      document.getElementById("lbl-prod-warranty").textContent = t.lblProdWarranty;
-      document.getElementById("lbl-prod-spec").textContent = t.lblProdSpec;
-      document.getElementById("btn-add-eng").textContent = t.btnAddEng;
-      document.getElementById("chat-fab-btn").textContent = t.chatFab;
-      document.getElementById("chat-head-title").textContent = t.chatHead;
-      document.getElementById("chat-input").placeholder = t.chatPlaceholder;
-      document.getElementById("chat-send-btn").textContent = t.chatSend;
-      document.getElementById("footer-txt").textContent = t.footer;
+      Object.entries({
+        "btn-reset-app": t.resetBtn, "hero-title": t.heroTitle, "hero-sub": t.heroSub,
+        "b1": t.b1, "b2": t.b2, "b3": t.b3, "b4": t.b4, "b5": t.b5,
+        "q-head": t.qHead, "q1-ref": t.q1Ref, "q1-text": t.q1Text, "q2-ref": t.q2Ref, "q2-text": t.q2Text,
+        "g-head": t.gHead, "s1": t.s1, "s2": t.s2, "s3": t.s3, "s4": t.s4, "s5": t.s5,
+        "t-pool": t.tPool, "t-market": t.tMkt, "t-planner": t.tPlan, "t-doctor": t.tDoc, "t-eng": t.tEng,
+        "pool-title": t.poolTitle, "pool-desc": t.poolDesc, "lbl-crop": t.lblCrop, "lbl-pool-dist": t.lblPoolDist,
+        "lbl-pool-bigha": t.lblPoolBigha, "lbl-inv-count": t.lblInvCount, "lbl-cost": t.lblCost, "lbl-qty": t.lblQty,
+        "lbl-rate": t.lblRate, "lbl-share": t.lblShare, "sub-inv-weights": t.subInvWeights,
+        "lbl-w1": t.lblW1, "lbl-w2": t.lblW2, "lbl-w3": t.lblW3,
+        "m-land-lbl": t.mLand, "m-sale-lbl": t.mSale, "m-profit-lbl": t.mProfit,
+        "m-farmer-p-lbl": t.mFarmerP, "m-inv-lbl": t.mInv, "m-fee-lbl": t.mFee,
+        "inv-form-title": t.invFormTitle, "lbl-inv-name": t.lblInvName, "lbl-inv-nid": t.lblInvNid, "lbl-inv-addr": t.lblInvAddr, "btn-save-inv": t.btnSaveInv,
+        "frm-form-title": t.frmFormTitle, "lbl-frm-name": t.lblFrmName, "lbl-frm-nid": t.lblFrmNid, "lbl-frm-addr": t.lblFrmAddr, "btn-save-frm": t.btnSaveFrm,
+        "xfer-title": t.xferTitle, "xfer-desc": t.xferDesc, "lbl-xfer-sender-role": t.lblXferSenderRole,
+        "lbl-xfer-form": t.lblXferForm, "lbl-xfer-target-role": t.lblXferTargetRole, "lbl-xfer-target": t.lblXferTarget,
+        "btn-xfer-form": t.btnXferForm, "submitted-forms-heading": t.submittedFormsHeading,
+        "mkt-title": t.mktTitle, "mkt-desc": t.mktDesc, "mkt-post-heading": t.mktPostHeading,
+        "lbl-m-crop": t.lblMCrop, "lbl-m-qty": t.lblMQty, "lbl-m-price": t.lblMPrice, "lbl-m-mid": t.lblMMid, "btn-add-listing": t.btnAddListing,
+        "buyer-form-title": t.buyerFormTitle, "lbl-buyer-name": t.lblBuyerName, "lbl-buyer-phone": t.lblBuyerPhone,
+        "lbl-buyer-dest": t.lblBuyerDest, "lbl-buyer-qty": t.lblBuyerQty, "lbl-buyer-pay": t.lblBuyerPay,
+        "btn-confirm-buy": t.btnConfirmBuy, "btn-cancel-buy": t.btnCancelBuy,
+        "hotel-buy-title": t.hotelBuyTitle, "hotel-buy-desc": t.hotelBuyDesc, "lbl-hotel-name": t.lblHotelName,
+        "lbl-animal-type": t.lblAnimalType, "lbl-animal-count": t.lblAnimalCount, "lbl-animal-rate": t.lblAnimalRate,
+        "lbl-hotel-loc": t.lblHotelLoc, "btn-hotel-order": t.btnHotelOrder, "orders-log-title": t.ordersLogTitle,
+        "plan-title": t.planTitle, "plan-desc": t.planDesc, "lbl-dist": t.lblDist, "lbl-pcrop": t.lblPCrop,
+        "lbl-harvest-horizon": t.lblHarvestHorizon, "lbl-land-amt": t.lblLandAmt, "lbl-land-unit": t.lblLandUnit,
+        "lbl-cow-count": t.lblCowCount, "lbl-soil-type": t.lblSoilType,
+        "reg-table-title": t.regTableTitle, "th-reg-crop": t.thRegCrop, "th-reg-best": t.thRegBest,
+        "th-reg-short": t.thRegShort, "th-reg-why": t.thRegWhy,
+        "hazard-title": t.hazardTitle, "roadmap-title": t.roadmapTitle, "animal-roadmap-title": t.animalRoadmapTitle,
+        "cmp-title": t.cmpTitle, "lbl-cmp-month": t.lblCmpMonth,
+        "price-title": t.priceTitle, "price-note": t.priceNote,
+        "th-item": t.thItem, "th-unit": t.thUnit, "th-price": t.thPrice, "th-use": t.thUse,
+        "doc-title": t.docTitle, "doc-desc": t.docDesc, "lbl-symptom": t.lblSymptom, "lbl-photo": t.lblPhoto,
+        "eng-title": t.engTitle, "eng-desc": t.engDesc, "lbl-eng-buyer-dist": t.lblEngBuyerDist, "lbl-eng-qty": t.lblEngQty,
+        "eng-add-heading": t.engAddHeading, "lbl-fac-name": t.lblFacName, "lbl-bscic-plot": t.lblBscicPlot,
+        "lbl-prod-cat": t.lblProdCat, "lbl-prod-name": t.lblProdName, "lbl-prod-price": t.lblProdPrice,
+        "lbl-prod-warranty": t.lblProdWarranty, "lbl-prod-spec": t.lblProdSpec, "btn-add-eng": t.btnAddEng,
+        "footer-txt": t.footer
+      }).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (["s1", "s2", "s3", "s4", "s5"].includes(id)) el.innerHTML = val;
+        else el.textContent = val;
+      });
 
-      ["crop-name", "investor-count", "plan-dist", "plan-crop", "harvest-horizon", "land-unit", "soil-type", "cmp-month", "eng-buyer-dist", "buyer-pay", "prod-cat", "xfer-sender-role", "xfer-target-role", "animal-type"].forEach(id => {
+      ["crop-name", "pool-dist", "investor-count", "plan-dist", "plan-crop", "harvest-horizon", "land-unit", "soil-type", "cmp-month", "eng-buyer-dist", "buyer-pay", "prod-cat", "xfer-sender-role", "xfer-target-role", "animal-type"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         Array.from(el.options).forEach(opt => {
-          if (opt.dataset.bn && opt.dataset.en) {
-            opt.textContent = lang === "bn" ? opt.dataset.bn : opt.dataset.en;
-          }
+          if (opt.dataset.bn && opt.dataset.en) opt.textContent = lang === "bn" ? opt.dataset.bn : opt.dataset.en;
         });
       });
 
       toggleThirdInvestor();
+      renderPoolRegionalInsight();
       calculateSettlement();
       populateSenderForms();
       populateTargetRecipients();
@@ -2023,11 +1625,11 @@
       updateHotelOrderPreview();
       renderBuyerOrders();
       renderPlanner();
+      renderRegionalMapTable();
       renderCropComparison();
       renderInputPrices();
       diagnoseLeaf();
       renderEngCatalog();
-      renderChatChips();
     }
 
     function openTab(tab) {
@@ -2044,20 +1646,16 @@
       const rate = Math.max(0, parseFloat(document.getElementById("market-rate").value) || 0);
       const cost = Math.max(0, parseFloat(document.getElementById("farm-cost").value) || 0);
       const sharePct = Math.min(80, Math.max(0, parseFloat(document.getElementById("investor-share").value) || 0));
-
       const w1 = Math.max(0, parseFloat(document.getElementById("w1").value) || 0);
       const w2 = Math.max(0, parseFloat(document.getElementById("w2").value) || 0);
       const w3 = count === 3 ? Math.max(0, parseFloat(document.getElementById("w3").value) || 0) : 0;
-
       const weights = count === 3 ? [w1, w2, w3] : [w1, w2];
       const sumW = weights.reduce((a, b) => a + b, 0);
-
       const totalSale = qty * rate;
       const netProfit = totalSale - cost;
       const combinedInvestorProfit = netProfit > 0 ? netProfit * (sharePct / 100) : 0;
       const farmerProfit = netProfit > 0 ? netProfit - combinedInvestorProfit : netProfit;
       const appFee = totalSale * 0.01;
-
       const unitLabel = currentLang === "bn" ? "ইউনিট" : "Units";
       document.getElementById("m-land").textContent = `${units} ${unitLabel} | ${formatBDT(cost)}`;
       document.getElementById("m-sale").textContent = formatBDT(totalSale);
@@ -2065,37 +1663,17 @@
       document.getElementById("m-farmer-p").textContent = formatBDT(farmerProfit);
       document.getElementById("m-inv").textContent = formatBDT(combinedInvestorProfit);
       document.getElementById("m-fee").textContent = formatBDT(appFee);
-
-      const breakdownEl = document.getElementById("investor-breakdown");
-      breakdownEl.innerHTML = weights
-        .map((cap, idx) => {
-          const prop = sumW > 0 ? cap / sumW : 1 / weights.length;
-          const pctLabel = (prop * 100).toFixed(1);
-          const indivProfit = combinedInvestorProfit * prop;
-          return currentLang === "bn"
-            ? `<div class="inv-card">
-                <div class="metric-label">বিনিয়োগকারী ${idx + 1} (খরচ/পুঁজি: ${formatBDT(cap)} | অংশ: ${pctLabel}%)</div>
-                <div class="metric-val" style="font-size:1.05rem;">মুনাফা: ${formatBDT(indivProfit)}</div>
-              </div>`
-            : `<div class="inv-card">
-                <div class="metric-label">Investor ${idx + 1} (Spending: ${formatBDT(cap)} | Share: ${pctLabel}%)</div>
-                <div class="metric-val" style="font-size:1.05rem;">Profit: ${formatBDT(indivProfit)}</div>
-              </div>`;
-        })
-        .join("");
-
-      const note = document.getElementById("pool-note");
-      if (currentLang === "bn") {
-        note.textContent =
-          netProfit > 0
-            ? `${units} ${unitLabel} স্কেলে মোট খরচ ${formatBDT(cost)} ও মোট বিক্রি ${formatBDT(totalSale)} হলে মোট নিট লাভ ${formatBDT(netProfit)} (কৃষক/খামারির অংশ ${formatBDT(farmerProfit)} এবং ${count} জন বিনিয়োগকারীর মোট মুনাফা ${formatBDT(combinedInvestorProfit)})। প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}।`
-            : `${units} ${unitLabel} স্কেলে মোট খরচ ${formatBDT(cost)} ও মোট বিক্রি ${formatBDT(totalSale)}। প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে অ্যাপ ফি ${formatBDT(appFee)}। নিট লাভ না থাকায় কোনো স্থির সুদ নেই।`;
-      } else {
-        note.textContent =
-          netProfit > 0
-            ? `For ${units} ${unitLabel} with ${formatBDT(cost)} total spending and ${formatBDT(totalSale)} output sale, net profit is ${formatBDT(netProfit)} (Farmer share: ${formatBDT(farmerProfit)}, ${count} Co-Investors combined profit: ${formatBDT(combinedInvestorProfit)}). App fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}.`
-            : `For ${units} ${unitLabel} with ${formatBDT(cost)} spending and ${formatBDT(totalSale)} sales, app fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}. With no net profit, no fixed interest applies.`;
-      }
+      document.getElementById("investor-breakdown").innerHTML = weights.map((cap, idx) => {
+        const prop = sumW > 0 ? cap / sumW : 1 / weights.length;
+        const pctLabel = (prop * 100).toFixed(1);
+        const indivProfit = combinedInvestorProfit * prop;
+        return currentLang === "bn"
+          ? `<div class="inv-card"><div class="metric-label">বিনিয়োগকারী ${idx + 1} (খরচ/পুঁজি: ${formatBDT(cap)} | অংশ: ${pctLabel}%)</div><div class="metric-val" style="font-size:1.05rem;">মুনাফা: ${formatBDT(indivProfit)}</div></div>`
+          : `<div class="inv-card"><div class="metric-label">Investor ${idx + 1} (Spending: ${formatBDT(cap)} | Share: ${pctLabel}%)</div><div class="metric-val" style="font-size:1.05rem;">Profit: ${formatBDT(indivProfit)}</div></div>`;
+      }).join("");
+      document.getElementById("pool-note").textContent = currentLang === "bn"
+        ? (netProfit > 0 ? `${units} ${unitLabel} স্কেলে মোট খরচ ${formatBDT(cost)} ও মোট বিক্রি ${formatBDT(totalSale)} হলে নিট লাভ ${formatBDT(netProfit)} (কৃষক/খামারি ${formatBDT(farmerProfit)}, ${count} জন বিনিয়োগকারী ${formatBDT(combinedInvestorProfit)})। প্রতি ১,০০০ টাকায় ১০ টাকা হিসেবে ফি ${formatBDT(appFee)}।` : `${units} ${unitLabel} স্কেলে খরচ ${formatBDT(cost)}, বিক্রি ${formatBDT(totalSale)}, ফি ${formatBDT(appFee)}। কোনো স্থির সুদ নেই।`)
+        : (netProfit > 0 ? `For ${units} ${unitLabel} with ${formatBDT(cost)} spending and ${formatBDT(totalSale)} sales, net profit is ${formatBDT(netProfit)} (Farmer: ${formatBDT(farmerProfit)}, ${count} Co-Investors: ${formatBDT(combinedInvestorProfit)}). Fee at 10 BDT per 1,000 BDT is ${formatBDT(appFee)}.` : `For ${units} ${unitLabel} with ${formatBDT(cost)} spending and ${formatBDT(totalSale)} sales, fee is ${formatBDT(appFee)}. No fixed interest applies.`);
     }
 
     function addListing() {
@@ -2103,64 +1681,33 @@
       const qty = Math.max(1, parseFloat(document.getElementById("m-qty").value) || 100);
       const directRate = Math.max(1, parseFloat(document.getElementById("m-price").value) || 35);
       const middlemanRate = Math.max(1, parseFloat(document.getElementById("m-mid").value) || 25);
-
-      listings.unshift({
-        cropEn: cropVal,
-        cropBn: cropVal,
-        qty,
-        directRate,
-        middlemanRate,
-        seller: currentLang === "bn" ? "নিবন্ধিত কৃষক (Agri Master)" : "Verified Farmer (Agri Master)"
-      });
+      listings.unshift({ cropEn: cropVal, cropBn: cropVal, qty, directRate, middlemanRate, seller: currentLang === "bn" ? "নিবন্ধিত কৃষক" : "Verified Farmer" });
       selectedListingIndex = 0;
       renderListings();
     }
 
     function renderListings() {
-      const grid = document.getElementById("listing-grid");
-      grid.innerHTML = listings
-        .map((item, idx) => {
-          const totalVal = item.qty * item.directRate;
-          const appFee = totalVal * 0.01;
-          const extraGain = Math.max(0, (item.directRate - item.middlemanRate) * item.qty);
-          const title = currentLang === "bn" ? item.cropBn : item.cropEn;
-          return currentLang === "bn"
-            ? `<div class="listing-card">
-                <span class="pill">ফড়িয়া ছাড়া +${formatBDT(extraGain)} বেশি আয়</span>
-                <h3>${title}</h3>
-                <p><strong>বিক্রেতা:</strong> ${item.seller}</p>
-                <p><strong>মজুদ:</strong> ${item.qty} কেজি | <strong>সরাসরি দর:</strong> ৳${item.directRate}/কেজি (ফড়িয়া: ৳${item.middlemanRate}/কেজি)</p>
-                <p><strong>মোট মূল্য:</strong> ${formatBDT(totalVal)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(appFee)}</p>
-                <button class="btn-secondary" onclick="openBuyerForm(${idx})">🛒 Buy / কিনুন</button>
-              </div>`
-            : `<div class="listing-card">
-                <span class="pill">+${formatBDT(extraGain)} Saved vs Middleman</span>
-                <h3>${title}</h3>
-                <p><strong>Seller:</strong> ${item.seller}</p>
-                <p><strong>Available:</strong> ${item.qty} kg | <strong>Direct Rate:</strong> ৳${item.directRate}/kg (Faria: ৳${item.middlemanRate}/kg)</p>
-                <p><strong>Total Stock Value:</strong> ${formatBDT(totalVal)} | <strong>App Fee (10/1000):</strong> ${formatBDT(appFee)}</p>
-                <button class="btn-secondary" onclick="openBuyerForm(${idx})">🛒 Buy Crop</button>
-              </div>`;
-        })
-        .join("");
+      document.getElementById("listing-grid").innerHTML = listings.map((item, idx) => {
+        const totalVal = item.qty * item.directRate;
+        const appFee = totalVal * 0.01;
+        const extraGain = Math.max(0, (item.directRate - item.middlemanRate) * item.qty);
+        const title = currentLang === "bn" ? item.cropBn : item.cropEn;
+        return currentLang === "bn"
+          ? `<div class="listing-card"><span class="pill">ফড়িয়া ছাড়া +${formatBDT(extraGain)} বেশি আয়</span><h3>${title}</h3><p><strong>বিক্রেতা:</strong> ${item.seller}</p><p><strong>মজুদ:</strong> ${item.qty} কেজি | <strong>সরাসরি দর:</strong> ৳${item.directRate}/কেজি (ফড়িয়া: ৳${item.middlemanRate}/কেজি)</p><p><strong>মোট মূল্য:</strong> ${formatBDT(totalVal)} | <strong>ফি (১০/১০০০):</strong> ${formatBDT(appFee)}</p><button class="btn-secondary" onclick="openBuyerForm(${idx})">🛒 কিনুন</button></div>`
+          : `<div class="listing-card"><span class="pill">+${formatBDT(extraGain)} vs Middleman</span><h3>${title}</h3><p><strong>Seller:</strong> ${item.seller}</p><p><strong>Available:</strong> ${item.qty} kg | <strong>Direct Rate:</strong> ৳${item.directRate}/kg (Faria: ৳${item.middlemanRate}/kg)</p><p><strong>Stock Value:</strong> ${formatBDT(totalVal)} | <strong>Fee (10/1000):</strong> ${formatBDT(appFee)}</p><button class="btn-secondary" onclick="openBuyerForm(${idx})">🛒 Buy Crop</button></div>`;
+      }).join("");
     }
 
     function openBuyerForm(idx) {
       selectedListingIndex = idx;
       const item = listings[idx];
       if (!item) return;
-
       const box = document.getElementById("buyer-order-box");
       box.classList.add("active");
-
       const qtyInput = document.getElementById("buyer-qty");
       qtyInput.max = Math.max(1, item.qty);
-      if (parseFloat(qtyInput.value) > item.qty) {
-        qtyInput.value = Math.max(1, Math.min(200, item.qty));
-      }
-
+      if (parseFloat(qtyInput.value) > item.qty) qtyInput.value = Math.max(1, Math.min(200, item.qty));
       updateBuyerOrderPreview();
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function closeBuyerForm() {
@@ -2170,56 +1717,27 @@
     function updateBuyerOrderPreview() {
       const item = listings[selectedListingIndex];
       if (!item) return;
-
       const title = currentLang === "bn" ? item.cropBn : item.cropEn;
-      const requestedQty = Math.max(0, parseFloat(document.getElementById("buyer-qty").value) || 0);
-      const buyQty = Math.min(requestedQty, item.qty);
+      const buyQty = Math.min(Math.max(0, parseFloat(document.getElementById("buyer-qty").value) || 0), item.qty);
       const orderAmt = buyQty * item.directRate;
       const appFee = orderAmt * 0.01;
-      const buyerTotal = orderAmt + appFee;
-
-      document.getElementById("buyer-selected-crop").textContent =
-        currentLang === "bn"
-          ? `নির্বাচিত ফসল: ${title} | বিক্রেতা: ${item.seller} | বর্তমান মজুদ: ${item.qty} কেজি | দর: ৳${item.directRate}/কেজি`
-          : `Selected Crop: ${title} | Seller: ${item.seller} | Stock: ${item.qty} kg | Rate: ৳${item.directRate}/kg`;
-
-      document.getElementById("buyer-order-preview").innerHTML =
-        currentLang === "bn"
-          ? `<div><div class="metric-label">কেনার পরিমাণ</div><div class="metric-val" style="font-size:1rem;">${buyQty} কেজি</div></div>
-             <div><div class="metric-label">ফসলের মূল্য</div><div class="metric-val">${formatBDT(orderAmt)}</div></div>
-             <div><div class="metric-label">অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)</div><div class="metric-val">${formatBDT(appFee)}</div></div>
-             <div><div class="metric-label">মোট পরিশোধযোগ্য</div><div class="metric-val">${formatBDT(buyerTotal)}</div></div>`
-          : `<div><div class="metric-label">Buy Quantity</div><div class="metric-val" style="font-size:1rem;">${buyQty} kg</div></div>
-             <div><div class="metric-label">Crop Amount</div><div class="metric-val">${formatBDT(orderAmt)}</div></div>
-             <div><div class="metric-label">App Fee (10 BDT / 1,000 BDT)</div><div class="metric-val">${formatBDT(appFee)}</div></div>
-             <div><div class="metric-label">Total Payable</div><div class="metric-val">${formatBDT(buyerTotal)}</div></div>`;
+      document.getElementById("buyer-selected-crop").textContent = currentLang === "bn"
+        ? `নির্বাচিত ফসল: ${title} | মজুদ: ${item.qty} কেজি | দর: ৳${item.directRate}/কেজি`
+        : `Selected Crop: ${title} | Stock: ${item.qty} kg | Rate: ৳${item.directRate}/kg`;
+      document.getElementById("buyer-order-preview").innerHTML = currentLang === "bn"
+        ? `<div><div class="metric-label">পরিমাণ</div><div class="metric-val" style="font-size:1rem;">${buyQty} কেজি</div></div><div><div class="metric-label">মূল্য</div><div class="metric-val">${formatBDT(orderAmt)}</div></div><div><div class="metric-label">ফি (১০/১০০০)</div><div class="metric-val">${formatBDT(appFee)}</div></div><div><div class="metric-label">মোট</div><div class="metric-val">${formatBDT(orderAmt + appFee)}</div></div>`
+        : `<div><div class="metric-label">Qty</div><div class="metric-val" style="font-size:1rem;">${buyQty} kg</div></div><div><div class="metric-label">Amount</div><div class="metric-val">${formatBDT(orderAmt)}</div></div><div><div class="metric-label">Fee (10/1000)</div><div class="metric-val">${formatBDT(appFee)}</div></div><div><div class="metric-label">Total</div><div class="metric-val">${formatBDT(orderAmt + appFee)}</div></div>`;
     }
 
     function confirmBuyerOrder() {
       const item = listings[selectedListingIndex];
       if (!item || item.qty <= 0) return;
-
       const buyerName = document.getElementById("buyer-name").value.trim() || "Verified Buyer";
       const buyerDest = document.getElementById("buyer-dest").value.trim() || "Chattogram";
-      const requestedQty = Math.max(1, parseFloat(document.getElementById("buyer-qty").value) || 1);
-      const buyQty = Math.min(requestedQty, item.qty);
-
+      const buyQty = Math.min(Math.max(1, parseFloat(document.getElementById("buyer-qty").value) || 1), item.qty);
       const orderAmt = buyQty * item.directRate;
-      const appFee = orderAmt * 0.01;
-      const title = currentLang === "bn" ? item.cropBn : item.cropEn;
-
       item.qty = Math.max(0, item.qty - buyQty);
-
-      buyerOrders.unshift({
-        buyerName,
-        buyerDest,
-        cropTitle: title,
-        seller: item.seller,
-        buyQty,
-        orderAmt,
-        appFee
-      });
-
+      buyerOrders.unshift({ buyerName, buyerDest, cropTitle: `${currentLang === "bn" ? item.cropBn : item.cropEn} (${buyQty} kg)`, seller: item.seller, orderAmt, appFee: orderAmt * 0.01 });
       renderListings();
       renderBuyerOrders();
       updateBuyerOrderPreview();
@@ -2230,76 +1748,30 @@
       const unitPrice = Math.max(100, parseFloat(document.getElementById("animal-unit-price").value) || 1000);
       const subtotal = count * unitPrice;
       const appFee = subtotal * 0.01;
-      const grandTotal = subtotal + appFee;
-
-      document.getElementById("hotel-order-preview").innerHTML =
-        currentLang === "bn"
-          ? `<div><div class="metric-label">পূর্ণ প্রাণীর সংখ্যা</div><div class="metric-val" style="font-size:1rem;">${count} টি</div></div>
-             <div><div class="metric-label">খামারের মূল্য</div><div class="metric-val">${formatBDT(subtotal)}</div></div>
-             <div><div class="metric-label">অ্যাপ ফি (১,০০০ টাকায় ১০ টাকা)</div><div class="metric-val">${formatBDT(appFee)}</div></div>
-             <div><div class="metric-label">মোট আনুমানিক খরচ</div><div class="metric-val">${formatBDT(grandTotal)}</div></div>`
-          : `<div><div class="metric-label">Full Animals</div><div class="metric-val" style="font-size:1rem;">${count}</div></div>
-             <div><div class="metric-label">Farm Subtotal</div><div class="metric-val">${formatBDT(subtotal)}</div></div>
-             <div><div class="metric-label">App Fee (10 BDT / 1,000 BDT)</div><div class="metric-val">${formatBDT(appFee)}</div></div>
-             <div><div class="metric-label">Total Payable</div><div class="metric-val">${formatBDT(grandTotal)}</div></div>`;
+      document.getElementById("hotel-order-preview").innerHTML = currentLang === "bn"
+        ? `<div><div class="metric-label">প্রাণী</div><div class="metric-val" style="font-size:1rem;">${count} টি</div></div><div><div class="metric-label">মূল্য</div><div class="metric-val">${formatBDT(subtotal)}</div></div><div><div class="metric-label">ফি (১০/১০০০)</div><div class="metric-val">${formatBDT(appFee)}</div></div><div><div class="metric-label">মোট</div><div class="metric-val">${formatBDT(subtotal + appFee)}</div></div>`
+        : `<div><div class="metric-label">Animals</div><div class="metric-val" style="font-size:1rem;">${count}</div></div><div><div class="metric-label">Subtotal</div><div class="metric-val">${formatBDT(subtotal)}</div></div><div><div class="metric-label">Fee (10/1000)</div><div class="metric-val">${formatBDT(appFee)}</div></div><div><div class="metric-label">Total</div><div class="metric-val">${formatBDT(subtotal + appFee)}</div></div>`;
     }
 
     function placeHotelAnimalOrder() {
-      const hotelName = (document.getElementById("hotel-name").value || "").trim() || (currentLang === "bn" ? "হোটেল / রেস্তোরাঁ" : "Hotel / Restaurant");
+      const hotelName = (document.getElementById("hotel-name").value || "").trim() || "Hotel / Restaurant";
       const hotelLoc = (document.getElementById("hotel-loc").value || "").trim() || "Chattogram";
-      const animalSelect = document.getElementById("animal-type");
-      const opt = animalSelect.options[animalSelect.selectedIndex];
-      const animalLabel = opt
-        ? (currentLang === "bn" ? opt.dataset.bn : opt.dataset.en)
-        : animalSelect.value;
-
+      const opt = document.getElementById("animal-type").options[document.getElementById("animal-type").selectedIndex];
+      const animalLabel = opt ? (currentLang === "bn" ? opt.dataset.bn : opt.dataset.en) : "Animal";
       const count = Math.max(1, parseInt(document.getElementById("animal-count").value, 10) || 1);
       const unitPrice = Math.max(100, parseFloat(document.getElementById("animal-unit-price").value) || 1000);
       const orderAmt = count * unitPrice;
-      const appFee = orderAmt * 0.01;
-
-      buyerOrders.unshift({
-        buyerName: `${hotelName} (${currentLang === "bn" ? "হোটেল/রেস্তোরাঁ" : "Hotel/Restaurant"})`,
-        buyerDest: hotelLoc,
-        cropTitle: `${animalLabel} × ${count}`,
-        seller: currentLang === "bn" ? "সরাসরি খামার (Agri Master)" : "Direct Farm (Agri Master)",
-        buyQty: count,
-        orderAmt,
-        appFee
-      });
-
+      buyerOrders.unshift({ buyerName: `${hotelName} (${currentLang === "bn" ? "হোটেল/রেস্তোরাঁ" : "Hotel/Restaurant"})`, buyerDest: hotelLoc, cropTitle: `${animalLabel} × ${count}`, seller: currentLang === "bn" ? "সরাসরি খামার" : "Direct Farm", orderAmt, appFee: orderAmt * 0.01 });
       renderBuyerOrders();
     }
 
     function renderBuyerOrders() {
       const container = document.getElementById("buyer-orders-list");
       if (buyerOrders.length === 0) {
-        container.innerHTML =
-          currentLang === "bn"
-            ? `<p class="note" style="margin-top:0;">এখনো কোনো অর্ডার সম্পন্ন হয়নি। ফসলের কার্ড থেকে অথবা নিচের হোটেল/রেস্তোরাঁ ফর্ম থেকে অর্ডার করুন।</p>`
-            : `<p class="note" style="margin-top:0;">No buyer or hotel/restaurant orders recorded yet. Use the crop cards above or the hotel/restaurant whole-animal form.</p>`;
+        container.innerHTML = `<p class="note" style="margin-top:0;">${currentLang === "bn" ? "এখনো কোনো অর্ডার যুক্ত হয়নি।" : "No orders recorded in this mockup state yet."}</p>`;
         return;
       }
-
-      container.innerHTML = buyerOrders
-        .map(o =>
-          currentLang === "bn"
-            ? `<div class="listing-card">
-                <span class="pill">সরাসরি ক্রয় সম্পন্ন</span>
-                <h3>${o.cropTitle}</h3>
-                <p><strong>ক্রেতা:</strong> ${o.buyerName} → ${o.buyerDest}</p>
-                <p><strong>বিক্রেতা:</strong> ${o.seller}</p>
-                <p><strong>মূল্য:</strong> ${formatBDT(o.orderAmt)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(o.appFee)}</p>
-              </div>`
-            : `<div class="listing-card">
-                <span class="pill">Direct Purchase Recorded</span>
-                <h3>${o.cropTitle}</h3>
-                <p><strong>Buyer:</strong> ${o.buyerName} → ${o.buyerDest}</p>
-                <p><strong>Seller:</strong> ${o.seller}</p>
-                <p><strong>Amount:</strong> ${formatBDT(o.orderAmt)} | <strong>App Fee (10/1000):</strong> ${formatBDT(o.appFee)}</p>
-              </div>`
-        )
-        .join("");
+      container.innerHTML = buyerOrders.map(o => `<div class="listing-card"><span class="pill">${currentLang === "bn" ? "অর্ডার যুক্ত" : "Recorded Order"}</span><h3>${o.cropTitle}</h3><p><strong>${currentLang === "bn" ? "ক্রেতা" : "Buyer"}:</strong> ${o.buyerName} → ${o.buyerDest}</p><p><strong>${currentLang === "bn" ? "মূল্য" : "Amount"}:</strong> ${formatBDT(o.orderAmt)} | <strong>${currentLang === "bn" ? "ফি" : "Fee"}:</strong> ${formatBDT(o.appFee)}</p></div>`).join("");
     }
 
     function renderPlanner() {
@@ -2310,700 +1782,158 @@
       const landUnit = document.getElementById("land-unit").value;
       const cowCount = Math.max(0, parseInt(document.getElementById("plan-cow-count").value, 10) || 0);
       const soilType = document.getElementById("soil-type").value;
-
       const acres = landUnit === "acre" ? landAmt : landAmt * 0.33;
 
-      const suitabilityMatrix = {
-        bogura: {
-          potato: { loam: 92, clay_loam: 84, terrace: 71 },
-          boro: { loam: 82, clay_loam: 90, terrace: 76 },
-          tomato: { loam: 88, clay_loam: 81, terrace: 69 }
-        },
-        chattogram: {
-          potato: { loam: 76, clay_loam: 74, terrace: 62 },
-          boro: { loam: 84, clay_loam: 89, terrace: 74 },
-          tomato: { loam: 82, clay_loam: 78, terrace: 66 }
-        },
-        rajshahi: {
-          potato: { loam: 89, clay_loam: 83, terrace: 72 },
-          boro: { loam: 80, clay_loam: 88, terrace: 75 },
-          tomato: { loam: 87, clay_loam: 80, terrace: 68 }
-        }
-      };
+      const suitability = {
+        bogura: { potato: { loam: 92, clay_loam: 84, terrace: 71 }, boro: { loam: 82, clay_loam: 90, terrace: 76 }, tomato: { loam: 88, clay_loam: 81, terrace: 69 } },
+        munshiganj: { potato: { loam: 94, clay_loam: 86, terrace: 72 }, boro: { loam: 78, clay_loam: 85, terrace: 70 }, tomato: { loam: 85, clay_loam: 80, terrace: 68 } },
+        sylhet: { potato: { loam: 54, clay_loam: 48, terrace: 42 }, boro: { loam: 88, clay_loam: 93, terrace: 78 }, tomato: { loam: 68, clay_loam: 62, terrace: 55 } },
+        chattogram: { potato: { loam: 74, clay_loam: 72, terrace: 62 }, boro: { loam: 84, clay_loam: 89, terrace: 74 }, tomato: { loam: 82, clay_loam: 78, terrace: 66 } },
+        rajshahi: { potato: { loam: 89, clay_loam: 83, terrace: 72 }, boro: { loam: 80, clay_loam: 88, terrace: 75 }, tomato: { loam: 87, clay_loam: 80, terrace: 68 } }
+      }[dist][crop][soilType];
 
-      const suitabilityPct = suitabilityMatrix[dist][crop][soilType];
-      const suitabilityFactor = suitabilityPct / 100;
-
-      const econBase = {
-        potato: { invPerAcre: 115000, revPerAcre: 235000 },
-        boro: { invPerAcre: 78000, revPerAcre: 122000 },
-        tomato: { invPerAcre: 95000, revPerAcre: 185000 }
-      }[crop];
-
-      const cropInvestment = econBase.invPerAcre * acres;
-      const cropRevenue = econBase.revPerAcre * acres * (0.75 + 0.25 * suitabilityFactor);
-
-      const cowInvPerHead = 68000;
-      const cowRevPerHead = 96000;
-      const cowInvestment = cowCount * cowInvPerHead;
-      const cowRevenue = cowCount * cowRevPerHead;
-
-      const estInvestment = cropInvestment + cowInvestment;
-      const estRevenue = cropRevenue + cowRevenue;
+      const econ = { potato: { inv: 115000, rev: 235000 }, boro: { inv: 78000, rev: 122000 }, tomato: { inv: 95000, rev: 185000 } }[crop];
+      const estInvestment = econ.inv * acres + cowCount * 68000;
+      const estRevenue = econ.rev * acres * (0.75 + 0.25 * (suitability / 100)) + cowCount * 96000;
       const estProfit = estRevenue - estInvestment;
 
-      const soilName = {
-        loam: { en: "Sandy Loam / Loam", bn: "দোআঁশ / বেলে-দোআঁশ" },
-        clay_loam: { en: "Clay Loam / Alluvial", bn: "পলি / এঁটেল-দোআঁশ" },
-        terrace: { en: "Terrace / Heavy Clay", bn: "উঁচু বরেন্দ্র / এঁটেল" }
-      }[soilType];
+      const regInfo = getRegionalIntelligence(crop, dist);
+      document.getElementById("planner-region-intel").innerHTML = currentLang === "bn"
+        ? `<span class="pill ${regInfo.status === "deficit" ? "pill-deficit" : "pill-safe"}">${regInfo.badgeBn}</span><p style="margin-top:4px; font-weight:600;">${regInfo.textBn}</p>`
+        : `<span class="pill ${regInfo.status === "deficit" ? "pill-deficit" : "pill-safe"}">${regInfo.badgeEn}</span><p style="margin-top:4px; font-weight:600;">${regInfo.textEn}</p>`;
 
-      const unitLabel =
-        landUnit === "acre"
-          ? currentLang === "bn" ? "একর" : "Acre"
-          : currentLang === "bn" ? "বিঘা" : "Bigha";
-
+      const unitLabel = landUnit === "acre" ? (currentLang === "bn" ? "একর" : "Acre") : (currentLang === "bn" ? "বিঘা" : "Bigha");
       const cowLabel = currentLang === "bn" ? `${cowCount} টি গরু` : `${cowCount} Cows`;
-      const safetyVerdict =
-        horizon === "3m"
-          ? (currentLang === "bn" ? "নিরাপদ (ঘূর্ণিঝড় ও তাপদাহের ঝুঁকি কম)" : "Safe Window (Low Cyclone & Heat Risk)")
-          : (currentLang === "bn" ? "প্রথম ৩ মাস নিরাপদ; ৪র্থ মাসে ঝড়-বৃষ্টি সতর্কতা" : "First 3M Safe; Watch Month-4 Storms");
+      const safetyVerdict = horizon === "3m"
+        ? (currentLang === "bn" ? "নিরাপদ (ঘূর্ণিঝড় ও গরমের ঝুঁকি কম)" : "Safe Window (Low Cyclone & Heat Risk)")
+        : (currentLang === "bn" ? "প্রথম ৩ মাস নিরাপদ; ৪র্থ মাসে ঝড়-বৃষ্টি সতর্কতা" : "First 3M Safe; Watch Month-4 Storms");
 
-      document.getElementById("planner-cards").innerHTML =
-        currentLang === "bn"
-          ? `<div><div class="metric-label">জমি ও গরু পালন পরিকল্পনা</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} (${soilName.bn}) + ${cowLabel}</div></div>
-             <div><div class="metric-label">ওই এলাকার মাটি কত শতাংশ অনুকূল</div><div class="metric-val" style="font-size:1.15rem;">${suitabilityPct}% অনুকূল</div></div>
-             <div><div class="metric-label">আগামী ৩–৪ মাসের নিরাপত্তা</div><div class="metric-val" style="font-size:1rem;">${safetyVerdict}</div></div>`
-          : `<div><div class="metric-label">Land & Cow Farming Plan</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} (${soilName.en}) + ${cowLabel}</div></div>
-             <div><div class="metric-label">Area Soil Suitability</div><div class="metric-val" style="font-size:1.15rem;">${suitabilityPct}% Favourable</div></div>
-             <div><div class="metric-label">3–4 Month Safety Verdict</div><div class="metric-val" style="font-size:1rem;">${safetyVerdict}</div></div>`;
+      document.getElementById("planner-cards").innerHTML = currentLang === "bn"
+        ? `<div><div class="metric-label">পরিকল্পনা</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} + ${cowLabel}</div></div><div><div class="metric-label">এলাকা ও মাটির উপযোগিতা</div><div class="metric-val">${suitability}%</div></div><div><div class="metric-label">৩–৪ মাসের নিরাপত্তা</div><div class="metric-val" style="font-size:1rem;">${safetyVerdict}</div></div>`
+        : `<div><div class="metric-label">Plan</div><div class="metric-val" style="font-size:1rem;">${landAmt} ${unitLabel} + ${cowLabel}</div></div><div><div class="metric-label">Area & Soil Fit</div><div class="metric-val">${suitability}%</div></div><div><div class="metric-label">3–4 Month Safety</div><div class="metric-val" style="font-size:1rem;">${safetyVerdict}</div></div>`;
 
-      document.getElementById("planner-finance-cards").innerHTML =
-        currentLang === "bn"
-          ? `<div><div class="metric-label">আনুমানিক বিনিয়োগ (ফসল + ${cowLabel})</div><div class="metric-val">${formatBDT(estInvestment)}</div></div>
-             <div><div class="metric-label">সম্ভাব্য মোট আয়</div><div class="metric-val">${formatBDT(estRevenue)}</div></div>
-             <div><div class="metric-label">সম্ভাব্য নিট লাভ</div><div class="metric-val">${formatBDT(estProfit)}</div></div>`
-          : `<div><div class="metric-label">Est. Investment (Crop + ${cowLabel})</div><div class="metric-val">${formatBDT(estInvestment)}</div></div>
-             <div><div class="metric-label">Expected Gross Return</div><div class="metric-val">${formatBDT(estRevenue)}</div></div>
-             <div><div class="metric-label">Expected Net Profit</div><div class="metric-val">${formatBDT(estProfit)}</div></div>`;
+      document.getElementById("planner-finance-cards").innerHTML = currentLang === "bn"
+        ? `<div><div class="metric-label">আনুমানিক বিনিয়োগ</div><div class="metric-val">${formatBDT(estInvestment)}</div></div><div><div class="metric-label">সম্ভাব্য আয়</div><div class="metric-val">${formatBDT(estRevenue)}</div></div><div><div class="metric-label">সম্ভাব্য নিট লাভ</div><div class="metric-val">${formatBDT(estProfit)}</div></div>`
+        : `<div><div class="metric-label">Est. Investment</div><div class="metric-val">${formatBDT(estInvestment)}</div></div><div><div class="metric-label">Expected Return</div><div class="metric-val">${formatBDT(estRevenue)}</div></div><div><div class="metric-label">Expected Net Profit</div><div class="metric-val">${formatBDT(estProfit)}</div></div>`;
 
-      renderHazardOutlook(dist, horizon);
-      renderProductionRoadmaps(crop, acres, cowCount);
-    }
+      document.getElementById("hazard-outlook-grid").innerHTML = [
+        { safe: true, bEn: "Cyclone Risk: Low in Months 1–3", bBn: "ঘূর্ণিঝড় ঝুঁকি: ১–৩ মাসে কম", tEn: "🌀 Cyclone & Storm Outlook", tBn: "🌀 ঘূর্ণিঝড় ও ঝড়ের ঝুঁকি", dEn: horizon === "3m" ? "Winter months have low cyclone risk; suitable for Rabi harvest." : "First 3 months are calmer; late March–April brings pre-monsoon storms/gusts—harvest early.", dBn: horizon === "3m" ? "শীতের মাসগুলোতে ঘূর্ণিঝড়ের ঝুঁকি কম।" : "প্রথম ৩ মাস তুলনামূলক শান্ত; মার্চের শেষে–এপ্রিলে কালবৈশাখী/ঝড়ের আগে ফসল তুলুন।" },
+        { safe: horizon === "3m", bEn: "Heat vs. Cold/Fog", bBn: "তাপদাহ বনাম শীত ও কুয়াশা", tEn: "🌡️ Temperature & Fog Watch", tBn: "🌡️ তাপমাত্রা ও কুয়াশা", dEn: horizon === "3m" ? "No excess heat; watch winter fog/cold waves for blight and calf cold stress." : "Winter fog/cold in early months, then rising heat in March–April—keep shade, water, and irrigation ready.", dBn: horizon === "3m" ? "অতিরিক্ত গরম নেই; শীত ও কুয়াশায় ধসা ও ঠান্ডা লাগা খেয়াল রাখুন।" : "শুরুতে শীত/কুয়াশা ও পরে মার্চে তাপ বাড়বে—ছায়া, পানি ও সেচের ব্যবস্থা রাখুন।" },
+        { safe: horizon === "3m", bEn: "Rain & Hail Outlook", bBn: "বৃষ্টি ও শিলাবৃষ্টির ঝুঁকি", tEn: "🌧️ Excess Rain & Drainage", tBn: "🌧️ অতিবৃষ্টি ও পানি নিষ্কাশন", dEn: horizon === "3m" ? "Dry winter period; maintain planned irrigation." : "Keep field drainage clear before March–April early rain and hail.", dBn: horizon === "3m" ? "শীতকাল শুষ্ক; প্রয়োজনমতো সেচ দিন।" : "মার্চ–এপ্রিলের আগাম বৃষ্টি ও শিলাবৃষ্টির আগেই জমির পানি নিষ্কাশন নালা ঠিক রাখুন।" }
+      ].map(h => `<div class="compare-card"><span class="pill ${h.safe ? "pill-safe" : "pill-warn"}">${currentLang === "bn" ? h.bBn : h.bEn}</span><h3 style="margin-top:4px;">${currentLang === "bn" ? h.tBn : h.tEn}</h3><p>${currentLang === "bn" ? h.dBn : h.dEn}</p></div>`).join("");
 
-    function renderHazardOutlook(dist, horizon) {
-      const grid = document.getElementById("hazard-outlook-grid");
-      const isCoastal = dist === "chattogram";
-
-      const hazards = [
-        {
-          badgeEn: "Cyclone Risk: Very Low (Months 1–3)",
-          badgeBn: "ঘূর্ণিঝড় ঝুঁকি: অত্যন্ত কম (১–৩ মাস)",
-          safe: true,
-          titleEn: "🌀 Cyclone & Storm Surge",
-          titleBn: "🌀 ঘূর্ণিঝড় ও জলোচ্ছ্বাস",
-          descEn: horizon === "3m"
-            ? "December–February is outside peak Bay of Bengal cyclone months due to cooler sea temperatures. Safe for Rabi harvest."
-            : (isCoastal
-                ? "Dec–Feb is safe, but late March–April starts the pre-monsoon cyclone/Kalboishakhi window in Chattogram—harvest mature crops by mid-March."
-                : "Dec–Feb is cyclone-free; inland Bogura/Rajshahi faces low cyclone risk even in March, though gusty nor'westers can occur."),
-          descBn: horizon === "3m"
-            ? "ডিসেম্বর–ফেব্রুয়ারিতে বঙ্গোপসাগরে ঘূর্ণিঝড়ের ঝুঁকি প্রায় নেই বললেই চলে। রবি ফসল তোলার জন্য এটি নিরাপদ সময়।"
-            : (isCoastal
-                ? "ডিসেম্বর–ফেব্রুয়ারি নিরাপদ, তবে মার্চের শেষ–এপ্রিলে চট্টগ্রামে প্রাক-মৌসুমি ঝড়/ঘূর্ণিঝড়ের মৌসুম শুরু হয়—মার্চের মাঝামাঝি ফসল তুলে ফেলুন।"
-                : "ডিসেম্বর–ফেব্রুয়ারি ঘূর্ণিঝড়মুক্ত; বগুড়া/রাজশাহীতে ঘূর্ণিঝড়ের ঝুঁকি কম থাকলেও মার্চে কালবৈশাখী ঝড়ো হাওয়া হতে পারে।")
-        },
-        {
-          badgeEn: "Excess Heat: Safe Now (Rises in Late March)",
-          badgeBn: "অতিরিক্ত গরম: এখন নিরাপদ (মার্চের শেষে বাড়ে)",
-          safe: horizon === "3m",
-          titleEn: "🌡️ Excess Heat vs. Winter Cold/Fog",
-          titleBn: "🌡️ অতিরিক্ত গরম বনাম শীত ও কুয়াশা",
-          descEn: horizon === "3m"
-            ? "No excess heat in Dec–Feb. Instead, watch for 4–6 winter cold waves and dense fog (Dec–Jan), which can trigger Potato Late Blight and calf cold stress."
-            : "Months 1–2 bring winter fog/cold waves, while Month 4 (March–April) shifts to rising daytime heat (33–37°C)—keep cows shaded with fresh water and irrigate Boro paddy regularly.",
-          descBn: horizon === "3m"
-            ? "ডিসেম্বর–ফেব্রুয়ারিতে অতিরিক্ত গরম নেই। বরং ডিসেম্বর–জানুয়ারিতে শৈত্যপ্রবাহ ও ঘন কুয়াশায় আলুর নাবি ধসা এবং বাছুর/গরুর ঠান্ডাজনিত ঝুঁকি খেয়াল রাখুন।"
-            : "প্রথম ২ মাসে কুয়াশা ও শীত থাকলেও ৪র্থ মাসে (মার্চ–এপ্রিল) দিনের তাপমাত্রা বাড়তে শুরু করে—গরুর শেডে বাতাস ও পর্যাপ্ত পানি রাখুন এবং বোরো ধানে নিয়মিত সেচ দিন।"
-        },
-        {
-          badgeEn: horizon === "3m" ? "Excess Rain: Very Low (Dry Season)" : "Excess Rain: Dry Dec–Feb, Early Showers in Mar/Apr",
-          badgeBn: horizon === "3m" ? "অতিবৃষ্টি: অত্যন্ত কম (শুষ্ক মৌসুম)" : "অতিবৃষ্টি: ডিসে–ফেব্রু শুষ্ক, মার্চে আগাম বৃষ্টি",
-          safe: horizon === "3m",
-          titleEn: "🌧️ Excess Rain & Hailstorm Risk",
-          titleBn: "🌧️ অতিবৃষ্টি ও শিলাবৃষ্টির ঝুঁকি",
-          descEn: horizon === "3m"
-            ? "Dec–Feb is Bangladesh's driest window—excess rain/flooding risk is very low, though planned irrigation is essential."
-            : "Dec–Feb is dry, but March–April brings early Kalboishakhi thunderstorms and occasional hail—keep field drainage channels open before March.",
-          descBn: horizon === "3m"
-            ? "ডিসেম্বর–ফেব্রুয়ারি বছরের সবচেয়ে শুষ্ক সময়—অতিবৃষ্টি বা বন্যার ঝুঁকি অত্যন্ত কম, তবে নিয়মিত সেচ নিশ্চিত করতে হবে।"
-            : "ডিসেম্বর–ফেব্রুয়ারি শুষ্ক থাকলেও মার্চ–এপ্রিলে আগাম কালবৈশাখী বৃষ্টি ও শিলাবৃষ্টি হতে পারে—মার্চের আগেই জমির পানি নিষ্কাশন নালা পরিষ্কার রাখুন।"
-        }
-      ];
-
-      grid.innerHTML = hazards
-        .map(h => `
-          <div class="compare-card">
-            <span class="pill ${h.safe ? "pill-safe" : "pill-warn"}">${currentLang === "bn" ? h.badgeBn : h.badgeEn}</span>
-            <h3 style="margin-top:4px;">${currentLang === "bn" ? h.titleBn : h.titleEn}</h3>
-            <p>${currentLang === "bn" ? h.descBn : h.descEn}</p>
-          </div>
-        `)
-        .join("");
-    }
-
-    function renderProductionRoadmaps(crop, acres, cowCount) {
-      const cropGrid = document.getElementById("crop-roadmap-grid");
-      const animalGrid = document.getElementById("animal-roadmap-grid");
-
-      const u = (kgPerAcre) => Math.max(1, Math.round(kgPerAcre * acres));
-
-      const cropSteps = {
+      const u = kg => Math.max(1, Math.round(kg * acres));
+      const steps = {
         potato: [
-          {
-            dayEn: "Day 0 (Land Prep & Basal Fertilizer)",
-            dayBn: "০ দিন (জমি তৈরি ও মূল সার প্রয়োগ)",
-            titleEn: "Deep Ploughing & Basal Dose",
-            titleBn: "গভীর চাষ ও জমি তৈরির সার",
-            bodyEn: `Plough 3–4 times, level soil, and mix ${u(60)} kg TSP + ${u(40)} kg MoP + ${u(45)} kg Urea + organic compost before planting treated seed tubers.`,
-            bodyBn: `৩–৪টি চাষ ও মই দিয়ে মাটি ঝুরঝুরে করুন এবং বীজ আলু লাগানোর আগে ${u(60)} কেজি টিএসপি + ${u(40)} কেজি এমওপি + ${u(45)} কেজি ইউরিয়া ও জৈব সার মাটিতে মেশান।`
-          },
-          {
-            dayEn: "Days 20–25 (1st Top-Dressing & Earthing-Up)",
-            dayBn: "২০–২৫ দিন পর (১ম উপরি সার ও মাটি তোলা)",
-            titleEn: "1st Light Irrigation & Fertilizer",
-            titleBn: "১ম হালকা সেচ ও সার প্রয়োগ",
-            bodyEn: `Apply ${u(45)} kg Urea + ${u(40)} kg MoP along rows, earth up soil around stems, and give light furrow irrigation (avoid waterlogging).`,
-            bodyBn: `সারির পাশে ${u(45)} কেজি ইউরিয়া + ${u(40)} কেজি এমওপি প্রয়োগ করে গোড়ায় মাটি তুলে দিন এবং নালায় হালকা সেচ দিন (পানি জমতে দেবেন না)।`
-          },
-          {
-            dayEn: "Days 45–65 (Tuber Bulking & Fog/Blight Guard)",
-            dayBn: "৪৫–৬৫ দিন পর (আলু বড় হওয়া ও কুয়াশা সুরক্ষা)",
-            titleEn: "2nd Irrigation & Preventive Blight Check",
-            titleBn: "২য় সেচ ও নাবি ধসা প্রতিরোধ",
-            bodyEn: "Give 2nd light irrigation around Day 45–50. In foggy Jan weather, scout leaves every 3 days and apply preventive Mancozeb spray if needed.",
-            bodyBn: "৪৫–৫০ দিনের মাথায় ২য় হালকা সেচ দিন। জানুয়ারির ঘন কুয়াশায় প্রতি ৩ দিন পর পাতা দেখুন এবং প্রয়োজনে প্রতিরোধমূলক ছত্রাকনাশক স্প্রে করুন।"
-          },
-          {
-            dayEn: "Days 85–100 (Haulm Cutting & Harvest)",
-            dayBn: "৮৫–১০০ দিন পর (গাছ কাটা ও আলু উত্তোলন)",
-            titleEn: "Stop Water & Harvest Mature Tubers",
-            titleBn: "সেচ বন্ধ ও পরিপক্ব আলু তোলা",
-            bodyEn: "Stop irrigation 10–12 days before harvest, cut haulms 7 days early to harden skin, harvest in dry weather, and grade for direct sale.",
-            bodyBn: "আলু তোলার ১০–১২ দিন আগে সেচ বন্ধ করুন, ৭ দিন আগে গাছ কেটে দিন যাতে চামড়া শক্ত হয় এবং শুষ্ক দিনে আলু তুলে বাছাই করুন।"
-          }
+          { dEn: "Day 0 (Basal Prep)", dBn: "০ দিন (মূল সার)", tEn: "Soil Prep & Basal Dose", tBn: "জমি তৈরি ও মূল সার", bEn: `Mix ${u(60)} kg TSP + ${u(40)} kg MoP + ${u(45)} kg Urea & compost before planting.`, bBn: `রোপণের আগে ${u(60)} কেজি টিএসপি + ${u(40)} কেজি এমওপি + ${u(45)} কেজি ইউরিয়া ও জৈব সার দিন।` },
+          { dEn: "Days 20–25 (Top-Dress)", dBn: "২০–২৫ দিন (উপরি সার)", tEn: "1st Side-Dress & Ridge", tBn: "১ম সার ও মাটি তোলা", bEn: `Apply ${u(45)} kg Urea + ${u(40)} kg MoP, hill up soil, and give light irrigation.`, bBn: `${u(45)} কেজি ইউরিয়া + ${u(40)} কেজি এমওপি দিয়ে মাটি তুলে দিন ও হালকা সেচ দিন।` },
+          { dEn: "Days 45–65 (Mid Care)", dBn: "৪৫–৬৫ দিন (মধ্য পরিচর্যা)", tEn: "2nd Irrigation & Blight Guard", tBn: "২য় সেচ ও ধসা নজরদারি", bEn: "Give 2nd light irrigation around Day 45–50 and check leaves during fog.", bBn: "৪৫–৫০ দিনে ২য় হালকা সেচ দিন ও কুয়াশায় পাতা পর্যবেক্ষণ করুন।" },
+          { dEn: "Days 85–100 (Harvest)", dBn: "৮৫–১০০ দিন (ফসল কাটা)", tEn: "Stop Water & Harvest", tBn: "সেচ বন্ধ ও আলু তোলা", bEn: "Stop irrigation ~10 days before harvest, cut haulms early, and harvest dry.", bBn: "তোলার ১০ দিন আগে সেচ বন্ধ করে শুষ্ক দিনে আলু তুলুন।" }
         ],
         boro: [
-          {
-            dayEn: "Days 0–7 (Transplanting & Basal Fertilizer)",
-            dayBn: "০–৭ দিন (চারা রোপণ ও মূল সার)",
-            titleEn: "Puddle Field & Apply Basal Dose",
-            titleBn: "কাদা তৈরি ও রোপণের সার",
-            bodyEn: `Transplant 30–35 day seedlings; apply ${u(45)} kg TSP + ${u(35)} kg MoP + Gypsum/Zinc during final land preparation.`,
-            bodyBn: `৩০–৩৫ দিন বয়সী চারা রোপণ করুন; শেষ চাষে ${u(45)} কেজি টিএসপি + ${u(35)} কেজি এমওপি + জিপসাম/জিংক প্রয়োগ করুন।`
-          },
-          {
-            dayEn: "Days 15–20 (1st Urea Top-Dressing)",
-            dayBn: "১৫–২০ দিন পর (১ম কিস্তি ইউরিয়া সার)",
-            titleEn: "1st Urea & Weed Control",
-            titleBn: "১ম কিস্তি ইউরিয়া ও আগাছা দমন",
-            bodyEn: `Weed the field and apply 1st installment of ${u(37)} kg Urea when seedlings establish green roots.`,
-            bodyBn: `আগাছা পরিষ্কার করে চারা লেগে গেলে ১ম কিস্তিতে ${u(37)} কেজি ইউরিয়া উপরিপ্রয়োগ করুন।`
-          },
-          {
-            dayEn: "Days 35–40 & Days 55–60 (2nd & 3rd Urea)",
-            dayBn: "৩৫–৪০ দিন ও ৫৫–৬০ দিন পর (২য় ও ৩য় কিস্তি)",
-            titleEn: "Tillering & Panicle Initiation Feed",
-            titleBn: "কুশি ও থোড় আসার সার প্রয়োগ",
-            bodyEn: `Apply ${u(37)} kg Urea at Days 35–40 (active tillering) and final ${u(36)} kg Urea at Days 55–60 (panicle initiation); maintain 2–3 inches standing water.`,
-            bodyBn: `৩৫–৪০ দিনে (কুশি পর্যায়ে) ${u(37)} কেজি এবং ৫৫–৬০ দিনে (থোড় আসার আগে) শেষ ${u(36)} কেজি ইউরিয়া দিন; জমিতে ২–৩ ইঞ্চি পানি রাখুন।`
-          },
-          {
-            dayEn: "Days 105–120 (Drainage & Harvest)",
-            dayBn: "১০৫–১২০ দিন পর (পানি সরানো ও ধান কাটা)",
-            titleEn: "Harvest at 80% Golden Grain",
-            titleBn: "৮০% ধান পাকলে কর্তন",
-            bodyEn: "Drain water 10 days before harvest; cut paddy when 80% grains turn golden yellow (before March/April storms) and dry to 14% moisture.",
-            bodyBn: "ধান কাটার ১০ দিন আগে পানি সরিয়ে দিন; ৮০% দানা সোনালি হলে (মার্চ/এপ্রিলের ঝড়ের আগেই) ধান কেটে ভালোভাবে শুকান।"
-          }
+          { dEn: "Days 0–7 (Transplant)", dBn: "০–৭ দিন (চারা রোপণ)", tEn: "Puddle & Basal Dose", tBn: "কাদা তৈরি ও মূল সার", bEn: `Transplant seedlings and apply ${u(45)} kg TSP + ${u(35)} kg MoP + Gypsum/Zinc.`, bBn: `চারা রোপণ করে ${u(45)} কেজি টিএসপি + ${u(35)} কেজি এমওপি + জিপসাম/জিংক দিন।` },
+          { dEn: "Days 15–20 (1st Urea)", dBn: "১৫–২০ দিন (১ম ইউরিয়া)", tEn: "Weeding & 1st Urea", tBn: "আগাছা দমন ও ১ম কিস্তি", bEn: `Weed and apply ${u(37)} kg Urea when green growth starts.`, bBn: `আগাছা পরিষ্কার করে ${u(37)} কেজি ইউরিয়া দিন।` },
+          { dEn: "Days 35–60 (2nd & 3rd Urea)", dBn: "৩৫–৬০ দিন (২য় ও ৩য় কিস্তি)", tEn: "Tillering & Panicle Feed", tBn: "কুশি ও থোড় পর্যায়ের সার", bEn: `Apply ${u(37)} kg Urea at Days 35–40 and ${u(36)} kg at Days 55–60.`, bBn: `৩৫–৪০ দিনে ${u(37)} কেজি এবং ৫৫–৬০ দিনে ${u(36)} কেজি ইউরিয়া দিন।` },
+          { dEn: "Days 105–120 (Harvest)", dBn: "১০৫–১২০ দিন (ধান কাটা)", tEn: "Drain & Harvest Mature Crop", tBn: "পানি সরানো ও ধান কাটা", bEn: "Drain water ~10 days prior and harvest at 80% golden grain.", bBn: "১০ দিন আগে পানি সরিয়ে ৮০% পাকলে ধান কাটুন।" }
         ],
         tomato: [
-          {
-            dayEn: "Days 0–5 (Bed Prep & Basal Fertilizer)",
-            dayBn: "০–৫ দিন (বেড তৈরি ও মূল সার)",
-            titleEn: "Raised Beds & Basal Nutrients",
-            titleBn: "উঁচু বেড ও রোপণের সার",
-            bodyEn: `Make raised beds with drainage channels; mix ${u(55)} kg TSP + ${u(35)} kg MoP + compost + Boron before transplanting seedlings.`,
-            bodyBn: `পানি নিষ্কাশন নালাসহ উঁচু বেড তৈরি করে চারা রোপণের আগে ${u(55)} কেজি টিএসপি + ${u(35)} কেজি এমওপি + জৈব সার ও বোরন মেশান।`
-          },
-          {
-            dayEn: "Days 15–20 (1st Top-Dressing & Staking)",
-            dayBn: "১৫–২০ দিন পর (১ম উপরি সার ও খুঁটি দেওয়া)",
-            titleEn: "Urea + MoP & Bamboo Staking",
-            titleBn: "ইউরিয়া + পটাশ সার ও খুঁটি স্থাপন",
-            bodyEn: `Side-dress ${u(35)} kg Urea + ${u(20)} kg MoP, irrigate lightly, and install bamboo stakes before flowering.`,
-            bodyBn: `গাছের গোড়া থেকে দূরে ${u(35)} কেজি ইউরিয়া + ${u(20)} কেজি এমওপি দিয়ে হালকা সেচ দিন এবং ফুল আসার আগেই খুঁটি দিন।`
-          },
-          {
-            dayEn: "Days 35–45 (2nd Top-Dressing & Pest Check)",
-            dayBn: "৩৫–৪৫ দিন পর (২য় উপরি সার ও পোকা দমন)",
-            titleEn: "Fruit Set Boost & Whitefly Control",
-            titleBn: "ফল ধারণ বৃদ্ধি ও সাদা মাছি দমন",
-            bodyEn: `Apply ${u(40)} kg Urea + ${u(20)} kg MoP during fruit setting; use yellow sticky traps to prevent Leaf Curl Virus.`,
-            bodyBn: `ফল ধরার সময় ${u(40)} কেজি ইউরিয়া + ${u(20)} কেজি এমওপি প্রয়োগ করুন এবং পাতা কোঁকড়ানো ভাইরাস রোধে হলুদ ফাঁদ ব্যবহার করুন।`
-          },
-          {
-            dayEn: "Days 65–105 (Multi-Pick Harvest)",
-            dayBn: "৬৫–১০৫ দিন পর (ধাপে ধাপে ফল সংগ্রহ)",
-            titleEn: "Pick at Breaker/Red Stage",
-            titleBn: "পরিপক্ব ফল সংগ্রহ ও বাজারজাত",
-            bodyEn: "Harvest every 3–4 days at breaker stage for long-distance transport (e.g., Bogura to Chattogram) or full red for local hotels.",
-            bodyBn: "দূরবর্তী পরিবহনের (যেমন বগুড়া থেকে চট্টগ্রাম) জন্য হালকা লালচে অবস্থায় এবং স্থানীয় বাজারের জন্য পাকা অবস্থায় ৩–৪ দিন পরপর তুলুন।"
-          }
+          { dEn: "Days 0–5 (Bed Prep)", dBn: "০–৫ দিন (বেড তৈরি)", tEn: "Raised Beds & Basal Dose", tBn: "বেড ও মূল সার", bEn: `Prepare raised beds with ${u(55)} kg TSP + ${u(35)} kg MoP + compost.`, bBn: `${u(55)} কেজি টিএসপি + ${u(35)} কেজি এমওপি ও জৈব সার দিয়ে বেড তৈরি করুন।` },
+          { dEn: "Days 15–20 (1st Feed)", dBn: "১৫–২০ দিন (১ম সার)", tEn: "Urea + MoP & Staking", tBn: "সার ও খুঁটি দেওয়া", bEn: `Side-dress ${u(35)} kg Urea + ${u(20)} kg MoP and stake plants.`, bBn: `${u(35)} কেজি ইউরিয়া + ${u(20)} কেজি এমওপি দিয়ে খুঁটি দিন।` },
+          { dEn: "Days 35–45 (2nd Feed)", dBn: "৩৫–৪৫ দিন (২য় সার)", tEn: "Fruit Set & Pest Check", tBn: "ফল ধরা ও পোকা দেখা", bEn: `Apply ${u(40)} kg Urea + ${u(20)} kg MoP and monitor pests.`, bBn: `${u(40)} কেজি ইউরিয়া + ${u(20)} কেজি এমওপি দিন ও পোকা দেখুন।` },
+          { dEn: "Days 65–105 (Picking)", dBn: "৬৫–১০৫ দিন (ফল তোলা)", tEn: "Phased Harvest", tBn: "ধাপে ধাপে সংগ্রহ", bEn: "Pick mature fruit every 3–4 days for direct sale.", bBn: "৩–৪ দিন পরপর পরিপক্ব টমেটো তুলুন।" }
         ]
       }[crop];
 
-      cropGrid.innerHTML = cropSteps
-        .map(s => `
-          <div class="roadmap-step">
-            <div class="roadmap-day">${currentLang === "bn" ? s.dayBn : s.dayEn}</div>
-            <h3 style="margin-top:2px;">${currentLang === "bn" ? s.titleBn : s.titleEn}</h3>
-            <p>${currentLang === "bn" ? s.bodyBn : s.bodyEn}</p>
-          </div>
-        `)
-        .join("");
+      document.getElementById("crop-roadmap-grid").innerHTML = steps.map(s => `<div class="roadmap-step"><div class="roadmap-day">${currentLang === "bn" ? s.dBn : s.dEn}</div><h3 style="margin-top:2px;">${currentLang === "bn" ? s.tBn : s.tEn}</h3><p>${currentLang === "bn" ? s.bBn : s.bEn}</p></div>`).join("");
 
       const cows = Math.max(1, cowCount);
-      const animalSteps = [
-        {
-          dayEn: "Days 1–10 (Quarantine, Deworming & Shed Setup)",
-          dayBn: "১–১০ দিন (কোয়ারেন্টাইন, কৃমিনাশক ও শেড প্রস্তুতি)",
-          titleEn: `Cow Care (${cows} Head) & Pond Liming`,
-          titleBn: `গরু পালন (${cows} টি) ও পুকুর প্রস্তুতি`,
-          bodyEn: "Isolate newly bought cows for 7–10 days, administer vet-prescribed dewormer, keep shed dry from winter drafts, and apply agricultural lime in fish ponds.",
-          bodyBn: "নতুন কেনা গরু ৭–১০ দিন আলাদা রাখুন, ভেটেরিনারি পরামর্শে কৃমিনাশক দিন, শীতের বাতাস থেকে শেড শুষ্ক রাখুন এবং মাছের পুকুরে চুন প্রয়োগ করুন।"
-        },
-        {
-          dayEn: "Days 11–25 (Vaccination & Balanced Ration)",
-          dayBn: "১১–২৫ দিন (টিকা প্রদান ও সুষম খাদ্য)",
-          titleEn: "FMD/Anthrax Vaccine & Fodder + Concentrates",
-          titleBn: "ক্ষুরা/তড়কা টিকা ও কাঁচা ঘাস-দানাদার খাদ্য",
-          bodyEn: `Vaccinate cattle (FMD/BQ/Anthrax per Upazila Vet schedule) after deworming; feed ${cows * 12}–${cows * 15} kg green grass + straw + wheat bran/oilcake daily.`,
-          bodyBn: `কৃমিনাশকের পর উপজেলা প্রাণিসম্পদ সূচি অনুযায়ী টিকা দিন; প্রতিদিন ${cows * 12}–${cows * 15} কেজি কাঁচা ঘাস + খড় + গমের ভুষি/খৈল দিন।`
-        },
-        {
-          dayEn: "Days 30–75 (Growth Monitoring & Water Quality)",
-          dayBn: "৩০–৭৫ দিন (ওজন বৃদ্ধি ও পুকুরের পানি পর্যবেক্ষণ)",
-          titleEn: "Mineral Mix, Clean Water & Fish Feed",
-          titleBn: "মিনারেল মিক্স, বিশুদ্ধ পানি ও মাছের খাবার",
-          bodyEn: "Provide clean lukewarm water in winter mornings, add mineral-vitamin premix for steady cattle weight gain, and feed pond fish floating pellets twice daily.",
-          bodyBn: "শীতের সকালে পরিষ্কার হালকা গরম পানি দিন, দ্রুত ওজন বৃদ্ধির জন্য মিনারেল-ভিটামিন মিক্স দিন এবং পুকুরের মাছকে দিনে ২ বার ভাসমান খাবার দিন।"
-        },
-        {
-          dayEn: "Days 90–120 (Finishing & Direct Hotel/Market Sale)",
-          dayBn: "৯০–১২০ দিন (ফিনিশিং ও সরাসরি হোটেল/বাজারে বিক্রি)",
-          titleEn: "Pre-Sale Health Check & Direct Order",
-          titleBn: "বিক্রির আগে স্বাস্থ্য পরীক্ষা ও সরাসরি অর্ডার",
-          bodyEn: "Complete final weight check and sell full cows/goats/chickens directly to hotels & restaurants via Agri Master's Direct Marketplace.",
-          bodyBn: "চূড়ান্ত ওজন মেপে Agri Master-এর সরাসরি বাজারের মাধ্যমে হোটেল ও রেস্তোরাঁয় আস্ত গরু, ছাগল বা মুরগি বিক্রি করুন।"
-        }
-      ];
-
-      animalGrid.innerHTML = animalSteps
-        .map(s => `
-          <div class="roadmap-step">
-            <div class="roadmap-day">${currentLang === "bn" ? s.dayBn : s.dayEn}</div>
-            <h3 style="margin-top:2px;">${currentLang === "bn" ? s.titleBn : s.titleEn}</h3>
-            <p>${currentLang === "bn" ? s.bodyBn : s.bodyEn}</p>
-          </div>
-        `)
-        .join("");
+      document.getElementById("animal-roadmap-grid").innerHTML = [
+        { dEn: "Days 1–10", dBn: "১–১০ দিন", tEn: `Quarantine (${cows} Cows) & Lime`, tBn: `কোয়ারেন্টাইন (${cows} গরু) ও চুন`, bEn: "Isolate new cattle, deworm per vet advice, keep shed dry, and lime ponds.", bBn: "নতুন গরু আলাদা রাখুন, কৃমিনাশক দিন, শেড শুকনো রাখুন ও পুকুরে চুন দিন।" },
+        { dEn: "Days 11–25", dBn: "১১–২৫ দিন", tEn: "Vaccination & Daily Ration", tBn: "টিকা ও দৈনিক খাদ্য", bEn: `Vaccinate per vet schedule and feed ${cows * 12}–${cows * 15} kg fodder + bran/oilcake.`, bBn: `টিকা দিন এবং প্রতিদিন ${cows * 12}–${cows * 15} কেজি ঘাস + ভুষি/খৈল দিন।` },
+        { dEn: "Days 30–75", dBn: "৩০–৭৫ দিন", tEn: "Minerals, Water & Fish Feed", tBn: "মিনারেল, পানি ও মাছের খাবার", bEn: "Provide clean water, mineral mix for cattle, and twice-daily fish feed.", bBn: "বিশুদ্ধ পানি, মিনারেল মিক্স ও দিনে ২ বার মাছের খাবার দিন।" },
+        { dEn: "Days 90–120", dBn: "৯০–১২০ দিন", tEn: "Finishing & Direct Sale", tBn: "ফিনিশিং ও সরাসরি বিক্রি", bEn: "Check final condition and sell whole animals or crops directly.", bBn: "চূড়ান্ত যাচাই করে সরাসরি বাজারে বা হোটেলে বিক্রি করুন।" }
+      ].map(s => `<div class="roadmap-step"><div class="roadmap-day">${currentLang === "bn" ? s.dBn : s.dEn}</div><h3 style="margin-top:2px;">${currentLang === "bn" ? s.tBn : s.tEn}</h3><p>${currentLang === "bn" ? s.bBn : s.bEn}</p></div>`).join("");
     }
 
     function renderCropComparison() {
       const month = document.getElementById("cmp-month").value;
-      const grid = document.getElementById("crop-compare-grid");
-
-      const potatoBest = month === "dec";
-      const riceBest = month === "jan";
-
-      grid.innerHTML =
-        currentLang === "bn"
-          ? `<div class="compare-card ${potatoBest ? "best" : ""}">
-              <span class="pill">${potatoBest ? "ডিসেম্বরে বেশি উপযোগী (উচ্চ মুনাফা সম্ভাবনা)" : "জানুয়ারিতে দেরি হয়ে যায়"}</span>
-              <h3>🥔 আলু (Potato — রবি মৌসুম)</h3>
-              <p><strong>সময়:</strong> নভেম্বর–ডিসেম্বর লাগানো ভালো; জানুয়ারিতে লাগালে ফলন ও সংরক্ষণে ঝুঁকি বাড়ে।</p>
-              <p><strong>বিনিয়োগ ও লাভ:</strong> প্রতি একরে খরচ তুলনামূলক বেশি হলেও নিট মুনাফার সম্ভাবনা সাধারণত বোরো ধানের চেয়ে বেশি থাকে (বাজারদর ও নাবি ধসা নিয়ন্ত্রণের ওপর নির্ভরশীল)।</p>
-            </div>
-            <div class="compare-card ${riceBest ? "best" : ""}">
-              <span class="pill">${riceBest ? "জানুয়ারিতে নিরাপদ ও মানানসই" : "বিকল্প / সেচনির্ভর ফসল"}</span>
-              <h3>🌾 বোরো ধান (Boro Rice)</h3>
-              <p><strong>সময়:</strong> ডিসেম্বর–জানুয়ারি চারা রোপণের উপযুক্ত সময়।</p>
-              <p><strong>বিনিয়োগ ও লাভ:</strong> প্রতি একরে খরচ আলুর চেয়ে তুলনামূলক কম ও খাদ্যনিরাপত্তায় স্থিতিশীল, তবে সেচ ও সারের খরচ হিসেবে নিট লাভ সাধারণত পরিমিত থাকে।</p>
-            </div>`
-          : `<div class="compare-card ${potatoBest ? "best" : ""}">
-              <span class="pill">${potatoBest ? "Better in December (Higher Profit Potential)" : "Late in January (Higher Yield Risk)"}</span>
-              <h3>🥔 Potato (Rabi Crop)</h3>
-              <p><strong>Timing:</strong> Best planted Nov–Dec; January planting faces shorter optimal growth and storage risk.</p>
-              <p><strong>Investment & Profit:</strong> Higher upfront seed/input cost per acre than rice, but typically higher net profit potential when blight and market price are managed well.</p>
-            </div>
-            <div class="compare-card ${riceBest ? "best" : ""}">
-              <span class="pill">${riceBest ? "Strong Fit for January Transplanting" : "Steady Alternative (Irrigation-Dependent)"}</span>
-              <h3>🌾 Boro Rice (Paddy)</h3>
-              <p><strong>Timing:</strong> Well-suited for Dec–Jan transplanting across irrigated zones.</p>
-              <p><strong>Investment & Profit:</strong> Lower per-acre capital requirement than potato and reliable demand, though net profit per acre is usually more moderate after irrigation and fertilizer costs.</p>
-            </div>`;
+      const pBest = month === "dec";
+      const rBest = month === "jan";
+      document.getElementById("crop-compare-grid").innerHTML = currentLang === "bn"
+        ? `<div class="compare-card ${pBest ? "best" : ""}"><span class="pill">${pBest ? "ডিসেম্বরে বেশি উপযোগী" : "জানুয়ারিতে দেরি হয়ে যায়"}</span><h3>🥔 আলু (Potato)</h3><p>নভেম্বর–ডিসেম্বর লাগানো ভালো; জানুয়ারিতে লাগালে ঝুঁকি বাড়ে। খরচ বেশি হলেও নিট লাভের সম্ভাবনা বেশি থাকে।</p></div><div class="compare-card ${rBest ? "best" : ""}"><span class="pill">${rBest ? "জানুয়ারিতে মানানসই" : "বিকল্প ফসল"}</span><h3>🌾 বোরো ধান (Boro Rice)</h3><p>ডিসেম্বর–জানুয়ারি রোপণের উপযুক্ত সময়। খরচ তুলনামূলক কম ও লাভ পরিমিত থাকে।</p></div>`
+        : `<div class="compare-card ${pBest ? "best" : ""}"><span class="pill">${pBest ? "Better in December" : "Late in January"}</span><h3>🥔 Potato (Rabi Crop)</h3><p>Best planted Nov–Dec; January planting faces higher yield/storage risk. Higher cost, higher profit potential.</p></div><div class="compare-card ${rBest ? "best" : ""}"><span class="pill">${rBest ? "Good Fit in January" : "Steady Alternative"}</span><h3>🌾 Boro Rice (Paddy)</h3><p>Suited for Dec–Jan transplanting. Lower input cost per acre with more moderate net profit.</p></div>`;
     }
 
     function renderInputPrices() {
-      const tbody = document.getElementById("input-price-tbody");
       const rows = [
-        {
-          itemEn: "Urea Fertilizer (Reference)",
-          itemBn: "ইউরিয়া সার (রেফারেন্স দর)",
-          unitEn: "1 kg",
-          unitBn: "১ কেজি",
-          price: "৳27",
-          useEn: "Leaf & vegetative growth (nitrogen)",
-          useBn: "গাছের বৃদ্ধি ও পাতার সবুজ ভাব (নাইট্রোজেন)"
-        },
-        {
-          itemEn: "TSP Fertilizer (Reference)",
-          itemBn: "টিএসপি সার (রেফারেন্স দর)",
-          unitEn: "1 kg",
-          unitBn: "১ কেজি",
-          price: "৳27",
-          useEn: "Root development & early crop strength (phosphorus)",
-          useBn: "শিকড়ের গঠন ও শুরুর বৃদ্ধি (ফসফরাস)"
-        },
-        {
-          itemEn: "DAP Fertilizer (Reference)",
-          itemBn: "ডিএপি সার (রেফারেন্স দর)",
-          unitEn: "1 kg",
-          unitBn: "১ কেজি",
-          price: "৳20",
-          useEn: "Nitrogen + phosphorus supply at basal/early stage",
-          useBn: "শুরুতে নাইট্রোজেন ও ফসফরাস সরবরাহ"
-        },
-        {
-          itemEn: "MoP / Potash Fertilizer (Reference)",
-          itemBn: "এমওপি / পটাশ সার (রেফারেন্স দর)",
-          unitEn: "1 kg",
-          unitBn: "১ কেজি",
-          price: "৳21",
-          useEn: "Tuber/grain quality & stress tolerance (potassium)",
-          useBn: "কন্দ/দানা পুষ্ট করা ও রোগ প্রতিরোধ ক্ষমতা (পটাশ)"
-        },
-        {
-          itemEn: "Fungicide (Blight / Blast Protection)",
-          itemBn: "ছত্রাকনাশক (ধসা / ব্লাস্ট দমন)",
-          unitEn: "100 g / pack",
-          unitBn: "১০০ গ্রাম / প্যাকেট",
-          price: "৳140 – ৳260",
-          useEn: "Controls fungal leaf spots in humid/foggy weather",
-          useBn: "কুয়াশা বা আর্দ্র আবহাওয়ায় ছত্রাকজনিত দাগ দমন"
-        },
-        {
-          itemEn: "Insecticide / Sucking Pest Spray",
-          itemBn: "কীটনাশক (পোকা / শোষক পোকা দমন)",
-          unitEn: "100 ml bottle",
-          unitBn: "১০০ মিলি বোতল",
-          price: "৳130 – ৳240",
-          useEn: "Manages aphids, whiteflies, and stem/leaf pests",
-          useBn: "জাবপোকা, সাদা মাছি ও অন্যান্য পোকা দমন"
-        }
+        { iEn: "Urea Fertilizer (Reference)", iBn: "ইউরিয়া সার (রেফারেন্স)", uEn: "1 kg", uBn: "১ কেজি", p: "৳27", rEn: "Leaf & vegetative growth", rBn: "গাছ ও পাতার বৃদ্ধি" },
+        { iEn: "TSP Fertilizer (Reference)", iBn: "টিএসপি সার (রেফারেন্স)", uEn: "1 kg", uBn: "১ কেজি", p: "৳27", rEn: "Root & early strength", rBn: "শিকড় ও শুরুর বৃদ্ধি" },
+        { iEn: "DAP Fertilizer (Reference)", iBn: "ডিএপি সার (রেফারেন্স)", uEn: "1 kg", uBn: "১ কেজি", p: "৳20", rEn: "Nitrogen + phosphorus supply", rBn: "নাইট্রোজেন ও ফসফরাস" },
+        { iEn: "MoP / Potash (Reference)", iBn: "এমওপি / পটাশ (রেফারেন্স)", uEn: "1 kg", uBn: "১ কেজি", p: "৳21", rEn: "Tuber/grain quality & resilience", rBn: "কন্দ/দানা ও রোগ প্রতিরোধ" },
+        { iEn: "Fungicide (Blight / Blast)", iBn: "ছত্রাকনাশক (ধসা / ব্লাস্ট)", uEn: "100 g / pack", uBn: "১০০ গ্রাম / প্যাক", p: "৳140 – ৳260", rEn: "Fungal leaf spot control", rBn: "ছত্রাকজনিত দাগ দমন" },
+        { iEn: "Insecticide / Pest Spray", iBn: "কীটনাশক / পোকা দমন", uEn: "100 ml bottle", uBn: "১০০ মিলি বোতল", p: "৳130 – ৳240", rEn: "Sucking & leaf pest control", rBn: "পোকা দমন" }
       ];
-
-      tbody.innerHTML = rows
-        .map(
-          r => `<tr>
-            <td>${currentLang === "bn" ? r.itemBn : r.itemEn}</td>
-            <td>${currentLang === "bn" ? r.unitBn : r.unitEn}</td>
-            <td><strong>${r.price}</strong></td>
-            <td>${currentLang === "bn" ? r.useBn : r.useEn}</td>
-          </tr>`
-        )
-        .join("");
+      document.getElementById("input-price-tbody").innerHTML = rows.map(r => `<tr><td>${currentLang === "bn" ? r.iBn : r.iEn}</td><td>${currentLang === "bn" ? r.uBn : r.uEn}</td><td><strong>${r.p}</strong></td><td>${currentLang === "bn" ? r.rBn : r.rEn}</td></tr>`).join("");
     }
 
     function previewLeaf(event) {
       const file = event.target.files[0];
       const img = document.getElementById("leaf-preview");
-      if (!file) {
-        img.style.display = "none";
-        return;
-      }
+      if (!file) { img.style.display = "none"; return; }
       img.src = URL.createObjectURL(file);
       img.style.display = "block";
-      diagnoseLeaf();
     }
 
     function diagnoseLeaf() {
       const sym = document.getElementById("doc-symptom").value;
-      const box = document.getElementById("doctor-result");
-
       const info = {
-        blight: {
-          nameEn: "Potato Late Blight (Phytophthora infestans)",
-          nameBn: "আলুর নাবি ধসা রোগ (Late Blight)",
-          riskEn: "High (Spreads rapidly in cool, foggy weather)",
-          riskBn: "উচ্চ ঝুঁকি (কুয়াশা ও ঠান্ডা আবহাওয়ায় দ্রুত ছড়ায়)",
-          actEn: "Remove infected leaves, avoid excess overhead irrigation, and consult local agriculture officer for Mancozeb/Cymoxanil spray.",
-          actBn: "আক্রান্ত পাতা সরিয়ে ফেলুন, অতিরিক্ত সেচ বন্ধ রাখুন এবং কৃষি কর্মকর্তার পরামর্শে অনুমোদিত ছত্রাকনাশক স্প্রে করুন।"
-        },
-        blast: {
-          nameEn: "Rice Leaf Blast (Magnaporthe oryzae)",
-          nameBn: "ধানের ব্লাস্ট রোগ (Rice Blast)",
-          riskEn: "Moderate–High",
-          riskBn: "মাঝারি থেকে উচ্চ ঝুঁকি",
-          actEn: "Pause top-dressing Urea temporarily, keep standing water in the field, and apply Tricyclazole-based fungicide if lesions expand.",
-          actBn: "সাময়িকভাবে ইউরিয়া উপরিপ্রয়োগ বন্ধ রাখুন, জমিতে পানি ধরে রাখুন এবং দাগ বাড়লে অনুমোদিত ব্লাস্টনাশক ব্যবহার করুন।"
-        },
-        curl: {
-          nameEn: "Tomato Yellow Leaf Curl Virus (Whitefly-borne)",
-          nameBn: "টমেটোর পাতা কোঁকড়ানো ভাইরাস",
-          riskEn: "Moderate",
-          riskBn: "মাঝারি ঝুঁকি",
-          actEn: "Uproot severely curled plants early and use yellow sticky traps or neem oil to control whitefly vectors.",
-          actBn: "আক্রান্ত গাছ শুরুতেই তুলে ফেলুন এবং সাদা মাছি দমনে হলুদ আঠালো ফাঁদ বা নিম তেল ব্যবহার করুন।"
-        },
-        cow_fmd: {
-          nameEn: "Foot-and-Mouth Disease (FMD) / Viral Fever Risk in Cattle",
-          nameBn: "গরুর ক্ষুরা রোগ (FMD) বা জ্বরের ঝুঁকি",
-          riskEn: "High (Contagious among livestock)",
-          riskBn: "উচ্চ ঝুঁকি (খামারের অন্য পশুতে দ্রুত ছড়াতে পারে)",
-          actEn: "Isolate the sick cow immediately, provide soft feed and clean water, disinfect shed flooring, and call a registered Upazila Veterinary Surgeon for targeted treatment.",
-          actBn: "আক্রান্ত গরুটি দ্রুত আলাদা করুন, নরম খাবার ও বিশুদ্ধ পানি দিন, শেড জীবাণুমুক্ত করুন এবং উপজেলা প্রাণিসম্পদ চিকিৎসকের পরামর্শে চিকিৎসা দিন।"
-        },
-        cow_bloat: {
-          nameEn: "Ruminal Tympany (Bloat) / Sudden Feed Change",
-          nameBn: "গরুর পেট ফাঁপা (Bloat) বা হঠাৎ খাদ্য পরিবর্তনের সমস্যা",
-          riskEn: "High (Needs prompt attention)",
-          riskBn: "উচ্চ ঝুঁকি (দ্রুত ব্যবস্থা নেওয়া জরুরি)",
-          actEn: "Stop sudden rich/wet fodder, gently walk the animal if mild, avoid forcing heavy liquids without vet guidance, and contact a veterinarian urgently if distension worsens.",
-          actBn: "হঠাৎ কাঁচা/ভেজা খাবার বন্ধ রাখুন, সামান্য ফাঁপা থাকলে ধীরে হাঁটান, চিকিৎসকের পরামর্শ ছাড়া জোর করে তরল দেবেন না এবং পেট বেশি ফুললে দ্রুত ভেটেরিনারি ডাক্তার ডাকুন।"
-        },
-        goat_ppr: {
-          nameEn: "Peste des Petits Ruminants (PPR) / Pneumonia Risk in Goats",
-          nameBn: "ছাগলের পিপিআর (PPR) বা নিউমোনিয়ার ঝুঁকি",
-          riskEn: "High in young or unvaccinated goats",
-          riskBn: "ছোট বা টিকা না দেওয়া ছাগলে উচ্চ ঝুঁকি",
-          actEn: "Separate affected goats from the herd, keep them warm and draft-free, clean nasal/eye discharge gently, and seek veterinary care immediately.",
-          actBn: "আক্রান্ত ছাগলটি আলাদা রাখুন, ঠান্ডা বাতাস থেকে বাঁচিয়ে উষ্ণ রাখুন, নাক-চোখ পরিষ্কার রাখুন এবং দ্রুত প্রাণিসম্পদ চিকিৎসকের পরামর্শ নিন।"
-        },
-        hen_newcastle: {
-          nameEn: "Newcastle Disease (Ranikhet) / Coccidiosis Risk in Poultry",
-          nameBn: "মুরগির রানীক্ষেত (Newcastle) বা ককসিডিওসিসের ঝুঁকি",
-          riskEn: "High (Flock mortality risk)",
-          riskBn: "উচ্চ ঝুঁকি (খামারে মৃত্যুহার বাড়তে পারে)",
-          actEn: "Quarantine sick birds immediately, sanitize feeders/drinkers daily, keep litter dry, and consult a poultry veterinarian for vaccination/medication protocol.",
-          actBn: "অসুস্থ মুরগি দ্রুত আলাদা করুন, খাদ্য ও পানির পাত্র প্রতিদিন জীবাণুমুক্ত করুন, লিটার শুকনো রাখুন এবং পোল্ট্রি ভেটেরিনারি চিকিৎসকের পরামর্শ নিন।"
-        },
-        fish_gill: {
-          nameEn: "Gill Rot / Low Dissolved Oxygen (DO) in Pond Fish",
-          nameBn: "মাছের ফুলকা পচা রোগ বা পানিতে অক্সিজেন (DO) কমে যাওয়া",
-          riskEn: "Moderate–High",
-          riskBn: "মাঝারি থেকে উচ্চ ঝুঁকি",
-          actEn: "Reduce or pause fish feeding temporarily, agitate/aerate pond water or add lime/probiotic as advised by fisheries officer, and remove excess organic waste.",
-          actBn: "সাময়িকভাবে মাছের খাবার কমিয়ে বা বন্ধ রাখুন, পানিতে অক্সিজেন বাড়ানোর ব্যবস্থা করুন এবং মৎস্য কর্মকর্তার পরামর্শে চুন/প্রয়োজনীয় ব্যবস্থা নিন।"
-        }
+        blight: { nEn: "Potato Late Blight", nBn: "আলুর নাবি ধসা", rEn: "High in cool/foggy weather", rBn: "কুয়াশা ও ঠান্ডায় উচ্চ ঝুঁকি", aEn: "Remove infected leaves, avoid excess water, and consult agriculture officer for fungicide.", aBn: "আক্রান্ত পাতা সরান, অতিরিক্ত সেচ এড়ান ও কৃষি কর্মকর্তার পরামর্শ নিন।" },
+        blast: { nEn: "Rice Leaf Blast", nBn: "ধানের ব্লাস্ট", rEn: "Moderate–High", rBn: "মাঝারি–উচ্চ", aEn: "Pause extra urea, maintain water level, and seek extension guidance.", aBn: "বাড়তি ইউরিয়া বন্ধ রাখুন ও পরামর্শ নিন।" },
+        curl: { nEn: "Tomato Leaf Curl", nBn: "টমেটোর পাতা কোঁকড়ানো", rEn: "Moderate", rBn: "মাঝারি", aEn: "Remove severely affected plants and use sticky traps for whiteflies.", aBn: "আক্রান্ত গাছ সরান ও সাদা মাছি নিয়ন্ত্রণে ফাঁদ দিন।" },
+        cow_fmd: { nEn: "FMD / Cattle Fever Risk", nBn: "গরুর ক্ষুরা/জ্বর ঝুঁকি", rEn: "High (Contagious)", rBn: "উচ্চ ঝুঁকি", aEn: "Isolate animal, keep shed clean, and consult a veterinary surgeon.", aBn: "পশু আলাদা রাখুন ও ভেটেরিনারি চিকিৎসকের পরামর্শ নিন।" },
+        cow_bloat: { nEn: "Ruminal Tympany (Bloat)", nBn: "গরুর পেট ফাঁপা", rEn: "High", rBn: "উচ্চ ঝুঁকি", aEn: "Stop sudden wet/rich feed and contact a veterinarian promptly.", aBn: "হঠাৎ ভেজা/বাড়তি খাবার বন্ধ রেখে দ্রুত ভেটেরিনারি ডাক্তার দেখান।" },
+        goat_ppr: { nEn: "PPR / Respiratory Risk", nBn: "ছাগলের পিপিআর/শ্বাসকষ্ট", rEn: "High", rBn: "উচ্চ ঝুঁকি", aEn: "Isolate sick goats, keep warm & draft-free, and seek vet care.", aBn: "আক্রান্ত ছাগল আলাদা ও উষ্ণ রাখুন এবং চিকিৎসকের পরামর্শ নিন।" },
+        hen_newcastle: { nEn: "Newcastle / Coccidiosis Risk", nBn: "মুরগির রানীক্ষেত/ককসিডিওসিস", rEn: "High", rBn: "উচ্চ ঝুঁকি", aEn: "Quarantine sick birds, sanitize drinkers/feeders, and consult poultry vet.", aBn: "অসুস্থ মুরগি আলাদা রাখুন ও পোল্ট্রি ভেটেরিনারি পরামর্শ নিন।" },
+        fish_gill: { nEn: "Gill Rot / Low Dissolved Oxygen", nBn: "ফুলকা পচা / অক্সিজেন ঘাটতি", rEn: "Moderate–High", rBn: "মাঝারি–উচ্চ", aEn: "Reduce feeding temporarily, aerate water, and consult fisheries officer.", aBn: "খাবার কমিয়ে পানিতে অক্সিজেন বাড়ান ও মৎস্য কর্মকর্তার পরামর্শ নিন।" }
       }[sym];
-
-      box.innerHTML =
-        currentLang === "bn"
-          ? `<div><div class="metric-label">সম্ভাব্য রোগ / সমস্যা</div><div class="metric-val" style="font-size:1rem;">${info.nameBn}</div></div>
-             <div><div class="metric-label">ঝুঁকির মাত্রা</div><div class="metric-val" style="font-size:1rem;">${info.riskBn}</div></div>
-             <div><div class="metric-label">সমাধান ও করণীয়</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.actBn}</div></div>`
-          : `<div><div class="metric-label">Probable Condition</div><div class="metric-val" style="font-size:1rem;">${info.nameEn}</div></div>
-             <div><div class="metric-label">Severity</div><div class="metric-val" style="font-size:1rem;">${info.riskEn}</div></div>
-             <div><div class="metric-label">Solution & Action</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.actEn}</div></div>`;
+      document.getElementById("doctor-result").innerHTML = currentLang === "bn"
+        ? `<div><div class="metric-label">সম্ভাব্য অবস্থা</div><div class="metric-val" style="font-size:1rem;">${info.nBn}</div></div><div><div class="metric-label">ঝুঁকি</div><div class="metric-val" style="font-size:1rem;">${info.rBn}</div></div><div><div class="metric-label">সাধারণ করণীয়</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.aBn}</div></div>`
+        : `<div><div class="metric-label">Condition</div><div class="metric-val" style="font-size:1rem;">${info.nEn}</div></div><div><div class="metric-label">Severity</div><div class="metric-val" style="font-size:1rem;">${info.rEn}</div></div><div><div class="metric-label">Standard Action</div><div class="metric-val" style="font-size:0.95rem; font-weight:600;">${info.aEn}</div></div>`;
     }
 
     function addEngProduct() {
       const fac = document.getElementById("fac-name").value.trim() || "Bogura BSCIC Light Engineering";
       const plot = document.getElementById("bscic-plot").value.trim() || "BSCIC Industrial Estate, Bogura";
-      const catSelect = document.getElementById("prod-cat");
-      const catOpt = catSelect.options[catSelect.selectedIndex];
-      const catEn = catOpt && catOpt.dataset.en ? catOpt.dataset.en : catSelect.value;
-      const catBn = catOpt && catOpt.dataset.bn ? catOpt.dataset.bn : catSelect.value;
-      const prod = document.getElementById("prod-name").value.trim() || "Agri Pump / Tiller Part";
+      const opt = document.getElementById("prod-cat").options[document.getElementById("prod-cat").selectedIndex];
+      const catEn = opt && opt.dataset.en ? opt.dataset.en : "Agro Machinery";
+      const catBn = opt && opt.dataset.bn ? opt.dataset.bn : "কৃষি যন্ত্র";
+      const prod = document.getElementById("prod-name").value.trim() || "Agri Pump / Part";
       const price = Math.max(100, parseFloat(document.getElementById("prod-price").value) || 5000);
-      const warranty = document.getElementById("prod-warranty").value.trim() || "Factory-tested standard unit";
-      const spec = document.getElementById("prod-spec").value.trim() || "Full factory specifications provided on app.";
-
-      engProducts.unshift({
-        factoryEn: fac,
-        factoryBn: fac,
-        plotEn: plot,
-        plotBn: plot,
-        catEn,
-        catBn,
-        prodEn: prod,
-        prodBn: prod,
-        price,
-        warrantyEn: warranty,
-        warrantyBn: warranty,
-        specEn: spec,
-        specBn: spec
-      });
+      const warranty = document.getElementById("prod-warranty").value.trim() || "Standard warranty";
+      const spec = document.getElementById("prod-spec").value.trim() || "Factory details listed.";
+      engProducts.unshift({ factoryEn: fac, factoryBn: fac, plotEn: plot, plotBn: plot, catEn, catBn, prodEn: prod, prodBn: prod, price, warrantyEn: warranty, warrantyBn: warranty, specEn: spec, specBn: spec });
       renderEngCatalog();
     }
 
     function renderEngCatalog() {
-      const grid = document.getElementById("eng-catalog-grid");
       const qty = Math.max(1, parseInt(document.getElementById("eng-order-qty").value, 10) || 1);
       const destKey = document.getElementById("eng-buyer-dist").value;
+      const freightPerUnit = { ctg_city: 650, sitakunda: 600, coxs_bazar: 950, bandarban: 1100 }[destKey] || 700;
+      const destOpt = document.getElementById("eng-buyer-dist").options[document.getElementById("eng-buyer-dist").selectedIndex];
+      const destLabel = destOpt ? (currentLang === "bn" ? destOpt.dataset.bn : destOpt.dataset.en) : destKey;
 
-      const freightPerUnit = {
-        ctg_city: 650,
-        sitakunda: 600,
-        coxs_bazar: 950,
-        bandarban: 1100
-      }[destKey] || 700;
-
-      const destSelect = document.getElementById("eng-buyer-dist");
-      const selectedOpt = destSelect.options[destSelect.selectedIndex];
-      const destLabel = selectedOpt
-        ? currentLang === "bn" ? selectedOpt.dataset.bn : selectedOpt.dataset.en
-        : destKey;
-
-      grid.innerHTML = engProducts
-        .map(item => {
-          const unitPrice = item.price;
-          const subtotal = unitPrice * qty;
-          const freightTotal = freightPerUnit * qty;
-          const appFee = subtotal * 0.01;
-          const grandTotal = subtotal + freightTotal + appFee;
-
-          const facTitle = currentLang === "bn" ? item.factoryBn : item.factoryEn;
-          const plotTitle = currentLang === "bn" ? item.plotBn : item.plotEn;
-          const catTitle = currentLang === "bn" ? item.catBn : item.catEn;
-          const prodTitle = currentLang === "bn" ? item.prodBn : item.prodEn;
-          const warrantyText = currentLang === "bn" ? item.warrantyBn : item.warrantyEn;
-          const specText = currentLang === "bn" ? item.specBn : item.specEn;
-
-          return currentLang === "bn"
-            ? `<div class="listing-card">
-                <span class="pill">${catTitle} | বগুড়া বিসিক → ${destLabel}</span>
-                <h3>${prodTitle}</h3>
-                <p><strong>কারখানা:</strong> ${facTitle} (${plotTitle})</p>
-                <p><strong>ওয়ারেন্টি ও ডেলিভারি:</strong> ${warrantyText}</p>
-                <p><strong>বিস্তারিত বিবরণ:</strong> ${specText}</p>
-                <p><strong>কারখানার দর:</strong> ${formatBDT(unitPrice)} × ${qty} = ${formatBDT(subtotal)}</p>
-                <p><strong>পরিবহন (${destLabel}):</strong> ${formatBDT(freightTotal)} | <strong>অ্যাপ ফি (১০/১০০০):</strong> ${formatBDT(appFee)}</p>
-                <p><strong>মোট আনুমানিক খরচ:</strong> <strong>${formatBDT(grandTotal)}</strong></p>
-              </div>`
-            : `<div class="listing-card">
-                <span class="pill">${catTitle} | Bogura BSCIC → ${destLabel}</span>
-                <h3>${prodTitle}</h3>
-                <p><strong>Factory:</strong> ${facTitle} (${plotTitle})</p>
-                <p><strong>Warranty & Dispatch:</strong> ${warrantyText}</p>
-                <p><strong>Full Details:</strong> ${specText}</p>
-                <p><strong>Factory Price:</strong> ${formatBDT(unitPrice)} × ${qty} = ${formatBDT(subtotal)}</p>
-                <p><strong>Est. Freight (${destLabel}):</strong> ${formatBDT(freightTotal)} | <strong>App Fee (10/1000):</strong> ${formatBDT(appFee)}</p>
-                <p><strong>Est. Total Payable:</strong> <strong>${formatBDT(grandTotal)}</strong></p>
-              </div>`;
-        })
-        .join("");
-    }
-
-    /* BUILT-IN AI CHATBOT LOGIC */
-    function toggleChat() {
-      document.getElementById("chat-drawer").classList.toggle("open");
-    }
-
-    function initChat() {
-      const box = document.getElementById("chat-messages");
-      box.innerHTML = "";
-      appendMsg(
-        currentLang === "bn"
-          ? "আসসালামু আলাইকুম! আমি Agri Master AI। আগামী ৩–৪ মাসের আবহাওয়া নিরাপত্তা, কত দিন পর সার দেবেন, গরু/মাছ পালন, বা মুদারাবা বিনিয়োগ সম্পর্কে জিজ্ঞাসা করুন।"
-          : "Assalamu Alaikum! I am Agri Master AI. Ask me about 3–4 month weather safety, fertilizer schedules, cow/fish farming, or Mudarabah profit sharing.",
-        "bot"
-      );
-      renderChatChips();
-    }
-
-    function renderChatChips() {
-      const chips = document.getElementById("chat-chips");
-      const prompts = currentLang === "bn"
-        ? [
-            { label: "আগামী ৩–৪ মাস কি নিরাপদ?", q: "আগামী ৩-৪ মাস ঘূর্ণিঝড় বা গরমের ঝুঁকি কেমন?" },
-            { label: "আলুতে সার দেওয়ার দিন", q: "আলু চাষে কত দিন পর কোন সার দেব?" },
-            { label: "গরু পালনের নিয়ম", q: "গরু পালনে টিকা ও খাদ্যের নিয়ম কী?" },
-            { label: "মুদারাবা ও অ্যাপ ফি", q: "মুদারাবা লাভ বণ্টন ও অ্যাপ ফি কীভাবে কাজ করে?" }
-          ]
-        : [
-            { label: "Is next 3–4m safe?", q: "Is the next 3-4 months safe from cyclone or excess heat?" },
-            { label: "Potato fertilizer days", q: "After how many days should I give fertilizer for potato?" },
-            { label: "Cow farming steps", q: "What is the 3-month care schedule for cow farming?" },
-            { label: "Mudarabah & App fee", q: "How does Mudarabah profit sharing and the 10 BDT fee work?" }
-          ];
-
-      chips.innerHTML = prompts
-        .map(p => `<button class="chip-btn" onclick="askPreset('${p.q.replace(/'/g, "\\'")}')">${p.label}</button>`)
-        .join("");
-    }
-
-    function askPreset(q) {
-      document.getElementById("chat-input").value = q;
-      sendChat();
-    }
-
-    function appendMsg(text, who) {
-      const box = document.getElementById("chat-messages");
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function sendChat() {
-      const input = document.getElementById("chat-input");
-      const q = (input.value || "").trim();
-      if (!q) return;
-      appendMsg(q, "user");
-      input.value = "";
-
-      const reply = getBotReply(q.toLowerCase());
-      setTimeout(() => appendMsg(reply, "bot"), 180);
-    }
-
-    function getBotReply(q) {
-      const bn = currentLang === "bn";
-
-      if (q.includes("cyclone") || q.includes("safe") || q.includes("heat") || q.includes("rain") || q.includes("ঘূর্ণিঝড়") || q.includes("নিরাপদ") || q.includes("গরম") || q.includes("বৃষ্টি")) {
-        return bn
-          ? "আগামী ৩ মাস (ডিসেম্বর ২০২৬ – ফেব্রুয়ারি ২০২৭) ঘূর্ণিঝড় ও অতিরিক্ত গরমের ঝুঁকি অত্যন্ত কম—রবি ফসল ও গরু পালনের জন্য নিরাপদ। তবে ডিসেম্বর–জানুয়ারিতে শৈত্যপ্রবাহ ও ঘন কুয়াশায় আলুর নাবি ধসা এবং বাছুরের ঠান্ডা লাগা রোধে সতর্ক থাকুন। মার্চ–এপ্রিলে কালবৈশাখী ও আগাম ঝড়ের আগে ফসল তুলে ফেলুন।"
-          : "The next 3 months (Dec 2026 – Feb 2027) have very low cyclone and excess heat risk—safe for Rabi harvest and cattle. Watch out for winter cold waves and dense fog (Dec–Jan) which trigger Potato Late Blight, and harvest before late March–April pre-monsoon storms.";
-      }
-
-      if (q.includes("fertilizer") || q.includes("potato") || q.includes("boro") || q.includes("days") || q.includes("সার") || q.includes("আলু") || q.includes("ধান")) {
-        return bn
-          ? "আলুর জন্য: ০ দিনে (জমি তৈরিতে) টিএসপি, এমওপি ও অর্ধেক ইউরিয়া; ২০–২৫ দিন পর বাকি ইউরিয়া ও এমওপি দিয়ে মাটি তুলে ১ম সেচ; ৪৫–৫০ দিনে ২য় সেচ; ৮৫–১০০ দিনে ফসল তুলুন। বোরো ধানে রোপণের ১৫–২০ দিন, ৩৫–৪০ দিন এবং ৫৫–৬০ দিন পর ৩ কিস্তিতে ইউরিয়া দিন।"
-          : "For Potato: Day 0 basal TSP + MoP + half Urea; Days 20–25 remaining Urea + MoP with earthing-up & 1st light irrigation; Days 45–50 2nd irrigation; harvest at Days 85–100. For Boro Paddy: apply Urea in 3 splits at Days 15–20, Days 35–40, and Days 55–60.";
-      }
-
-      if (q.includes("cow") || q.includes("goat") || q.includes("fish") || q.includes("গরু") || q.includes("ছাগল") || q.includes("মাছ")) {
-        return bn
-          ? "গরু পালনের ৩–৪ মাসের সূচি: ১–১০ দিন কোয়ারেন্টাইন ও কৃমিনাশক; ১১–২৫ দিন ক্ষুরা/তড়কা টিকা ও প্রতিদিন কাঁচা ঘাস + খড় + ভুষি; ৩০–৭৫ দিন মিনারেল মিক্স ও বিশুদ্ধ পানি; ৯০–১২০ দিনে Agri Master-এর সরাসরি বাজারে হোটেল/রেস্তোরাঁয় বিক্রি করুন।"
-          : "Cow Farming 3–4 Month Schedule: Days 1–10 quarantine & deworming; Days 11–25 FMD/Anthrax vaccination + daily green fodder, straw & bran; Days 30–75 mineral premix & clean water; Days 90–120 sell full cows directly to hotels/restaurants in Direct Marketplace.";
-      }
-
-      if (q.includes("mudarabah") || q.includes("fee") || q.includes("investor") || q.includes("মুদারাবা") || q.includes("ফি") || q.includes("বিনিয়োগ")) {
-        return bn
-          ? "Agri-Halal Pool-এ একজন কৃষকের ওপর ২–৩ জন বিনিয়োগকারী মিলে পুঁজি দিতে পারেন (০% স্থির সুদ)। ফসল/গরু/মাছ বিক্রির পর নিট লাভ চুক্তি অনুযায়ী ভাগ হয়। প্রতি ১,০০০ টাকা লেনদেনে অ্যাপ ১০ টাকা (১%) ফি নেয়, এবং শুধু Investor ও Farmer-রাই NID ফর্ম বিনিময় করতে পারেন।"
-          : "In Agri-Halal Pool, 2–3 co-investors pool capital for one farmer at 0% fixed interest (Mudarabah). Net profit after sale is shared by agreed ratio, the app takes 10 BDT per 1,000 BDT (1%), and only Investors and Farmers can exchange NID forms.";
-      }
-
-      return bn
-        ? "আমি আপনাকে ৩–৪ মাসের আবহাওয়া নিরাপত্তা (ঘূর্ণিঝড়/গরম/বৃষ্টি), সার দেওয়ার দিনক্ষণ, গরু/মাছ পালন, রোগ নির্ণয় এবং মুদারাবা হিসাব সম্পর্কে সাহায্য করতে পারি। প্ল্যানার ট্যাব থেকে বিস্তারিত রোডম্যাপও দেখতে পারেন।"
-        : "I can help with 3–4 month weather hazard safety (cyclones, heat, rain), exact fertilizer application days, cow/fish care schedules, disease diagnostics, and Mudarabah profit sharing. You can also explore the 3–4 Month Planner tab for full calculations.";
+      document.getElementById("eng-catalog-grid").innerHTML = engProducts.map(item => {
+        const subtotal = item.price * qty;
+        const freightTotal = freightPerUnit * qty;
+        const appFee = subtotal * 0.01;
+        const grandTotal = subtotal + freightTotal + appFee;
+        return currentLang === "bn"
+          ? `<div class="listing-card"><span class="pill">${item.catBn} | বগুড়া বিসিক → ${destLabel}</span><h3>${item.prodBn}</h3><p><strong>কারখানা:</strong> ${item.factoryBn} (${item.plotBn})</p><p><strong>ওয়ারেন্টি:</strong> ${item.warrantyBn}</p><p><strong>বিবরণ:</strong> ${item.specBn}</p><p><strong>মোট আনুমানিক খরচ:</strong> <strong>${formatBDT(grandTotal)}</strong> (পণ্য ${formatBDT(subtotal)} + ভাড়া ${formatBDT(freightTotal)} + ফি ${formatBDT(appFee)})</p></div>`
+          : `<div class="listing-card"><span class="pill">${item.catEn} | Bogura BSCIC → ${destLabel}</span><h3>${item.prodEn}</h3><p><strong>Factory:</strong> ${item.factoryEn} (${item.plotEn})</p><p><strong>Warranty:</strong> ${item.warrantyEn}</p><p><strong>Details:</strong> ${item.specEn}</p><p><strong>Est. Total:</strong> <strong>${formatBDT(grandTotal)}</strong> (Item ${formatBDT(subtotal)} + Freight ${formatBDT(freightTotal)} + Fee ${formatBDT(appFee)})</p></div>`;
+      }).join("");
     }
 
     setLang("en");
-    initChat();
   </script>
 </body>
 </html>
